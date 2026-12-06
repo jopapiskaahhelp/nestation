@@ -9,9 +9,9 @@ public sealed partial class PathfindingSystem
      */
 
     /// <summary>
-    /// Maximum amount of nodes we're allowed to expand.
+    /// Maximum amount of nodes we're allowed to expand (paired with Weighted A* + PartialPath fallback for urban Hajin!).
     /// </summary>
-    private const int NodeLimit = 512;
+    private const int NodeLimit = 2048;
 
     private sealed class PathComparer : IComparer<ValueTuple<float, PathPoly>>
     {
@@ -55,26 +55,29 @@ public sealed partial class PathfindingSystem
             var isAccess = (end.Data.Flags & PathfindingBreadcrumbFlag.Access) != 0x0;
             var isClimb = (end.Data.Flags & PathfindingBreadcrumbFlag.Climb) != 0x0;
 
-            // TODO: Handling power + door prying
-            // Door we should be able to open
+            // Smart door cost matrix: powered openable -> unpowered pryable (crowbar) -> locked/access -> bolted/welded (C4 last resort)
             if (isDoor)
             {
                 if (!isAccess && (request.Flags & PathFlags.Interact) != 0x0)
-                    modifier += 0.5f;
+                    modifier += 0.6f;
+                else if (isAccess && end.Data.Damage >= 350f)
+                    modifier += (request.Flags & PathFlags.Smashing) != 0x0 ? 18f : 30f;
                 else if (isAccess && (request.Flags & PathFlags.Prying) != 0x0)
-                    modifier += 10f;
+                    modifier += 3.5f;
+                else if ((request.Flags & PathFlags.Prying) != 0x0)
+                    modifier += 2.2f;
                 else
-                    // Last ditch—try to bump the door if it's the only feasible option.
-                    modifier += 20f;
-            }
-            else if ((request.Flags & PathFlags.Smashing) != 0x0 && end.Data.Damage > 0f)
-            {
-                // Breaking stuff should be usually last resort, especially because we WILL try to punch walls.
-                modifier += 10f + end.Data.Damage / 10f;
+                    modifier += 18f;
             }
             else if (isClimb && (request.Flags & PathFlags.Climbing) != 0x0)
             {
-                modifier += 0.5f;
+                // Slightly prefer open floor over climbing tables/barricades, but cleanly vault when it saves real distance!
+                modifier += 1.2f;
+            }
+            else if ((request.Flags & PathFlags.Smashing) != 0x0 && end.Data.Damage > 0f)
+            {
+                // Heavy obstacles (containers / walls / windows) routed around unless truly blocking the street -> C4 breach!
+                modifier += 14f + end.Data.Damage / 12f;
             }
             else
             {

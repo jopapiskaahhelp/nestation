@@ -52,6 +52,7 @@ public sealed partial class MarineMapSystem : EntitySystem
 
     private readonly Dictionary<EntityUid, MarineMapLayout> _layouts = new();
     private readonly Dictionary<EntityUid, List<MarineMapStroke>> _strokes = new();
+    private readonly Dictionary<EntityUid, List<MarineMapStroke>> _aiStrokes = new();
 
     public override void Initialize()
     {
@@ -66,6 +67,7 @@ public sealed partial class MarineMapSystem : EntitySystem
             _subs.Clear();
             _layouts.Clear();
             _strokes.Clear();
+            _aiStrokes.Clear();
         });
 
         SubscribeNetworkEvent<MarineMapClosedEvent>(OnClosed);
@@ -229,6 +231,16 @@ public sealed partial class MarineMapSystem : EntitySystem
             list.RemoveAt(0);
 
         Broadcast(grid, msg, session);
+
+        // Notify tactical director so South AI squads execute the human Officer's drawn arrows/marks on the Tactical Map!
+        if (stroke.Points.Count >= 2 && Exists(grid))
+        {
+            var gridXform = Transform(grid);
+            var mat = _transform.GetWorldMatrix(gridXform);
+            var worldStart = Vector2.Transform(stroke.Points[0], mat);
+            var worldEnd = Vector2.Transform(stroke.Points[^1], mat);
+            RaiseLocalEvent(new PlayerTacticalMapStrokeEvent(user, gridXform.MapID, stroke.Color, worldStart, worldEnd));
+        }
     }
 
     private void OnErase(MarineMapEraseEvent msg, EntitySessionEventArgs args)
@@ -247,6 +259,173 @@ public sealed partial class MarineMapSystem : EntitySystem
 
         MarineMapEraser.Erase(GetStrokes(grid), msg.Pos, msg.Radius);
         Broadcast(grid, msg, session);
+    }
+
+    // =========================================================================
+    // SERVER-SIDE AI COMMANDER TACTICAL MAP DRAWING API
+    // =========================================================================
+
+    private bool TryWorldToMapLocal(MapId map, Vector2 worldPos, out EntityUid gridUid, out Vector2 localPos)
+    {
+        gridUid = default;
+        localPos = default;
+        if (!_map.TryFindGridAt(map, worldPos, out gridUid, out _))
+            return false;
+
+        var inv = _transform.GetInvWorldMatrix(gridUid);
+        localPos = Vector2.Transform(worldPos, inv);
+        return float.IsFinite(localPos.X) && float.IsFinite(localPos.Y);
+    }
+
+    private void AddAiStroke(EntityUid grid, byte color, float size, List<Vector2> points)
+    {
+        if (points.Count < 2 || color >= MarineMapPalette.Colors.Length)
+            return;
+
+        var stroke = new MarineMapStroke(color, Math.Clamp(size, MarineMapPalette.MinPenSize, MarineMapPalette.MaxPenSize), points);
+        var list = GetStrokes(grid);
+        list.Add(stroke);
+        while (list.Count > MarineMapPalette.MaxStrokes)
+            list.RemoveAt(0);
+
+        if (!_aiStrokes.TryGetValue(grid, out var aiList))
+            _aiStrokes[grid] = aiList = new List<MarineMapStroke>();
+        aiList.Add(stroke);
+
+        Broadcast(grid, new MarineMapStrokeEvent(stroke), null);
+    }
+
+    public void ClearAiStrokes(MapId map, Vector2 refWorldPos)
+    {
+        if (!_map.TryFindGridAt(map, refWorldPos, out var grid, out _))
+            return;
+
+        if (!_aiStrokes.TryGetValue(grid, out var aiList) || aiList.Count == 0)
+            return;
+
+        var strokes = GetStrokes(grid);
+        for (var i = 0; i < aiList.Count; i++)
+        {
+            var pts = aiList[i].Points;
+            if (pts.Count == 0)
+                continue;
+
+            // Erase along sampled points of previous AI strokes cleanly with zero window flicker
+            var step = Math.Max(1, pts.Count / 4);
+            for (var p = 0; p < pts.Count; p += step)
+            {
+                MarineMapEraser.Erase(strokes, pts[p], 3.2f);
+                Broadcast(grid, new MarineMapEraseEvent(pts[p], 3.2f), null);
+            }
+
+            if (pts.Count > 1)
+            {
+                MarineMapEraser.Erase(strokes, pts[^1], 3.2f);
+                Broadcast(grid, new MarineMapEraseEvent(pts[^1], 3.2f), null);
+            }
+        }
+
+        aiList.Clear();
+    }
+
+    public void DrawAiArrow(MapId map, Vector2 worldFrom, Vector2 worldTo, byte color, float size = 1.6f)
+    {
+        if (!TryWorldToMapLocal(map, worldFrom, out var grid, out var from)
+            || !TryWorldToMapLocal(map, worldTo, out var grid2, out var to)
+            || grid != grid2)
+        {
+            return;
+        }
+
+        var delta = to - from;
+        var len = delta.Length();
+        if (len < 2.0f)
+            return;
+
+        var dir = delta / len;
+        var perp = new Vector2(-dir.Y, dir.X);
+        var headLen = Math.Clamp(len * 0.22f, 2.2f, 5.0f);
+
+        // Main shaft
+        AddAiStroke(grid, color, size, new List<Vector2> { from, Vector2.Lerp(from, to, 0.5f), to });
+
+        // Arrowhead V-wings
+        var wingL = to - dir * headLen + perp * (headLen * 0.65f);
+        var wingR = to - dir * headLen - perp * (headLen * 0.65f);
+        AddAiStroke(grid, color, size, new List<Vector2> { wingL, to, wingR });
+    }
+
+    public void DrawAiCurvedFlankArrow(MapId map, Vector2 worldFrom, Vector2 worldTo, float bendSide, byte color, float size = 1.5f)
+    {
+        if (!TryWorldToMapLocal(map, worldFrom, out var grid, out var from)
+            || !TryWorldToMapLocal(map, worldTo, out var grid2, out var to)
+            || grid != grid2)
+        {
+            return;
+        }
+
+        var delta = to - from;
+        var len = delta.Length();
+        if (len < 3.0f)
+            return;
+
+        var dir = delta / len;
+        var perp = new Vector2(-dir.Y, dir.X) * (bendSide >= 0f ? 1f : -1f);
+        var control = (from + to) * 0.5f + perp * Math.Clamp(len * 0.42f, 5.0f, 14.0f);
+
+        var pts = new List<Vector2>(9);
+        for (var i = 0; i <= 8; i++)
+        {
+            var t = i / 8f;
+            var u = 1f - t;
+            var p = u * u * from + 2f * u * t * control + t * t * to;
+            pts.Add(p);
+        }
+
+        AddAiStroke(grid, color, size, pts);
+
+        var tipDir = Vector2.Normalize(to - pts[^2]);
+        var tipPerp = new Vector2(-tipDir.Y, tipDir.X);
+        var headLen = 3.2f;
+        AddAiStroke(grid, color, size, new List<Vector2>
+        {
+            to - tipDir * headLen + tipPerp * 2.0f,
+            to,
+            to - tipDir * headLen - tipPerp * 2.0f,
+        });
+    }
+
+    public void DrawAiCircle(MapId map, Vector2 worldCenter, float radius, byte color, float size = 1.4f)
+    {
+        if (!TryWorldToMapLocal(map, worldCenter, out var grid, out var center))
+            return;
+
+        const int segments = 12;
+        var pts = new List<Vector2>(segments + 1);
+        for (var i = 0; i <= segments; i++)
+        {
+            var a = MathF.Tau * i / segments;
+            pts.Add(center + new Vector2(MathF.Cos(a), MathF.Sin(a)) * radius);
+        }
+
+        AddAiStroke(grid, color, size, pts);
+    }
+
+    public void DrawAiCross(MapId map, Vector2 worldCenter, float radius, byte color, float size = 1.8f)
+    {
+        if (!TryWorldToMapLocal(map, worldCenter, out var grid, out var center))
+            return;
+
+        AddAiStroke(grid, color, size, new List<Vector2>
+        {
+            center + new Vector2(-radius, -radius),
+            center + new Vector2(radius, radius),
+        });
+        AddAiStroke(grid, color, size, new List<Vector2>
+        {
+            center + new Vector2(-radius, radius),
+            center + new Vector2(radius, -radius),
+        });
     }
 
     private void Broadcast(EntityUid grid, EntityEventArgs ev, ICommonSession? except)

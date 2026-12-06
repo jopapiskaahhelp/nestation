@@ -92,11 +92,160 @@
   - type: InputMover
   - type: MobMover
   - type: Marine
+    skill: 0.74
+    targetXeno: false
+    targetXenoStructures: false
+    criticalHealth: 75
+    deadHealth: 115
+    smokeGrenades: 0
     gunPool:
-      WeaponRifleLecterMarine: 40
-      WeaponSmgDrozdMarine: 30
+      WeaponRifleLecterMarine: 42
+      WeaponSmgDrozdMarine: 26
       WeaponRifleEstocMarine: 20
-      WeaponShotgunKammererUnbalanced: 10
+      WeaponShotgunKammererUnbalanced: 12
+
+- type: entity
+  parent: MobMarine
+  id: MobMarineCommander
+  name: Maj. War Commander
+  description: Field commander coordinating South Korean Marine squads, artillery support, and breaching operations when no player officer is present.
+  components:
+  - type: Loadout
+    prototypes:
+    - MarineCommanderGear
+  - type: Marine
+    role: Officer
+    isWarCommander: true
+    canLeadSquad: true
+    canRemanEmplacement: false
+    skill: 0.93
+    fragGrenades: 2
+    smokeGrenades: 0
+    medCharges: 3
+    gunProto: WeaponRifleLecterMarine
+    gunPool: {}
+    criticalHealth: 120
+    deadHealth: 180
+
+- type: startingGear
+  id: MarineBaseQuartermasterGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCargo
+    shoes: ClothingShoesBootsMerc
+    head: ClothingHeadHatCargosoft
+    belt: ClothingBeltMercWebbing
+
+- type: startingGear
+  id: MarineBaseMedicGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMedicalDoctor
+    shoes: ClothingShoesColorBlack
+    outerClothing: ClothingOuterCoatLab
+
+- type: startingGear
+  id: MarineBaseEngineerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitEngineering
+    shoes: ClothingShoesBootsMerc
+
+- type: startingGear
+  id: MarineBaseOfficerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMercenaryOfic
+    shoes: ClothingShoesBootsMerc
+    head: ClothingHeadHatBeretMerc
+
+- type: entity
+  parent: MobHuman
+  id: MobMarineBaseQuartermaster
+  name: Специалист снабжения
+  description: Сотрудник отдела поставок базы Южной Кореи, отвечающий за приёмку боеприпасов и грузов.
+  components:
+  - type: Loadout
+    prototypes:
+    - MarineBaseQuartermasterGear
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMarineFirst
+    - NamesMarineLast
+    nameFormat: name-format-marine
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+  - type: InputMover
+  - type: MobMover
+  - type: Marine
+    team: south
+    passive: true
+    neutral: true
+    baseStaff: true
+    baseStaffRole: supply
+    criticalHealth: 95
+    deadHealth: 145
+
+- type: entity
+  parent: MobMarineBaseQuartermaster
+  id: MobMarineBaseMedic
+  name: Врач базы
+  description: Военный медик полевого госпиталя базы Южной Кореи.
+  components:
+  - type: Loadout
+    prototypes:
+    - MarineBaseMedicGear
+  - type: Marine
+    team: south
+    passive: true
+    neutral: true
+    baseStaff: true
+    baseStaffRole: medbay
+
+- type: entity
+  parent: MobMarineBaseQuartermaster
+  id: MobMarineBaseEngineer
+  name: Техник базы
+  description: Военный инженер, обслуживающий генераторы и системы базы.
+  components:
+  - type: Loadout
+    prototypes:
+    - MarineBaseEngineerGear
+  - type: Marine
+    team: south
+    passive: true
+    neutral: true
+    baseStaff: true
+    baseStaffRole: engineering
+
+- type: entity
+  parent: MobMarineBaseQuartermaster
+  id: MobMarineBaseOfficer
+  name: Штабной офицер
+  description: Дежурный офицер связи и координации в штабе базы.
+  components:
+  - type: Loadout
+    prototypes:
+    - MarineBaseOfficerGear
+  - type: Marine
+    team: south
+    passive: true
+    neutral: true
+    baseStaff: true
+    baseStaffRole: command
+
+- type: entity
+  parent: MobMarineBaseQuartermaster
+  id: MobMarineBaseMarine
+  name: Боец гарнизона
+  description: Солдат базы на дежурстве и подготовке к выходу на фронт.
+  components:
+  - type: Loadout
+    prototypes:
+    - MarineGear
+  - type: Marine
+    team: south
+    passive: true
+    neutral: true
+    baseStaff: true
+    baseStaffRole: patrol
 
 - type: entity
   parent: MarkerBase

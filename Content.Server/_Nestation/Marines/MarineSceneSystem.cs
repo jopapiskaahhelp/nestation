@@ -82,6 +82,8 @@ public sealed partial class MarineSceneSystem : EntitySystem
         if (ent.Comp.Dynamic)
             return;
 
+        // Real-war mode: spawn units directly into active tactical combat instead of frozen scripted cutscenes!
+        ent.Comp.Done = true;
         var xform = Transform(ent);
         var rotation = xform.LocalRotation;
         var right = rotation.RotateVec(new Vector2(1f, 0f));
@@ -90,16 +92,7 @@ public sealed partial class MarineSceneSystem : EntitySystem
         for (var i = 0; i < ent.Comp.CivilianCount; i++)
         {
             var offset = right * ((i - (ent.Comp.CivilianCount - 1) / 2f) * 1.2f);
-            var civilian = Spawn(ent.Comp.Civilian, xform.Coordinates.Offset(offset));
-            _transform.SetLocalRotation(civilian, front.ToWorldAngle());
-
-            if (TryComp<MarineComponent>(civilian, out var comp))
-            {
-                comp.Frozen = true;
-                comp.Scene = ent;
-            }
-
-            ent.Comp.Civilians.Add(civilian);
+            Spawn(ent.Comp.Civilian, xform.Coordinates.Offset(offset));
         }
 
         for (var j = 0; j < ent.Comp.SoldierCount; j++)
@@ -108,11 +101,6 @@ public sealed partial class MarineSceneSystem : EntitySystem
             var proto = j == 0 && ent.Comp.WithOfficer ? ent.Comp.Officer : ent.Comp.Soldier;
             var soldier = Spawn(proto, xform.Coordinates.Offset(offset));
             _transform.SetLocalRotation(soldier, (-front).ToWorldAngle());
-
-            if (TryComp<MarineComponent>(soldier, out var comp))
-                comp.Scene = ent;
-
-            ent.Comp.Soldiers.Add(soldier);
         }
     }
 

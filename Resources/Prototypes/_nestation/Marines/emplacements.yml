@@ -211,6 +211,7 @@
     jumpsuit: ClothingUniformJumpsuitNorthKorean
     shoes: ClothingShoesBootsMerc
     head: ClothingHeadHatBeretNorthKorean
+    outerClothing: ClothingOuterArmorBulletproof
 
 - type: startingGear
   id: NorthKoreanEliteGear
@@ -219,6 +220,42 @@
     shoes: ClothingShoesBootsMerc
     head: ClothingHeadHelmetSwat
     outerClothing: ClothingOuterArmorBulletproof
+
+- type: startingGear
+  id: NorthKoreanCommanderGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitNorthKorean
+    shoes: ClothingShoesBootsMerc
+    head: ClothingHeadHatBeretNorthKorean
+    outerClothing: ClothingOuterArmorHeavy
+
+- type: entity
+  parent: MobNorthKoreanSoldier
+  id: MobNorthKoreanCommander
+  name: Gen. War Commander
+  description: The supreme field commander coordinating the entire North Korean defense across Hajin.
+  components:
+  - type: Loadout
+    prototypes:
+    - NorthKoreanCommanderGear
+  - type: RandomMetadata
+    nameSegments:
+    - NamesNorthLast
+    - NamesNorthFirst
+    nameFormat: name-format-north-officer
+  - type: Marine
+    role: Officer
+    isWarCommander: true
+    canLeadSquad: true
+    canRemanEmplacement: false
+    skill: 0.96
+    fragGrenades: 3
+    smokeGrenades: 0
+    medCharges: 4
+    gunProto: WeaponRifleLecterMarine
+    gunPool: {}
+    criticalHealth: 180
+    deadHealth: 260
 
 - type: entity
   parent: MobNorthKoreanSoldier
@@ -236,9 +273,17 @@
     nameFormat: name-format-north-officer
   - type: Marine
     lecturer: true
-    gunProto: WeaponRevolverPythonNorth
-    criticalHealth: 40
-    deadHealth: 55
+    role: Officer
+    canLeadSquad: true
+    canRemanEmplacement: false
+    skill: 0.87
+    fragGrenades: 2
+    smokeGrenades: 0
+    medCharges: 2
+    gunProto: WeaponRifleAkNorth
+    gunPool: {}
+    criticalHealth: 95
+    deadHealth: 145
 
 - type: entity
   parent: MobNorthKoreanSoldier
@@ -255,9 +300,18 @@
     - NamesNorthFirst
     nameFormat: name-format-north-elite
   - type: Marine
+    role: Elite
+    canLeadSquad: true
+    canRemanEmplacement: false
+    skill: 0.93
+    fragGrenades: 2
+    flashGrenades: 1
+    smokeGrenades: 0
+    medCharges: 2
     gunProto: WeaponRifleLecterMarine
-    criticalHealth: 70
-    deadHealth: 95
+    gunPool: {}
+    criticalHealth: 110
+    deadHealth: 165
 
 - type: entity
   parent: MobNorthKoreanSoldier
@@ -266,19 +320,26 @@
   description: A machine gunner of the opposing army sitting in a firing position.
   components:
   - type: Marine
-    static: true
+    static: false
+    role: Gunner
+    canRemanEmplacement: false
+    smokeGrenades: 0
+    skill: 0.82
+    magSize: 80
+    reloadTime: 3.1
     deleteGunOnDeath: true
     gunProto: WeaponHmgNorth
+    gunPool: {}
     shootRange: 20
-    burstMin: 5
-    burstMax: 9
-    shotGap: 0.1
-    burstPauseMin: 0.8
-    burstPauseMax: 1.6
-    aimDelayMin: 0.2
-    aimDelayMax: 0.5
-    criticalHealth: 55
-    deadHealth: 75
+    burstMin: 6
+    burstMax: 12
+    shotGap: 0.095
+    burstPauseMin: 0.55
+    burstPauseMax: 1.1
+    aimDelayMin: 0.18
+    aimDelayMax: 0.38
+    criticalHealth: 105
+    deadHealth: 160
 
 - type: entity
   parent: MobNorthKoreanGunner

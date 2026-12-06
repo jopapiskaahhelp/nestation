@@ -28,6 +28,8 @@ public sealed partial class MarineEmplacementSystem : EntitySystem
         new(-1, 1), new(0, 1), new(1, 1),
     };
 
+    private int _nestSpawnCounter;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -37,34 +39,26 @@ public sealed partial class MarineEmplacementSystem : EntitySystem
 
     private void OnInit(Entity<MarineEmplacementComponent> ent, ref MapInitEvent args)
     {
+        // v5.0: Free mobile LMG gunners on ~50% of map nests (~11 heavy gunners across Hajin, zero static cages!)
+        ent.Comp.Destroyed = true;
+        _nestSpawnCounter++;
+        if (_nestSpawnCounter % 2 != 1)
+            return;
+
         var xform = Transform(ent);
         var rotation = xform.LocalRotation;
-        var front = new Vector2(0, -1);
-
-        foreach (var offset in Neighbors)
-        {
-            if (ent.Comp.Bunker && offset == front)
-                continue;
-
-            var piece = Spawn(ent.Comp.Piece, xform.Coordinates.Offset(rotation.RotateVec(offset)));
-            ent.Comp.Pieces.Add(piece);
-        }
 
         var gunner = Spawn(ent.Comp.Gunner, xform.Coordinates);
         _transform.SetLocalRotation(gunner, rotation);
         ent.Comp.GunnerUid = gunner;
 
         if (TryComp<MarineComponent>(gunner, out var marine))
-            marine.Emplacement = ent;
-
-        if (!ent.Comp.Bunker)
-            return;
-
-        var seat = Spawn(ent.Comp.Seat, xform.Coordinates.Offset(rotation.RotateVec(front)));
-        ent.Comp.SeatUid = seat;
-
-        if (TryComp<MarineGunSeatComponent>(seat, out var seatComp))
-            seatComp.Controller = ent;
+        {
+            marine.Emplacement = null;
+            marine.Static = false;
+            marine.CanRemanEmplacement = false;
+            marine.CanBuild = false;
+        }
     }
 
     public void GunnerDied(EntityUid controller)
@@ -73,12 +67,73 @@ public sealed partial class MarineEmplacementSystem : EntitySystem
             return;
 
         comp.Destroyed = true;
+        comp.GunnerUid = null;
+        comp.ClaimedBy = null;
+        comp.GunnerDiedAt = _timing.CurTime;
 
         if (comp.SeatUid is { } seat && TryComp<MarineGunSeatComponent>(seat, out var seatComp))
         {
             seatComp.Active = false;
             ReleaseAll(seatComp);
         }
+    }
+
+    public bool IsAvailableForReman(EntityUid controller, EntityUid claimant, TimeSpan now)
+    {
+        // Disabled in v4.0: no static barricade/turret binding for AI soldiers
+        return false;
+    }
+
+    public bool TryFindAndClaimReman(EntityUid claimant, Vector2 pos, MapId map, float maxRange, TimeSpan now, out EntityUid bestEmplacement)
+    {
+        bestEmplacement = default;
+        var bestDist = maxRange;
+        var found = false;
+
+        var query = EntityQueryEnumerator<MarineEmplacementComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var comp, out var xform))
+        {
+            if (xform.MapID != map)
+                continue;
+
+            if (!IsAvailableForReman(uid, claimant, now))
+                continue;
+
+            var d = (_transform.GetWorldPosition(xform) - pos).Length();
+            if (d >= bestDist)
+                continue;
+
+            bestDist = d;
+            bestEmplacement = uid;
+            found = true;
+        }
+
+        if (found && TryComp<MarineEmplacementComponent>(bestEmplacement, out var chosen))
+            chosen.ClaimedBy = claimant;
+
+        return found;
+    }
+
+    public void ReleaseClaim(EntityUid controller, EntityUid claimant)
+    {
+        if (TryComp<MarineEmplacementComponent>(controller, out var comp) && comp.ClaimedBy == claimant)
+            comp.ClaimedBy = null;
+    }
+
+    public bool TryOccupyEmplacement(EntityUid controller, EntityUid soldier, MarineComponent soldierComp)
+    {
+        if (!TryComp<MarineEmplacementComponent>(controller, out var comp))
+            return false;
+
+        if (comp.GunnerUid is { } existing && Exists(existing) && _mobState.IsAlive(existing))
+            return false;
+
+        _transform.SetCoordinates(soldier, Transform(controller).Coordinates);
+        comp.GunnerUid = soldier;
+        comp.ClaimedBy = null;
+        comp.Destroyed = false;
+        soldierComp.Emplacement = controller;
+        return true;
     }
 
     private void ReleaseAll(MarineGunSeatComponent seat)

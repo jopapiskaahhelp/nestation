@@ -1,0 +1,14 @@
+- files:
+    - "mortar_fire.ogg"
+  license: "CC-BY-SA-3.0"
+  copyright: "RMC-14 Contributors (processed to mono 44.1kHz OGG for Nestation)"
+  source: "https://github.com/RMC-14/RMC-14"
+
+- files:
+    - "mortar_falling.ogg"
+    - "ak_farfire.ogg"
+    - "rifle_farfire1.ogg"
+    - "rifle_farfire2.ogg"
+  license: "CC-BY-SA-3.0"
+  copyright: "IS12-Coldfare / Interstation-Two-Twelve Contributors (processed to mono 44.1kHz OGG for Nestation)"
+  source: "https://github.com/Cosmic-Overlord/IS12-Coldfare"

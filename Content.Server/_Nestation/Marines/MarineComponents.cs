@@ -1,5 +1,8 @@
 // Nestation New City CC BY-NC 3.0
 using System.Numerics;
+using System.Threading;
+using System.Threading.Tasks;
+using Content.Server.NPC.Pathfinding;
 using Content.Shared._Nestation.Marines;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
@@ -65,6 +68,12 @@ public sealed partial class MarineComponent : Component
     public bool Neutral;
 
     [DataField]
+    public bool BaseStaff;
+
+    [DataField]
+    public string BaseStaffRole = string.Empty;
+
+    [DataField]
     public string Route = string.Empty;
 
     [DataField]
@@ -113,10 +122,10 @@ public sealed partial class MarineComponent : Component
     public float ShootRange = 14f;
 
     [DataField]
-    public float CriticalHealth = 20f;
+    public float CriticalHealth = 75f;
 
     [DataField]
-    public float DeadHealth = 30f;
+    public float DeadHealth = 115f;
 
     [DataField]
     public float SeparationRadius = 2f;
@@ -165,6 +174,42 @@ public sealed partial class MarineComponent : Component
 
     [DataField]
     public float RaiseRange = 2.1f;
+
+    [DataField]
+    public MarineRole Role = MarineRole.Auto;
+
+    [DataField]
+    public float Skill = 0.65f;
+
+    [DataField]
+    public int FragGrenades = -1;
+
+    [DataField]
+    public int SmokeGrenades = -1;
+
+    [DataField]
+    public int FlashGrenades = -1;
+
+    [DataField]
+    public int MedCharges = -1;
+
+    [DataField]
+    public int MagSize = -1;
+
+    [DataField]
+    public float ReloadTime = -1f;
+
+    [DataField]
+    public bool CanLeadSquad;
+
+    [DataField]
+    public bool IsWarCommander;
+
+    [DataField]
+    public int BreachCharges = -1;
+
+    [DataField]
+    public bool CanRemanEmplacement;
 
     public EntityUid? Gun;
     public EntityUid? Scene;
@@ -260,7 +305,157 @@ public sealed partial class MarineComponent : Component
     public bool WasMoving;
     public bool Holding;
     public Vector2? Home;
+    public Vector2? BaseGoal;
+    public TimeSpan BaseWaitUntil;
+    public TimeSpan NextBaseChatter;
+    public TimeSpan DiedAt;
     public Dictionary<EntityUid, TimeSpan> Ignored = new();
+
+    // v6.0 Crowbar door prying, stuck-door blacklist, shellshock, wounded cries & Engineer strongpoints
+    public EntityUid? PryingDoor;
+    public TimeSpan PryFinishAt;
+    public Dictionary<EntityUid, TimeSpan> BlockedDoors = new();
+    public TimeSpan ConcussedUntil;
+    public TimeSpan NextWoundedCry;
+    public TimeSpan NextEngineerBuild;
+    public Vector2? EngineerBuildPos;
+    public Vector2 EngineerBuildDir;
+    public TimeSpan? EngineerBuildFinishAt;
+    public TimeSpan PositionHoldUntil;
+
+    // --- Tactical AI Runtime State ---
+    public MarineRole TacticalRole = MarineRole.Rifleman;
+    public MarineTacticalMode TacticalMode = MarineTacticalMode.Advance;
+    public int SquadId = -1;
+    public bool IsBoundGroupA;
+    public float EffectiveSkill = 0.65f;
+    public float Morale = 1f;
+    public float Alertness;
+
+    // Stance & movement pace
+    public bool TacticalProne;
+    public TimeSpan ProneUntil;
+    public TimeSpan NextProneChange;
+    public bool AimHoldStill;
+    public TimeSpan AimHoldUntil;
+
+    // Magazine & reload
+    public int MagAmmo = 28;
+    public int EffectiveMagSize = 28;
+    public float EffectiveReloadTime = 2.3f;
+    public TimeSpan ReloadUntil;
+
+    // Ordnance & medical supplies
+    public int FragsLeft;
+    public int SmokesLeft;
+    public int FlashesLeft;
+    public int MedsLeft;
+    public TimeSpan NextGrenadeAt;
+    public TimeSpan NextSmokeAt;
+    public TimeSpan SelfAidUntil;
+    public TimeSpan NextSelfAidAt;
+    public EntityUid? RescueTarget;
+    public TimeSpan RescueHealUntil;
+    public TimeSpan NextRescueScan;
+
+    // Cover & peek-fire state
+    public Vector2? TacticalCoverPos;
+    public Vector2? TacticalPeekPos;
+    public Vector2? CoverThreatPos;
+    public bool CoverHasPeek;
+    public bool IsPeeking;
+    public TimeSpan PeekUntil;
+    public TimeSpan CoverHoldUntil;
+    public TimeSpan NextCoverEval;
+    public TimeSpan CoverCommittedUntil;
+
+    // Suppression & pre-aim
+    public Vector2? SuppressPos;
+    public TimeSpan SuppressUntil;
+    public Vector2? ThreatOrigin;
+    public TimeSpan ThreatOriginTime;
+
+    // Target motion tracking & burst tracking
+    public EntityUid? TrackedTarget;
+    public Vector2 TrackedPos;
+    public Vector2 TrackedVel;
+    public TimeSpan TrackedAt;
+    public int ShotsInBurst;
+
+    // Lateral sidestep to clear friendly-fire lane
+    public Vector2 SidestepDir;
+    public TimeSpan SidestepUntil;
+
+    // Hazard evasion
+    public Vector2? EvadeGoal;
+    public TimeSpan EvadeUntil;
+
+    // Emplacement re-manning
+    public EntityUid? TargetEmplacement;
+
+    // Sector scanning (when idle/guarding)
+    public float SectorScanAngle;
+    public TimeSpan NextSectorScan;
+
+    // Voice & comms
+    public TimeSpan NextTacticalVoice;
+    public TimeSpan LastDamagedShout;
+
+    // Hybrid A* Pathfinding state
+    public Task<PathResultEvent>? PathTask;
+    public CancellationTokenSource? PathCts;
+    public List<Vector2> Waypoints = new();
+    public int WaypointIndex;
+    public Vector2? PathGoal;
+    public TimeSpan NextPathRequest;
+
+    // Oscillation & anti-stuck tracker
+    public Vector2 OscAnchor;
+    public Vector2 OscLast;
+    public float OscDist;
+    public TimeSpan OscSince;
+
+    // --- v2.0 Enhanced Combat / CQB / Player Orders / Drag / MG Bailout ---
+    public EntityUid? ZeroedTarget;
+    public int ConsecutiveShotsOnTarget;
+
+    // Corner Overwatch & Combat Strafe (fixes open-field mannequin & heard-point drop!)
+    public Vector2? OverwatchPos;
+    public TimeSpan OverwatchUntil;
+    public Vector2 StrafeDir;
+    public TimeSpan StrafeUntil;
+    public int NoPeekFailCount;
+
+    // Buddy Drag (Medic/Rescuer drags critical comrade/player to hard cover before healing!)
+    public bool DraggingPatient;
+    public Vector2? DragSafeDest;
+    public TimeSpan DragStartedAt;
+
+    // Player command direct override (for non-squad or individual immediate actions like smoke/grenade/medic)
+    public EntityUid? PlayerOrderIssuer;
+    public PlayerCommandKind DirectPlayerOrder;
+    public Vector2 DirectOrderPos;
+    public Vector2 DirectOrderDir;
+    public TimeSpan DirectOrderUntil;
+
+    // Dynamic MG Gunner bailout & return (open sandbag MG nests)
+    public Vector2? OriginalMgPos;
+    public bool BailedFromMg;
+    public TimeSpan ReturnToMgAt;
+
+    // North QRF / Officer abilities
+    public bool IsQrfUnit;
+    public TimeSpan NextOfficerMortarAt;
+    public TimeSpan NextOfficerWhistleAt;
+
+    // v3.0 War Commander bodyguards, obstacle vaulting & C4 breaching
+    public EntityUid? BodyguardOf;
+    public int BreachChargesLeft;
+    public TimeSpan NextBreachAt;
+    public TimeSpan NextClimbAt;
+    public EntityUid? BlockedByObstacle;
+    public TimeSpan BlockedSince;
+    public bool LastPathFailed;
 }
 
 [RegisterComponent]
@@ -298,6 +493,9 @@ public sealed partial class MarineFlagpoleComponent : Component
     public float RaiseTime = 6f;
 
     [DataField]
+    public float RecaptureTime = 7.5f;
+
+    [DataField]
     public int ReinforcementCount = 4;
 
     [DataField]
@@ -316,6 +514,10 @@ public sealed partial class MarineFlagpoleComponent : Component
     public EntityUid? Raiser;
     public TimeSpan RaiseEnd;
     public TimeSpan RaisedAt;
+
+    // North Korean Army flag recapture state
+    public EntityUid? RecaptureRaiser;
+    public TimeSpan RecaptureEnd;
 }
 
 [RegisterComponent]
@@ -417,6 +619,8 @@ public sealed partial class MarineEmplacementComponent : Component
 
     public EntityUid? GunnerUid;
     public EntityUid? SeatUid;
+    public EntityUid? ClaimedBy;
+    public TimeSpan GunnerDiedAt;
     public bool Destroyed;
     public List<EntityUid> Pieces = new();
 }
