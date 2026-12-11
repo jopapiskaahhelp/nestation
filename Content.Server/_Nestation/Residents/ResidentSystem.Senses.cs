@@ -1,18 +1,20 @@
 // Nestation New City CC BY-NC 3.0
+using Robust.Shared.Random;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Humanoid;
-using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs;
+using Content.Shared.Projectiles;
+using Content.Shared.Mobs.Components;
 using Content.Shared.NPC.Components;
 using Content.Shared.Weapons.Ranged.Components;
-using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
+using Content.Shared.Zombies;
+using Robust.Shared.Map;
 using Robust.Shared.Player;
-using Robust.Shared.Random;
 
 namespace Content.Server._Nestation.Residents;
 
@@ -43,7 +45,7 @@ public sealed partial class ResidentSystem
 
     private void Perceive(EntityUid uid, ResidentComponent comp, TransformComponent xform, TimeSpan now)
     {
-        if (now < comp.NextPerceive)
+        if (now < comp.NextPerceive || comp.HiddenIn != null)
             return;
 
         comp.NextPerceive = now + TimeSpan.FromSeconds(0.8f);
@@ -148,7 +150,24 @@ public sealed partial class ResidentSystem
 
         var hostile = dead ? null : HostileId(other);
 
-        if (hostile != null && !person)
+        if (HasComp<ZombieComponent>(other))
+        {
+            if (dead)
+            {
+                id = "saw-zombie-corpse";
+                cooldown = 120f;
+            }
+            else
+            {
+                var zombiePos = _transform.GetWorldPosition(other);
+                var count = CountZombies(_transform.GetMapCoordinates(other), 9f, null);
+                var distance = (zombiePos - _transform.GetWorldPosition(uid)).Length();
+                id = !comp.ZombieEverSeen ? "zombie-first" : count >= 3 ? "zombie-horde" : distance < 4f ? "zombie-near" : "zombie-seen";
+                danger = count >= 3 ? 0.95f : 0.75f;
+                cooldown = 12f;
+            }
+        }
+        else if (hostile != null && !person)
         {
             id = hostile;
             danger = HostileDanger.GetValueOrDefault(hostile, 0.5f);
@@ -296,6 +315,16 @@ public sealed partial class ResidentSystem
         var now = _timing.CurTime;
         comp.LastDamaged = now;
 
+        if (TryComp<ResidentZombieComponent>(uid, out var zombieBrain))
+        {
+            zombieBrain.DodgeUntil = now + TimeSpan.FromSeconds(0.6f);
+            zombieBrain.DodgeSide = _random.Prob(0.5f) ? 1 : -1;
+            return;
+        }
+
+        if (comp.HiddenIn != null)
+            Emerge(uid, comp, now);
+
         var hp = HealthFraction(uid);
         var attacker = args.Origin;
         string id;
@@ -304,7 +333,9 @@ public sealed partial class ResidentSystem
 
         if (attacker is { } source && source != uid && Exists(source))
         {
-            if (HostileId(source) != null && !HasComp<HumanoidProfileComponent>(source))
+            if (HasComp<ZombieComponent>(source))
+                id = "zombie-bitten";
+            else if (HostileId(source) != null && !HasComp<HumanoidProfileComponent>(source))
                 id = "attacked-hostile";
             else if (HasComp<HumanoidProfileComponent>(source))
                 id = "attacked-person";
@@ -365,7 +396,7 @@ public sealed partial class ResidentSystem
         if (!OffCooldown(comp, attacker ?? uid, id, cooldown))
             return;
 
-        Respond(uid, comp, id, attacker, id == "attacked-hostile" ? 0.6f : 0f, stim);
+        Respond(uid, comp, id, attacker, id == "zombie-bitten" ? 0.9f : id == "attacked-hostile" ? 0.6f : 0f, stim);
     }
 
     private void OnAnyDamaged(EntityUid uid, TransformComponent xform, DamageChangedEvent args)
@@ -380,6 +411,7 @@ public sealed partial class ResidentSystem
         {
             _nextBang = now + TimeSpan.FromSeconds(6);
             var map = _transform.GetMapCoordinates(uid);
+            ZombieHear(map, 35f);
             foreach (var other in _lookup.GetEntitiesInRange<ResidentComponent>(map, 25f, LookupFlags.Dynamic | LookupFlags.Uncontained))
             {
                 if (other.Owner == uid || !_mobState.IsAlive(other.Owner))
@@ -439,13 +471,33 @@ public sealed partial class ResidentSystem
         }
     }
 
-    private void OnAnyGunShot(Entity<TransformComponent> ent, ref GunShotEvent args)
+    private readonly HashSet<EntityUid> _seenProjectiles = new();
+
+    private void PollGunfire()
     {
         if (Count<ResidentComponent>() == 0)
+        {
+            _seenProjectiles.Clear();
             return;
+        }
 
-        var shooter = args.User;
-        var map = _transform.GetMapCoordinates(ent.Owner);
+        var current = new HashSet<EntityUid>();
+        var query = EntityQueryEnumerator<ProjectileComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var projectile, out var xform))
+        {
+            current.Add(uid);
+            if (!_seenProjectiles.Add(uid) || projectile.Shooter is not { } shooter)
+                continue;
+
+            OnGunNoise(shooter, _transform.GetMapCoordinates(uid, xform));
+        }
+
+        _seenProjectiles.IntersectWith(current);
+    }
+
+    private void OnGunNoise(EntityUid shooter, MapCoordinates map)
+    {
+        ZombieHear(map, 40f);
         foreach (var listener in _lookup.GetEntitiesInRange<ResidentComponent>(map, 28f, LookupFlags.Dynamic | LookupFlags.Uncontained))
         {
             var id = listener.Owner;

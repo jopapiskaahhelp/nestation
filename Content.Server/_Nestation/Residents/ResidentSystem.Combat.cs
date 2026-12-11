@@ -1,11 +1,12 @@
 // Nestation New City CC BY-NC 3.0
+using Robust.Shared.Random;
 using System.Numerics;
 using Content.Server.NPC.Components;
 using Content.Shared.Item;
 using Content.Shared.Weapons.Melee;
+using Content.Shared.Zombies;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
-using Robust.Shared.Random;
 
 namespace Content.Server._Nestation.Residents;
 
@@ -128,7 +129,9 @@ public sealed partial class ResidentSystem
         comp.TaskTarget = null;
         comp.FightUntil = now + TimeSpan.FromSeconds(25);
 
+        comp.CuffTarget = null;
         TryGrabWeapon(uid, comp);
+        WieldBest(uid, comp, now);
 
         if (_random.Prob(0.6f))
             Say(uid, comp, "fight-start", NameOf(target), force: true);
@@ -150,6 +153,19 @@ public sealed partial class ResidentSystem
         if (dist > 18f)
         {
             EndFight(uid, comp, now, false);
+            return;
+        }
+
+        FightTactics(uid, comp, xform, target, now);
+
+        if (comp.CuffTarget == target)
+        {
+            if (ThinkCuffing(uid, comp, xform, target, now))
+                return;
+        }
+        else if (_standing.IsDown(target) && CanCuff(uid, comp, target) && !HasComp<ZombieComponent>(target) && dist < 9f)
+        {
+            StartCuffing(uid, comp, target);
             return;
         }
 
@@ -180,6 +196,9 @@ public sealed partial class ResidentSystem
 
     private void EndFight(EntityUid uid, ResidentComponent comp, TimeSpan now, bool won)
     {
+        comp.CuffTarget = null;
+        comp.ThrownAt = null;
+        var killedZombie = won && comp.Target is { } fought && Exists(fought) && HasComp<ZombieComponent>(fought);
         RemComp<NPCMeleeCombatComponent>(uid);
         StopMoving(uid);
 
@@ -188,7 +207,9 @@ public sealed partial class ResidentSystem
         comp.Walking = true;
         comp.PauseUntil = now + TimeSpan.FromSeconds(_random.NextFloat(2f, 4f));
 
-        if (won && _random.Prob(0.7f))
+        if (killedZombie)
+            Say(uid, comp, "zombie-kill", force: true);
+        else if (won && _random.Prob(0.7f))
             Say(uid, comp, "fight-win", force: true);
         else if (_random.Prob(0.5f))
             Say(uid, comp, "relief", force: true);

@@ -1,19 +1,24 @@
 light_mode unshaded;
 
 uniform sampler2D SCREEN_TEXTURE;
+uniform sampler2D EMISSION_TEXTURE;
 uniform highp float strength;
 uniform highp float saturation;
 uniform highp float contrast;
 uniform highp float tint;
 uniform highp float glow;
+uniform highp float glowSize;
+uniform highp float glowThreshold;
 uniform highp float vignette;
 uniform highp float haze;
 uniform highp float warmth;
 
-const highp vec3 shadowColor = vec3(0.05, 0.75, 0.85);
-const highp vec3 highlightColor = vec3(1.0, 0.38, 0.62);
+const highp vec3 shadowColor = vec3(0.45, 0.22, 0.65);
+const highp vec3 midColor = vec3(1.0, 0.40, 0.55);
+const highp vec3 highlightColor = vec3(1.0, 0.58, 0.32);
 const highp vec3 hazeColor = vec3(0.80, 0.68, 0.66);
-const highp vec3 warmShift = vec3(1.04, 0.995, 0.94);
+const highp vec3 warmShift = vec3(1.06, 0.99, 0.90);
+const highp vec3 haloShift = vec3(1.0, 0.88, 0.74);
 const highp vec3 lumaWeights = vec3(0.2126, 0.7152, 0.0722);
 
 highp vec3 toDisplay(highp vec3 c)
@@ -26,28 +31,34 @@ highp vec3 toLinear(highp vec3 c)
     return pow(max(c, vec3(0.0)), vec3(2.2));
 }
 
-highp vec3 screenAt(highp vec2 uv)
+highp vec3 emissionAt(highp vec2 uv)
 {
-    return toDisplay(zTextureSpec(SCREEN_TEXTURE, uv).rgb);
+    return max(texture2D(EMISSION_TEXTURE, uv).rgb - glowThreshold, 0.0);
 }
 
-highp vec3 brightPart(highp vec2 uv)
+highp vec3 halo(highp vec2 uv)
 {
-    return max(screenAt(uv) - 0.72, 0.0);
-}
+    highp float screenHeight = 1.0 / SCREEN_PIXEL_SIZE.y;
+    highp float radius = glowSize * 0.05 * screenHeight;
+    highp vec3 sum = emissionAt(uv);
+    highp float weightSum = 1.0;
 
-highp vec3 bleed(highp vec2 uv, highp vec2 radius)
-{
-    highp vec3 sum = vec3(0.0);
-    sum += brightPart(uv + vec2(radius.x, 0.0));
-    sum += brightPart(uv - vec2(radius.x, 0.0));
-    sum += brightPart(uv + vec2(0.0, radius.y));
-    sum += brightPart(uv - vec2(0.0, radius.y));
-    sum += brightPart(uv + radius * 0.7071);
-    sum += brightPart(uv - radius * 0.7071);
-    sum += brightPart(uv + vec2(radius.x, -radius.y) * 0.7071);
-    sum += brightPart(uv + vec2(-radius.x, radius.y) * 0.7071);
-    return sum * 0.125;
+    for (int ring = 1; ring <= 4; ring++)
+    {
+        highp float f = float(ring) * 0.25;
+        highp float w = exp(-3.0 * f * f);
+        highp float twist = mod(float(ring), 2.0) * 0.3927;
+
+        for (int k = 0; k < 8; k++)
+        {
+            highp float angle = float(k) * 0.7853982 + twist;
+            highp vec2 offset = vec2(cos(angle), sin(angle)) * f * radius * SCREEN_PIXEL_SIZE;
+            sum += emissionAt(uv + offset) * w;
+            weightSum += w;
+        }
+    }
+
+    return sum / weightSum;
 }
 
 void fragment()
@@ -58,19 +69,20 @@ void fragment()
 
     if (glow > 0.0)
     {
-        highp vec3 halo = bleed(uv, SCREEN_PIXEL_SIZE * 4.0)
-            + bleed(uv, SCREEN_PIXEL_SIZE * 11.0)
-            + bleed(uv, SCREEN_PIXEL_SIZE * 24.0);
-        c += halo * glow * 0.35;
+        highp vec3 bloom = halo(uv) * haloShift;
+        bloom = vec3(1.0) - exp(-bloom * 8.0);
+        c += bloom * glow;
     }
 
     c = mix(c, c * warmShift, warmth);
 
     highp float luma = dot(c, lumaWeights);
     highp float shadowWeight = 1.0 - smoothstep(0.0, 0.5, luma);
-    highp float highlightWeight = smoothstep(0.4, 1.0, luma);
-    c += shadowColor * shadowWeight * tint * 0.035;
-    c += highlightColor * highlightWeight * tint * 0.06;
+    highp float midWeight = smoothstep(0.12, 0.45, luma) * (1.0 - smoothstep(0.55, 0.85, luma));
+    highp float highlightWeight = smoothstep(0.45, 1.0, luma);
+    c += shadowColor * shadowWeight * tint * 0.04;
+    c += midColor * midWeight * tint * 0.035;
+    c += highlightColor * highlightWeight * tint * 0.05;
     c += hazeColor * haze * (1.0 - luma) * 0.10;
 
     luma = dot(c, lumaWeights);

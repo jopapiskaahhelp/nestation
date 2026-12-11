@@ -164,6 +164,8 @@ public static class ResidentBioGenerator
         comp.Curiosity = Math.Clamp(0.4f + (traits.HasFlag(ResidentTrait.Curious) ? 0.35f : 0f) + rng.NextFloat(-0.1f, 0.1f), 0.05f, 0.98f);
         comp.Diligence = Math.Clamp(0.5f + (traits.HasFlag(ResidentTrait.Hardworking) ? 0.3f : 0f) - (traits.HasFlag(ResidentTrait.Lazy) ? 0.3f : 0f) + rng.NextFloat(-0.1f, 0.1f), 0.05f, 0.98f);
 
+        comp.Inquisitive = traits.HasFlag(ResidentTrait.Curious) || rng.Prob(0.4f);
+
         var born = female ? "Родилась" : "Родился";
         bio.Short = $"{born} {bio.Origin}. Раньше {bio.Past}. Любит {bio.Hobby}.";
         bio.Backstory = $"{bio.FullName}, {age} лет, {speciesName}. {born} {bio.Origin}. Раньше {bio.Past}. Любит {bio.Hobby}. Боится {bio.Fear}. Мечтает {bio.Dream}. Привычка: {bio.Habit}.";

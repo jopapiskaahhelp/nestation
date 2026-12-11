@@ -13,6 +13,7 @@ public sealed partial class MiamiGradeOverlay : Overlay
 
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private IOverlayManager _overlays = default!;
     [Dependency] private ILogManager _log = default!;
     [Dependency] private IPrototypeManager _proto = default!;
 
@@ -39,6 +40,8 @@ public sealed partial class MiamiGradeOverlay : Overlay
         _cvars.Track(NestationLightCVars.MiamiTint, v => _shaderInst.SetParameter("tint", MathF.Max(0f, v)));
         _cvars.Track(NestationLightCVars.MiamiGlow, v => _shaderInst.SetParameter("glow", MathF.Max(0f, v)));
         _cvars.Track(NestationLightCVars.MiamiVignette, v => _shaderInst.SetParameter("vignette", Math.Clamp(v, 0f, 1f)));
+        _cvars.Track(NestationLightCVars.MiamiGlowSize, v => _shaderInst.SetParameter("glowSize", Math.Clamp(v, 0.1f, 4f)));
+        _cvars.Track(NestationLightCVars.MiamiGlowThreshold, v => _shaderInst.SetParameter("glowThreshold", Math.Clamp(v, 0f, 1f)));
         _cvars.Track(NestationLightCVars.MiamiHaze, v => _shaderInst.SetParameter("haze", MathF.Max(0f, v)));
         _cvars.Track(NestationLightCVars.MiamiWarmth, v => _shaderInst.SetParameter("warmth", Math.Clamp(v, 0f, 1f)));
     }
@@ -68,6 +71,15 @@ public sealed partial class MiamiGradeOverlay : Overlay
 
         var handle = args.WorldHandle;
         _shaderInst.SetParameter("SCREEN_TEXTURE", ScreenTexture);
+
+        var emission = Texture.Black;
+        if (_overlays.TryGetOverlay<LightEmissionOverlay>(out var source)
+            && source.TryGetEmission(args.Viewport, args.MapId, out var emissionTexture, out _))
+        {
+            emission = emissionTexture;
+        }
+
+        _shaderInst.SetParameter("EMISSION_TEXTURE", emission);
         handle.UseShader(_shaderInst);
         handle.DrawRect(args.WorldBounds, Color.White);
         handle.UseShader(null);

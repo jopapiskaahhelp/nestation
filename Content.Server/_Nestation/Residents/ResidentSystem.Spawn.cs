@@ -1,13 +1,13 @@
 // Nestation New City CC BY-NC 3.0
-using Content.Shared.Humanoid.Prototypes;
+using Robust.Shared.Random;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Movement.Components;
 using Content.Shared.NPC;
 using Content.Shared.Preferences;
 using Content.Shared.SSDIndicator;
 using Content.Shared.Speech.Components;
 using Robust.Shared.Map;
-using Robust.Shared.Random;
 
 namespace Content.Server._Nestation.Residents;
 

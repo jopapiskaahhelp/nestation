@@ -1,7 +1,7 @@
 // Nestation New City CC BY-NC 3.0
+using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Body.Components;
 using Content.Shared.Nutrition.Components;
-using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Nutrition.Prototypes;
 using Robust.Shared.Prototypes;
 
@@ -53,6 +53,8 @@ public sealed partial class ResidentSystem
 
         if (IsBleeding(uid) && OffCooldown(comp, uid, "bleeding", 20f))
             Respond(uid, comp, "bleeding", null, 0f, Stimulus.Noise);
+
+        UpdateInfection(uid, comp, now);
 
         if (comp.Healing && HealthFraction(uid) >= 0.9f)
         {

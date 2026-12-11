@@ -9,7 +9,7 @@ namespace Content.Shared._Nestation.CCVars;
 public sealed class NestationLightCVars : CVars
 {
     public static readonly CVarDef<bool> GlobalIllumination =
-        CVarDef.Create("lighting.gi", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("lighting.gi", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     public static readonly CVarDef<int> GlobalIlluminationRays =
         CVarDef.Create("lighting.gi_rays", 12, CVar.CLIENTONLY | CVar.ARCHIVE);
@@ -69,10 +69,10 @@ public sealed class NestationLightCVars : CVars
         CVarDef.Create("lighting.miami_contrast", 1.03f, CVar.SERVER | CVar.REPLICATED);
 
     public static readonly CVarDef<float> MiamiTint =
-        CVarDef.Create("lighting.miami_tint", 0f, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("lighting.miami_tint", 0.8f, CVar.SERVER | CVar.REPLICATED);
 
     public static readonly CVarDef<float> MiamiGlow =
-        CVarDef.Create("lighting.miami_glow", 0.4f, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("lighting.miami_glow", 0f, CVar.SERVER | CVar.REPLICATED);
 
     public static readonly CVarDef<float> MiamiVignette =
         CVarDef.Create("lighting.miami_vignette", 0f, CVar.SERVER | CVar.REPLICATED);
@@ -81,5 +81,11 @@ public sealed class NestationLightCVars : CVars
         CVarDef.Create("lighting.miami_haze", 0f, CVar.SERVER | CVar.REPLICATED);
 
     public static readonly CVarDef<float> MiamiWarmth =
-        CVarDef.Create("lighting.miami_warmth", 0.25f, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("lighting.miami_warmth", 0.4f, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<float> MiamiGlowSize =
+        CVarDef.Create("lighting.miami_glow_size", 1f, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<float> MiamiGlowThreshold =
+        CVarDef.Create("lighting.miami_glow_threshold", 0.02f, CVar.SERVER | CVar.REPLICATED);
 }

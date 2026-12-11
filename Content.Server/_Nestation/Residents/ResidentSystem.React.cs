@@ -1,8 +1,9 @@
 // Nestation New City CC BY-NC 3.0
+using Robust.Shared.Random;
+using System.Text.RegularExpressions;
 using Content.Shared.Humanoid;
 using Content.Shared.Speech;
 using Robust.Shared.Player;
-using Robust.Shared.Random;
 
 namespace Content.Server._Nestation.Residents;
 
@@ -26,9 +27,10 @@ public sealed partial class ResidentSystem
         { "hear-medic", 0.1f },
         { "hear-security", 0.2f },
         { "hear-order-stop", 0.1f },
+        { "hear-zombie", 0.5f },
     };
 
-    public void Respond(EntityUid uid, ResidentComponent comp, string id, EntityUid? subject, float danger, Stimulus stim, string related = "")
+    public void Respond(EntityUid uid, ResidentComponent comp, string id, EntityUid? subject, float danger, Stimulus stim, string related = "", string item = "")
     {
         if (!_mobState.IsAlive(uid))
             return;
@@ -53,6 +55,11 @@ public sealed partial class ResidentSystem
                 comp.AvoidAreas[comp.Area] = now + TimeSpan.FromSeconds(150);
         }
 
+        if (ZombieSightIds.Contains(id))
+            MarkZombieSeen(uid, comp, now);
+        else if (id == "hear-zombie" && _random.Prob(0.7f))
+            HearZombieAlarm(uid, comp, comp.Area, subjectName, now);
+
         var decision = Decide(uid, comp, id, subject, danger, stim);
         var urgent = danger >= 0.4f
             || stim == Stimulus.Attacked
@@ -69,7 +76,7 @@ public sealed partial class ResidentSystem
 
         var spoke = false;
         if (_random.Prob(chance))
-            spoke = Say(uid, comp, id, subjectName, force: urgent);
+            spoke = Say(uid, comp, id, subjectName, item: item, force: urgent);
 
         if (!spoke && decision == Reaction.Flee && _random.Prob(0.5f))
             Say(uid, comp, "flee-start", force: true);
@@ -89,20 +96,6 @@ public sealed partial class ResidentSystem
                 var relation = Relate(comp, who);
                 relation.Affinity = Math.Max(-100f, relation.Affinity - 40f);
                 relation.Fear = Math.Min(1f, relation.Fear + 0.4f);
-                break;
-            }
-            case "pulled":
-            {
-                var relation = Relate(comp, who);
-                relation.Affinity = Math.Max(-100f, relation.Affinity - 10f);
-                relation.Fear = Math.Min(1f, relation.Fear + 0.15f);
-                break;
-            }
-            case "robbed":
-            {
-                var relation = Relate(comp, who);
-                relation.Affinity = Math.Max(-100f, relation.Affinity - 35f);
-                relation.Fear = Math.Min(1f, relation.Fear + 0.2f);
                 break;
             }
             case "friend-attacked":
@@ -137,6 +130,9 @@ public sealed partial class ResidentSystem
 
     private Reaction Decide(EntityUid uid, ResidentComponent comp, string id, EntityUid? subject, float danger, Stimulus stim)
     {
+        if (id.StartsWith("zombie-"))
+            return DecideZombie(uid, comp, id, subject);
+
         var hp = HealthFraction(uid);
         var bravery = comp.Courage * 0.6f
             + hp * 0.25f
@@ -146,6 +142,14 @@ public sealed partial class ResidentSystem
         var noise = _random.NextFloat(-0.1f, 0.15f);
         var hasSubject = subject is { } s && Exists(s) && _mobState.IsAlive(s);
 
+        if (id == "pulled-start" || id == "stolen-item")
+        {
+            if (hasSubject && hp > 0.4f && _random.Prob(comp.Aggression * 0.5f + comp.Courage * 0.4f))
+                return Reaction.Fight;
+
+            return Reaction.None;
+        }
+
         switch (stim)
         {
             case Stimulus.Attacked:
@@ -153,7 +157,7 @@ public sealed partial class ResidentSystem
                 if (!hasSubject || hp < 0.35f)
                     return Reaction.Flee;
 
-                if (id == "attacked-person" || id == "pulled" || id == "robbed")
+                if (id == "attacked-person")
                 {
                     var chance = comp.Aggression * 0.55f + comp.Courage * 0.45f;
                     return _random.Prob(chance) ? Reaction.Fight : Reaction.Flee;
@@ -244,7 +248,9 @@ public sealed partial class ResidentSystem
                 if (comp.State == ResidentState.Flee || comp.State == ResidentState.Fight)
                     break;
 
-                StopMoving(uid);
+                if (!IsObstacleBusy(uid))
+                    StopMoving(uid);
+
                 ReleasePose(uid, comp);
                 comp.State = ResidentState.Observe;
                 comp.PauseUntil = now + TimeSpan.FromSeconds(_random.NextFloat(2f, 5f));
@@ -260,14 +266,44 @@ public sealed partial class ResidentSystem
         return _melee.TryGetWeapon(uid, out var weapon, out _) && weapon != uid;
     }
 
+    private static readonly Regex WordSplit = new(@"[^\p{L}]+", RegexOptions.Compiled);
+
+    private bool HasPhrase(string id)
+    {
+        return _loc.TryGetString($"resident-ev-{id}-1", out _);
+    }
+
+    private string Variant(ResidentRelation relation, string id)
+    {
+        var suffix = relation.Affinity >= 30f ? "-friend" : relation.Affinity <= -20f ? "-enemy" : relation.Meetings >= 4 ? "-again" : string.Empty;
+        if (suffix != string.Empty && HasPhrase(id + suffix))
+            return id + suffix;
+
+        return id;
+    }
+
+    private static string Normalize(string text)
+    {
+        return text.ToLowerInvariant().Replace('ё', 'е');
+    }
+
     private void OnListen(EntityUid uid, ResidentComponent comp, ListenEvent args)
     {
         var source = args.Source;
         if (source == uid || !HasComp<ActorComponent>(source) || HasComp<ActorComponent>(uid) || !_mobState.IsAlive(uid))
             return;
 
+        if (HasComp<ResidentZombieComponent>(uid))
+        {
+            ZombieHear(_transform.GetMapCoordinates(source), 22f);
+            return;
+        }
+
+        if (comp.HiddenIn != null)
+            return;
+
         var now = _timing.CurTime;
-        var message = args.Message.ToLowerInvariant().Replace('ё', 'е');
+        var message = Normalize(args.Message);
         var id = "hear-other";
         foreach (var (words, intent) in ResidentCatalog.Intents)
         {
@@ -294,9 +330,24 @@ public sealed partial class ResidentSystem
         var sourceName = NameOf(source);
         var distance = (_transform.GetWorldPosition(source) - _transform.GetWorldPosition(uid)).Length();
 
-        var mention = message.Contains(comp.Bio.FirstName.ToLowerInvariant().Replace('ё', 'е'));
-        var alarming = id == "hear-help" || id == "hear-warning" || id == "hear-fire" || id == "hear-medic" || id == "hear-security";
-        var addressed = mention || distance <= 3.5f || (distance <= 10f && alarming);
+        var first = Normalize(comp.Bio.FirstName);
+        var last = Normalize(comp.Bio.LastName);
+        var mention = message.Contains(first) || (last != string.Empty && message.Contains(last));
+
+        var spoken = new HashSet<string>(WordSplit.Split(message));
+        var addressWord = false;
+        foreach (var word in ResidentCatalog.AddressWords)
+        {
+            if (!spoken.Contains(word))
+                continue;
+
+            addressWord = true;
+            break;
+        }
+
+        var alarming = id == "hear-help" || id == "hear-warning" || id == "hear-fire" || id == "hear-medic"
+            || id == "hear-security" || id == "hear-zombie";
+        var addressed = mention || distance <= 3.5f || (addressWord && distance <= 8f) || (distance <= 10f && alarming);
         if (!addressed)
             return;
 
@@ -311,6 +362,7 @@ public sealed partial class ResidentSystem
                 break;
             case "hear-compliment":
             case "hear-thanks":
+            case "hear-cheer":
                 relation.Affinity = Math.Min(100f, relation.Affinity + 6f);
                 break;
             case "hear-insult":
@@ -323,7 +375,7 @@ public sealed partial class ResidentSystem
         }
 
         if (ResidentCatalog.Memory.TryGetValue(id, out var memory))
-            Remember(comp, id, memory.Replace("{area}", comp.Area).Replace("{target}", sourceName), source, 1f);
+            Remember(comp, id, memory.Replace("{area}", ResidentCatalog.AreaName(comp.Area)).Replace("{target}", sourceName), source, 1f);
 
         if (IntentDanger.TryGetValue(id, out var danger))
         {
@@ -333,7 +385,9 @@ public sealed partial class ResidentSystem
 
         if (comp.State != ResidentState.Flee && comp.State != ResidentState.Fight)
         {
-            StopMoving(uid);
+            if (!IsObstacleBusy(uid))
+                StopMoving(uid);
+
             FaceToward(uid, source);
             ReleasePose(uid, comp);
             comp.State = ResidentState.Observe;
@@ -343,6 +397,95 @@ public sealed partial class ResidentSystem
         if (id == "hear-other" && !mention && distance > 2f && !_random.Prob(0.5f))
             return;
 
-        Schedule(comp, id, sourceName, string.Empty, _random.NextFloat(0.8f, 1.8f));
+        var replyId = Variant(relation, id);
+        var area = string.Empty;
+        var item = string.Empty;
+
+        switch (id)
+        {
+            case "hear-where-zombie":
+                replyId = comp.ZombieAreas.Count > 0 ? "zombie-remind" : "gossip-none";
+                area = LatestZombieArea(comp);
+                break;
+            case "hear-rumor":
+                if (comp.ZombieAware)
+                {
+                    replyId = "gossip-zombie";
+                    area = LatestZombieArea(comp);
+                }
+                else if (comp.KnownLoot.Count > 0)
+                {
+                    var known = comp.KnownLoot[^1];
+                    replyId = "gossip-loot";
+                    item = known.Category;
+                    area = known.Area;
+                }
+                else
+                {
+                    foreach (var (avoidArea, until) in comp.AvoidAreas)
+                    {
+                        if (until <= now)
+                            continue;
+
+                        replyId = "gossip-danger";
+                        area = avoidArea;
+                        break;
+                    }
+                }
+
+                break;
+            case "hear-where-weapon":
+            case "hear-weapon":
+                foreach (var known in comp.KnownLoot)
+                {
+                    if (!NeedMatchesCategory(NeedKind.Weapon, known.Category))
+                        continue;
+
+                    replyId = "loot-weapon-known";
+                    item = known.Category;
+                    area = known.Area;
+                }
+
+                break;
+            case "hear-medkit":
+                foreach (var known in comp.KnownLoot)
+                {
+                    if (!NeedMatchesCategory(NeedKind.Medicine, known.Category))
+                        continue;
+
+                    replyId = "loot-medicine-known";
+                    item = known.Category;
+                    area = known.Area;
+                }
+
+                break;
+            case "hear-loot":
+                if (comp.KnownLoot.Count > 0)
+                {
+                    var known = comp.KnownLoot[^1];
+                    replyId = "loot-share";
+                    item = known.Category;
+                    area = known.Area;
+                }
+
+                break;
+            case "hear-barricade":
+                if (comp.ZombieAware && comp.Courage < 0.75f)
+                    SetMode(uid, comp, SurvivalMode.Barricade, now);
+
+                break;
+            case "hear-hide":
+                if (comp.ZombieAware && comp.Courage < 0.75f)
+                    SetMode(uid, comp, SurvivalMode.Hide, now);
+
+                break;
+            case "hear-fight-help":
+                if (comp.ZombieAware && HasMeleeWeapon(uid) && comp.Courage > 0.4f)
+                    SetMode(uid, comp, SurvivalMode.Defend, now);
+
+                break;
+        }
+
+        Schedule(comp, replyId, sourceName, item, _random.NextFloat(0.8f, 1.8f), area);
     }
 }

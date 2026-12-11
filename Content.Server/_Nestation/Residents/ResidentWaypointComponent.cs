@@ -11,10 +11,13 @@ public sealed partial class ResidentWaypointComponent : Component
     public int Order;
 
     [DataField]
-    public string Area = "hallway";
+    public string Area = "auto";
 
     [DataField]
     public ResidentWaypointKind Kind = ResidentWaypointKind.Walk;
+
+    [DataField]
+    public bool Open = true;
 
     [DataField]
     public float DwellMin = 15f;

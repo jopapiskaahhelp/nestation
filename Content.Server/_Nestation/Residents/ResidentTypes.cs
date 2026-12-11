@@ -40,6 +40,45 @@ public enum ResidentTaskKind : byte
     None,
     Pickup,
     Locker,
+    Door,
+    HideSpot,
+}
+
+public enum SurvivalMode : byte
+{
+    None,
+    Arm,
+    Defend,
+    Barricade,
+    Hide,
+    Scout,
+}
+
+public enum NeedKind : byte
+{
+    Food,
+    Drink,
+    Medicine,
+    Weapon,
+    Cigarette,
+    Lighter,
+    Alcohol,
+    Cuffs,
+    Peel,
+    WaterBucket,
+}
+
+public enum ZombieTactic : byte
+{
+    Idle,
+    Gather,
+    Patrol,
+    Lurk,
+    Investigate,
+    Track,
+    Stalk,
+    Charge,
+    Retreat,
 }
 
 public enum ResidentWaypointKind : byte
@@ -106,4 +145,14 @@ public sealed class ResidentPendingLine
     public string Id = string.Empty;
     public string Target = string.Empty;
     public string Item = string.Empty;
+    public string Area = string.Empty;
+}
+
+public sealed class KnownLoot
+{
+    public EntityUid Entity;
+    public string Category = string.Empty;
+    public string Area = string.Empty;
+    public bool IsLocker;
+    public TimeSpan Seen;
 }

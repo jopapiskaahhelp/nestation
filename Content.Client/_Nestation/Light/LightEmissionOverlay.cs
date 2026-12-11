@@ -24,6 +24,7 @@ public sealed partial class LightEmissionOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> _emissionShader = "GiEmissionExtract";
     private static readonly ProtoId<ShaderPrototype> _maskShader = "GiClear";
+    private static readonly ProtoId<ShaderPrototype> _copyShader = "LightTonemapCopy";
 
     private const float EmissionScale = 0.25f;
     private const float MovingSpriteMargin = 0.25f;
@@ -51,6 +52,7 @@ public sealed partial class LightEmissionOverlay : Overlay
     private readonly SharedTransformSystem _xform;
     private readonly ShaderInstance _emissionShaderInst;
     private readonly ShaderInstance _maskShaderInst;
+    private readonly ShaderInstance _copyShaderInst;
     private readonly CVarSubscriptions _cvars;
 
     private readonly HashSet<Entity<SpriteComponent>> _movingSprites = [];
@@ -60,6 +62,8 @@ public sealed partial class LightEmissionOverlay : Overlay
     private bool _emissionOn;
     private float _threshold;
     private float _strength;
+    private float _bloomBlur;
+    private bool _bloomOn;
 
     public LightEmissionOverlay()
     {
@@ -72,11 +76,14 @@ public sealed partial class LightEmissionOverlay : Overlay
         _xform = _entMan.System<SharedTransformSystem>();
         _emissionShaderInst = _proto.Index(_emissionShader).InstanceUnique();
         _maskShaderInst = _proto.Index(_maskShader).InstanceUnique();
+        _copyShaderInst = _proto.Index(_copyShader).InstanceUnique();
 
         _cvars = new CVarSubscriptions(_cfg);
         _cvars.Track(NestationLightCVars.GlobalIllumination, v => _giOn = v);
         _cvars.Track(NestationLightCVars.GlobalIlluminationEmission, v => _emissionOn = v);
         _cvars.Track(NestationLightCVars.GlobalIlluminationEmissionThreshold, v => _threshold = Math.Clamp(v, 0f, 1f));
+        _cvars.Track(NestationLightCVars.MiamiGlow, v => _bloomOn = v > 0f);
+        _cvars.Track(NestationLightCVars.MiamiGlowSize, v => _bloomBlur = 14f * Math.Clamp(v, 0f, 4f));
         _cvars.Track(NestationLightCVars.GlobalIlluminationEmissionStrength, v => _strength = MathF.Max(0f, v));
     }
 
@@ -111,12 +118,26 @@ public sealed partial class LightEmissionOverlay : Overlay
 
             res.Emission?.Dispose();
             res.Emission = null;
+            res.Bloom?.Dispose();
+            res.Bloom = null;
+            res.BloomBuffer?.Dispose();
+            res.BloomBuffer = null;
             try
             {
                 res.Emission = _clyde.CreateRenderTarget(size,
                     new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba16F),
                     _smoothSampling,
                     name: "gi-emission");
+
+                var bloomSize = new Vector2i(Math.Max(1, size.X / 2), Math.Max(1, size.Y / 2));
+                res.Bloom = _clyde.CreateRenderTarget(bloomSize,
+                    new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba16F),
+                    _smoothSampling,
+                    name: "gi-bloom");
+                res.BloomBuffer = _clyde.CreateRenderTarget(bloomSize,
+                    new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba16F),
+                    _smoothSampling,
+                    name: "gi-bloom-buffer");
             }
             catch (Exception e)
             {
@@ -176,8 +197,25 @@ public sealed partial class LightEmissionOverlay : Overlay
 
         _movingSpriteBounds.Clear();
 
+        var bloom = res.Bloom!;
+        if (_bloomOn)
+        {
+            var bloomMatrix = bloom.GetWorldToLocalMatrix(viewport.Eye!, viewport.RenderScale * (bloom.Size / (Vector2) viewport.Size));
+            _copyShaderInst.SetParameter("targetSize", (Vector2) bloom.Size);
+            handle.RenderInRenderTarget(bloom,
+                () =>
+                {
+                    handle.UseShader(_copyShaderInst);
+                    handle.SetTransform(bloomMatrix);
+                    handle.DrawTextureRect(target.Texture, bounds);
+                }, Color.Black);
+        }
+
         handle.UseShader(null);
         handle.SetTransform(Matrix3x2.Identity);
+
+        if (_bloomOn && _bloomBlur > 0f)
+            _clyde.BlurRenderTarget(viewport, bloom, res.BloomBuffer!, viewport.Eye!, _bloomBlur);
 
         res.Frame = _timing.CurFrame;
         res.Bounds = args.WorldBounds;
@@ -196,7 +234,7 @@ public sealed partial class LightEmissionOverlay : Overlay
         bounds = default;
         var res = _resources.GetForViewport(viewport, static _ => new CachedResources());
         if (res.Emission == null
-            || res.Frame != _timing.CurFrame - 1
+            || res.Frame + 1 < _timing.CurFrame
             || res.Map != map)
         {
             return false;
@@ -204,6 +242,24 @@ public sealed partial class LightEmissionOverlay : Overlay
 
         texture = res.Emission.Texture;
         bounds = res.Bounds;
+        return true;
+    }
+
+    /// <summary>
+    /// The glowing sprites blurred into a soft halo, aligned with the screen.
+    /// </summary>
+    public bool TryGetBloom(IClydeViewport viewport, MapId map, [NotNullWhen(true)] out Texture? texture)
+    {
+        texture = null;
+        var res = _resources.GetForViewport(viewport, static _ => new CachedResources());
+        if (res.Bloom == null
+            || res.Frame + 1 < _timing.CurFrame
+            || res.Map != map)
+        {
+            return false;
+        }
+
+        texture = res.Bloom.Texture;
         return true;
     }
 
@@ -218,6 +274,8 @@ public sealed partial class LightEmissionOverlay : Overlay
     private sealed class CachedResources : IDisposable
     {
         public IRenderTexture? Emission;
+        public IRenderTexture? Bloom;
+        public IRenderTexture? BloomBuffer;
         public Vector2i? FailedSize;
         public uint Frame;
         public Box2Rotated Bounds;
@@ -227,6 +285,10 @@ public sealed partial class LightEmissionOverlay : Overlay
         {
             Emission?.Dispose();
             Emission = null;
+            Bloom?.Dispose();
+            Bloom = null;
+            BloomBuffer?.Dispose();
+            BloomBuffer = null;
         }
     }
 }

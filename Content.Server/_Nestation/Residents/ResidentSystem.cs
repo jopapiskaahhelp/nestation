@@ -1,6 +1,7 @@
 // Nestation New City CC BY-NC 3.0
 using System.Numerics;
 using Content.Server.Chat.Systems;
+using Content.Server.NPC.HTN;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Systems;
 using Content.Server.Nutrition.EntitySystems;
@@ -8,12 +9,15 @@ using Content.Shared.Access.Systems;
 using Content.Shared.AlertLevel;
 using Content.Shared.Buckle;
 using Content.Shared.Chat;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Cuffs;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
 using Content.Shared.Gravity;
+using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
@@ -22,22 +26,30 @@ using Content.Shared.Maps;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Pulling.Events;
+using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.NPC;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Speech;
 using Content.Shared.Standing;
+using Content.Shared.Strip.Components;
+using Content.Shared.Throwing;
 using Content.Shared.Station.Systems;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Components;
-using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
+using Content.Shared.Zombies;
+using Content.Shared.Doors.Components;
+using Content.Shared.Doors.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
 using Robust.Shared.Localization;
 using Robust.Shared.Map;
+using Content.Shared.Chemistry.Events;
+using Content.Shared.Nutrition;
 using Robust.Shared.Maths;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
@@ -81,6 +93,12 @@ public sealed partial class ResidentSystem : EntitySystem
     [Dependency] private LockSystem _lock = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private SharedDoorSystem _door = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private SharedCuffableSystem _cuffs = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
     private const float ThinkInterval = 0.4f;
     private const float SightRange = 11f;
@@ -101,9 +119,12 @@ public sealed partial class ResidentSystem : EntitySystem
         SubscribeLocalEvent<ResidentComponent, DamageChangedEvent>(OnSelfDamaged);
         SubscribeLocalEvent<TransformComponent, DamageChangedEvent>(OnAnyDamaged);
         SubscribeLocalEvent<TransformComponent, MobStateChangedEvent>(OnAnyMobState);
-        SubscribeLocalEvent<TransformComponent, GunShotEvent>(OnAnyGunShot);
         SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevel);
         SubscribeLocalEvent<GravityChangedEvent>(OnGravityChanged);
+        SubscribeLocalEvent<ResidentComponent, PullStartedMessage>(OnPulled);
+        SubscribeLocalEvent<ResidentComponent, TargetBeforeInjectEvent>(OnTargetInjected);
+        SubscribeLocalEvent<ResidentComponent, AttemptIngestEvent>(OnAttemptIngested);
+        SubscribeLocalEvent<TransformComponent, StrippableDoAfterEvent>(OnStripFinished);
     }
 
     public override void Update(float frameTime)
@@ -116,6 +137,8 @@ public sealed partial class ResidentSystem : EntitySystem
         var now = _timing.CurTime;
 
         RefreshWaypoints(now);
+        RefreshSpots(now);
+        PollGunfire();
         UpdateSpawners(now);
 
         var query = EntityQueryEnumerator<ResidentComponent, TransformComponent, InputMoverComponent>();
@@ -130,6 +153,16 @@ public sealed partial class ResidentSystem : EntitySystem
                     StopAll(uid, comp);
 
                 mover.CurTickWalkMovement = Vector2.Zero;
+                continue;
+            }
+
+            if (HasComp<ZombieComponent>(uid))
+            {
+                if (!HasComp<ResidentZombieComponent>(uid))
+                    ConvertToZombie(uid, comp);
+
+                ZombieThink(uid, comp, xform, now);
+                ApplyWalk(uid, comp, mover);
                 continue;
             }
 
@@ -157,6 +190,13 @@ public sealed partial class ResidentSystem : EntitySystem
             return;
         }
 
+        if (IsObstacleBusy(uid))
+        {
+            mover.CurTickWalkMovement = Vector2.Zero;
+            mover.CurTickSprintMovement = Vector2.Zero;
+            return;
+        }
+
         if (comp.Walking && mover.CurTickSprintMovement != Vector2.Zero)
         {
             mover.CurTickWalkMovement = mover.CurTickSprintMovement;
@@ -178,14 +218,21 @@ public sealed partial class ResidentSystem : EntitySystem
     private void Think(EntityUid uid, ResidentComponent comp, TransformComponent xform, TimeSpan now)
     {
         FlushPending(uid, comp, now);
+        HandlePulled(uid, comp, now);
         comp.Fear = Math.Max(0f, comp.Fear - 0.02f);
-        CheckHandling(uid, comp, now);
 
         if (_standing.IsDown(uid) || HasComp<Content.Shared.Bed.Sleep.SleepingComponent>(uid))
             return;
 
+        UpdateArea(uid, comp, xform, now);
         UpdateNeeds(uid, comp, xform, now);
         Perceive(uid, comp, xform, now);
+
+        if (IsObstacleBusy(uid) && (comp.State == ResidentState.Travel || comp.State == ResidentState.Task || comp.State == ResidentState.Idle))
+        {
+            comp.LastMoved = now;
+            return;
+        }
 
         switch (comp.State)
         {
@@ -208,12 +255,21 @@ public sealed partial class ResidentSystem : EntitySystem
         if (now < comp.PauseUntil)
             return;
 
+        if (comp.HiddenIn != null)
+        {
+            ThinkHidden(uid, comp, now);
+            return;
+        }
+
         if (now >= comp.NextPlan)
         {
             comp.NextPlan = now + TimeSpan.FromSeconds(_random.NextFloat(2.5f, 4f));
             if (Plan(uid, comp, xform, now))
                 return;
         }
+
+        if (ThinkOutbreak(uid, comp, xform, now))
+            return;
 
         ThinkRoutine(uid, comp, xform, now);
     }
@@ -290,12 +346,12 @@ public sealed partial class ResidentSystem : EntitySystem
         }
     }
 
-    public string? Phrase(string id, bool female, string target, string item)
+    public string? Phrase(string id, bool female, string target, string item, string area = "")
     {
         var options = new List<string>(5);
         for (var i = 1; i <= 6; i++)
         {
-            if (!_loc.TryGetString($"resident-ev-{id}-{i}", out var text, ("target", target), ("item", item)))
+            if (!_loc.TryGetString($"resident-ev-{id}-{i}", out var text, ("target", target), ("item", ResidentCatalog.CategoryNames.GetValueOrDefault(item, item)), ("area", ResidentCatalog.AreaName(area))))
                 break;
 
             options.Add(ResidentText.Gender(text, female));
@@ -304,7 +360,7 @@ public sealed partial class ResidentSystem : EntitySystem
         return options.Count == 0 ? null : _random.Pick(options);
     }
 
-    public bool Say(EntityUid uid, ResidentComponent comp, string id, string target = "", string item = "", bool force = false)
+    public bool Say(EntityUid uid, ResidentComponent comp, string id, string target = "", string item = "", bool force = false, string area = "")
     {
         var now = _timing.CurTime;
         if (!force && now < comp.NextSpeech)
@@ -313,12 +369,12 @@ public sealed partial class ResidentSystem : EntitySystem
         if (!_mobState.IsAlive(uid))
             return false;
 
-        var text = Phrase(id, comp.Bio.Female, target, item);
+        var text = Phrase(id, comp.Bio.Female, target, item, area);
         if (text == null)
             return false;
 
         if (text == comp.LastSaid)
-            text = Phrase(id, comp.Bio.Female, target, item) ?? text;
+            text = Phrase(id, comp.Bio.Female, target, item, area) ?? text;
 
         comp.NextSpeech = now + TimeSpan.FromSeconds(_random.NextFloat(2.5f, 4.5f));
         comp.LastSaid = text;
@@ -326,7 +382,7 @@ public sealed partial class ResidentSystem : EntitySystem
         return true;
     }
 
-    public void Schedule(ResidentComponent comp, string id, string target, string item, float delay)
+    public void Schedule(ResidentComponent comp, string id, string target, string item, float delay, string area = "")
     {
         comp.Pending.Add(new ResidentPendingLine
         {
@@ -334,6 +390,7 @@ public sealed partial class ResidentSystem : EntitySystem
             Id = id,
             Target = target,
             Item = item,
+            Area = area,
         });
     }
 
@@ -346,7 +403,7 @@ public sealed partial class ResidentSystem : EntitySystem
                 continue;
 
             comp.Pending.RemoveAt(i);
-            Say(uid, comp, line.Id, line.Target, line.Item, true);
+            Say(uid, comp, line.Id, line.Target, line.Item, true, line.Area);
         }
     }
 
@@ -390,7 +447,7 @@ public sealed partial class ResidentSystem : EntitySystem
             Weight = weight,
         });
 
-        if (comp.Memories.Count <= 80)
+        if (comp.Memories.Count <= 120)
             return;
 
         var worst = 0;

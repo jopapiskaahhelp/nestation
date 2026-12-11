@@ -5,6 +5,10 @@ public static class ResidentCatalog
 {
     public static readonly (string Key, string Category)[] ItemKeywords =
     {
+        ("handcuffs", "cuffs"),
+        ("cablecuffs", "cuffs"),
+        ("ziptie", "cuffs"),
+        ("cuffs", "cuffs"),
         ("cigpack", "cigpack"),
         ("cigarettepack", "cigpack"),
         ("cigcase", "cigpack"),
@@ -224,6 +228,24 @@ public static class ResidentCatalog
     {
         (new[] { "убью", "прикончу", "сдохни", "зарежу", "пристрелю", "урою", "порву", "сдохнешь" }, "hear-threat"),
         (new[] { "дурак", "идиот", "тупой", "урод", "мразь", "сволочь", "придурок", "дебил", "тупица", "лох" }, "hear-insult"),
+        (new[] { "где зомби", "откуда зомби", "сколько зомби", "где они", "где мертвецы", "где мертвяки" }, "hear-where-zombie"),
+        (new[] { "зомби", "мертвец", "мертвяк", "ходячие", "заражен", "вирус", "укусил", "укус" }, "hear-zombie"),
+        (new[] { "где оружие", "чем драться", "где взять оружие", "чем отбиться" }, "hear-where-weapon"),
+        (new[] { "баррикад", "заприте", "закройте дверь", "заблокируйте", "закрыться", "запереться" }, "hear-barricade"),
+        (new[] { "прячьтесь", "спрячься", "в шкаф", "укройтесь", "прятаться", "прячемся" }, "hear-hide"),
+        (new[] { "прикрой", "помоги отбиться", "бей его", "бейте их", "в бой", "дерись" }, "hear-fight-help"),
+        (new[] { "оружие", "дубина", "бита", "чем бить", "ломом" }, "hear-weapon"),
+        (new[] { "аптечк", "бинты", "лекарств", "таблетк", "мазь", "перевяз" }, "hear-medkit"),
+        (new[] { "не бойся", "успокойся", "держись", "все будет хорошо", "не паникуй", "спокойно" }, "hear-cheer"),
+        (new[] { "подожди", "погоди", "стой тут", "жди" }, "hear-wait"),
+        (new[] { "что нашел", "что в шкаф", "есть что полезное", "что взял", "нашел что", "лут" }, "hear-loot"),
+        (new[] { "зажигалк", "огонька", "спичк" }, "hear-lighter"),
+        (new[] { "сколько времени", "который час" }, "hear-time"),
+        (new[] { "что за станция", "где мы", "куда мы попали" }, "hear-station"),
+        (new[] { "капитан", "начальник", "кто главный", "командир" }, "hear-boss"),
+        (new[] { "грустно", "весело", "ты чего", "что с тобой", "все нормально" }, "hear-mood"),
+        (new[] { "спать", "отдохни", "поспи", "устал" }, "hear-sleep"),
+        (new[] { "секрет", "тайна", "признайся" }, "hear-secret"),
         (new[] { "врач", "доктор", "медик", "хилл", "лечи", "ранен", "умираю" }, "hear-medic"),
         (new[] { "охрана", "сб ", "полиция", "стража", "арестуйте", "вор" }, "hear-security"),
         (new[] { "пожар", "горим", "горит", "огонь" }, "hear-fire"),
@@ -255,6 +277,9 @@ public static class ResidentCatalog
 
     public static readonly Dictionary<string, string> Memory = new()
     {
+        { "stolen-item", "{target} стащил у меня вещь в районе: {area}" },
+        { "pulled-start", "{target} потащил меня силой в районе: {area}" },
+        { "theft-seen", "Видел кражу ({target}) в районе: {area}" },
         { "hurt-heavy", "Меня сильно ранили в районе: {area}" },
         { "hurt-critical", "Я был на грани смерти в районе: {area}" },
         { "on-fire", "Я загорелся в районе: {area}" },
@@ -281,13 +306,118 @@ public static class ResidentCatalog
         { "bang", "Слышал сильный грохот в районе: {area}" },
         { "attacked-person", "Меня ударил {target} в районе: {area}" },
         { "attacked-hostile", "На меня напало существо в районе: {area}" },
-        { "pulled", "Меня потащил {target} в районе: {area}" },
-        { "robbed", "Меня обокрал {target} в районе: {area}" },
         { "hear-greet", "{target} поздоровался со мной в районе: {area}" },
         { "hear-threat", "{target} угрожал мне в районе: {area}" },
         { "hear-insult", "{target} оскорбил меня в районе: {area}" },
         { "hear-compliment", "{target} похвалил меня в районе: {area}" },
     };
+
+    public static readonly Dictionary<string, string> CategoryNames = new()
+    {
+        { "cigpack", "пачка сигарет" },
+        { "cigarette", "сигарета" },
+        { "lighter", "зажигалка" },
+        { "alcohol", "выпивка" },
+        { "drink", "напиток" },
+        { "food", "еда" },
+        { "pill", "таблетки" },
+        { "brutepack", "пакет для ушибов" },
+        { "ointment", "мазь от ожогов" },
+        { "gauze", "бинты" },
+        { "medkit", "аптечка" },
+        { "flashlight", "фонарик" },
+        { "toolbox", "ящик с инструментами" },
+        { "crowbar", "лом" },
+        { "wrench", "гаечный ключ" },
+        { "screwdriver", "отвертка" },
+        { "welder", "сварка" },
+        { "multitool", "мультитул" },
+        { "gloves", "перчатки" },
+        { "hat", "шляпа" },
+        { "mask", "маска" },
+        { "shoes", "ботинки" },
+        { "suit", "скафандр" },
+        { "bag", "рюкзак" },
+        { "idcard", "ID-карта" },
+        { "pda", "КПК" },
+        { "cash", "деньги" },
+        { "book", "книга" },
+        { "paper", "бумага" },
+        { "toy", "игрушка" },
+        { "clown", "клоунская вещь" },
+        { "janitor", "уборочный инвентарь" },
+        { "extinguisher", "огнетушитель" },
+        { "tank", "баллон" },
+        { "grenade", "граната" },
+        { "gun", "оружие" },
+        { "melee", "оружие ближнего боя" },
+        { "battery", "батарея" },
+        { "cable", "кабель" },
+        { "container", "склянка" },
+        { "cards", "карты" },
+        { "instrument", "инструмент" },
+        { "camera", "камера" },
+        { "radio", "рация" },
+        { "peel", "скользкая вещь" },
+        { "waterbucket", "ведро с водой" },
+        { "cuffs", "наручники" },
+        { "misc", "всякая мелочь" },
+    };
+
+    public static readonly string[] AddressWords =
+    {
+        "эй", "слышь", "слушай", "мужик", "мужчина", "парень", "девушка", "женщина", "бро", "друг", "дружище",
+        "приятель", "товарищ", "коллега", "сэр", "мэм", "гражданин", "человек", "алло", "простите",
+    };
+
+    public static readonly Dictionary<string, string> AreaNames = new()
+    {
+        { "hallway", "коридор" },
+        { "bar", "бар" },
+        { "kitchen", "кухня" },
+        { "botany", "ботаника" },
+        { "cargo", "карго" },
+        { "salvage", "утилизация" },
+        { "engineering", "инженерный отдел" },
+        { "atmos", "атмос" },
+        { "medbay", "медбей" },
+        { "science", "научный отдел" },
+        { "security", "охрана" },
+        { "bridge", "мостик" },
+        { "dorms", "жилой блок" },
+        { "library", "библиотека" },
+        { "chapel", "часовня" },
+        { "janitor", "кладовая уборщика" },
+        { "theatre", "театр" },
+        { "gym", "спортзал" },
+        { "arrivals", "прибытие" },
+        { "maintenance", "техтоннели" },
+    };
+
+    public static readonly string[] RefugeAreas =
+    {
+        "security", "bridge", "medbay", "dorms", "engineering", "science", "library", "chapel", "atmos", "kitchen",
+        "botany", "cargo", "theatre", "gym",
+    };
+
+    public static readonly Dictionary<NeedKind, string[]> NeedAreas = new()
+    {
+        { NeedKind.Medicine, new[] { "medbay" } },
+        { NeedKind.Food, new[] { "kitchen", "bar", "botany" } },
+        { NeedKind.Drink, new[] { "kitchen", "bar" } },
+        { NeedKind.Weapon, new[] { "security", "cargo", "engineering", "salvage", "maintenance" } },
+        { NeedKind.Alcohol, new[] { "bar" } },
+        { NeedKind.Cigarette, new[] { "bar", "dorms", "maintenance" } },
+        { NeedKind.Lighter, new[] { "bar", "dorms", "maintenance", "engineering" } },
+        { NeedKind.Cuffs, new[] { "security", "maintenance", "cargo" } },
+        { NeedKind.Peel, new[] { "kitchen", "botany", "theatre", "janitor" } },
+        { NeedKind.WaterBucket, new[] { "janitor", "kitchen" } },
+    };
+
+    public static string AreaName(string area)
+    {
+        return AreaNames.GetValueOrDefault(area, area);
+    }
 
     public static readonly string[] Areas =
     {

@@ -15,6 +15,7 @@ public sealed partial class ResidentComponent : Component
     public float Curiosity = 0.4f;
     public float Diligence = 0.5f;
     public float Fear;
+    public bool Inquisitive = true;
 
     public ResidentState State = ResidentState.Idle;
     public bool Walking = true;
@@ -58,6 +59,17 @@ public sealed partial class ResidentComponent : Component
     public Vector2? LeanFace;
     public bool Healing;
     public bool Feeding;
+    public TimeSpan NextGear;
+    public TimeSpan NextAreaCheck;
+    public TimeSpan NextThrow;
+    public TimeSpan NextWield;
+    public TimeSpan CuffStarted;
+    public TimeSpan ResistAt;
+    public EntityUid? CuffTarget;
+    public EntityUid? PulledBy;
+    public HashSet<EntityUid> NoCuff = new();
+    public EntityUid? ThrownAt;
+    public TimeSpan ThrownAtTime;
 
     public ResidentTaskKind TaskKind;
     public EntityUid? TaskTarget;
@@ -73,14 +85,63 @@ public sealed partial class ResidentComponent : Component
     public int Allies;
     public string LastSaid = string.Empty;
 
-    public EntityUid? PulledBy;
-    public TimeSpan IgnoreLossUntil;
-    public HashSet<EntityUid> Belongings = new();
-
     public List<ResidentMemory> Memories = new();
     public Dictionary<EntityUid, ResidentRelation> Relations = new();
     public Dictionary<(EntityUid, string), TimeSpan> Cooldowns = new();
     public Dictionary<string, TimeSpan> AvoidAreas = new();
     public Dictionary<EntityUid, TimeSpan> BadEntities = new();
     public List<ResidentPendingLine> Pending = new();
+
+    public bool ZombieAware;
+    public bool ZombieEverSeen;
+    public TimeSpan ZombieLastSeen;
+    public int ZombieSightings;
+    public Dictionary<string, TimeSpan> ZombieAreas = new();
+    public SurvivalMode Mode;
+    public TimeSpan ModeStarted;
+    public TimeSpan ModeUntil;
+    public TimeSpan NextAlarm;
+    public TimeSpan NextOutbreak;
+    public TimeSpan HiddenSince;
+    public TimeSpan LastZombieNear;
+    public EntityUid? HiddenIn;
+    public List<EntityUid> BoltedDoors = new();
+    public string RefugeArea = string.Empty;
+    public int BarricadePhase;
+    public Vector2? Anchor;
+    public bool Infected;
+    public bool SeeksCure;
+    public string NeedArea = string.Empty;
+    public int MedbayFails;
+    public TimeSpan MedbayBlockedUntil;
+    public TimeSpan NextInfectedLine;
+
+    public List<KnownLoot> KnownLoot = new();
+    public Dictionary<EntityUid, TimeSpan> Explored = new();
+    public NeedKind? SearchNeed;
+    public int ExploreCount;
+
+    public int StuckLevel;
+    public EntityUid? PendingWaypoint;
+    public int Detours;
+    public bool NeedDetour;
+    public Dictionary<EntityUid, int> FailedGoals = new();
+    public List<EntityUid> RecentWaypoints = new();
+
+    public EntityUid? Spot;
+    public EntityUid? Poi;
+    public EntityUid? VaultTable;
+    public int VaultTries;
+    public TimeSpan VaultUntil;
+    public TimeSpan NextSpot;
+    public TimeSpan NextPoi;
+    public TimeSpan NextBite;
+    public TimeSpan SitIntent;
+    public TimeSpan IdleSince;
+
+    public EntityUid? Vendor;
+    public string VendItem = string.Empty;
+    public bool VendForSeat;
+    public TimeSpan VendWait;
+    public TimeSpan NextBuy;
 }

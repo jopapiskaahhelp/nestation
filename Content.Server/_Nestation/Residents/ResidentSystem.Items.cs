@@ -2,14 +2,16 @@
 using System.Linq;
 using Content.Server.NPC.Components;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Cuffs.Components;
+using Content.Shared.Slippery;
 using Content.Shared.Inventory;
 using Content.Shared.Item;
 using Content.Shared.Medical.Healing;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Smoking;
-using Content.Shared.Storage.Components;
 using Content.Shared.Storage;
+using Content.Shared.Storage.Components;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Random;
@@ -20,7 +22,7 @@ public sealed partial class ResidentSystem
 {
     private static readonly HashSet<string> KeepInHand = new()
     {
-        "food", "drink", "alcohol", "pill", "brutepack", "ointment", "gauze", "melee", "medkit", "cigarette",
+        "food", "drink", "alcohol", "pill", "brutepack", "ointment", "gauze", "melee", "medkit", "cigarette", "waterbucket",
     };
 
     private string ItemCategory(EntityUid item)
@@ -39,6 +41,15 @@ public sealed partial class ResidentSystem
         if (HasComp<SmokableComponent>(item))
             return "cigarette";
 
+        if (HasComp<SlipperyComponent>(item) && !proto.Contains("Explosive") && !proto.Contains("Cluster"))
+            return "peel";
+
+        if (proto.Contains("Bucket", StringComparison.OrdinalIgnoreCase) && HasWater(item))
+            return "waterbucket";
+
+        if (HasComp<HandcuffComponent>(item))
+            return "cuffs";
+
         var category = ResidentCatalog.Classify(proto);
 
         if (HasComp<HealingComponent>(item))
@@ -50,7 +61,15 @@ public sealed partial class ResidentSystem
         if (category == string.Empty && TryComp<MeleeWeaponComponent>(item, out var melee) && melee.Damage != null && melee.Damage.GetTotal().Float() >= 8f)
             return "melee";
 
-        return category;
+        return category == string.Empty && HasComp<ItemComponent>(item) ? "misc" : category;
+    }
+
+    private float WeaponScore(EntityUid item)
+    {
+        if (HasComp<GunComponent>(item) || !TryComp<MeleeWeaponComponent>(item, out var melee) || melee.Damage == null)
+            return 0f;
+
+        return melee.Damage.GetTotal().Float();
     }
 
     private string ItemName(EntityUid item)
@@ -113,6 +132,9 @@ public sealed partial class ResidentSystem
 
             if (_inventory.TryEquip(uid, uid, held, "pocket1", true) || _inventory.TryEquip(uid, uid, held, "pocket2", true))
                 return true;
+
+            if (category == "misc" && _hands.TryDrop(uid, held, checkActionBlocker: false))
+                return true;
         }
 
         return false;
@@ -167,8 +189,7 @@ public sealed partial class ResidentSystem
 
     private bool IsHealing(EntityUid item)
     {
-        var category = ItemCategory(item);
-        return ResidentCatalog.HealingCategories.Contains(category);
+        return ResidentCatalog.HealingCategories.Contains(ItemCategory(item));
     }
 
     private bool IsCigarette(EntityUid item)
@@ -176,7 +197,7 @@ public sealed partial class ResidentSystem
         return HasComp<SmokableComponent>(item);
     }
 
-    private float Interest(ResidentComponent comp, string category, bool hurt)
+    private float Interest(ResidentComponent comp, string category, bool hurt, bool armed = true)
     {
         var smoker = comp.Traits.HasFlag(ResidentTrait.Smoker);
         var drinker = comp.Traits.HasFlag(ResidentTrait.Drinker);
@@ -202,7 +223,15 @@ public sealed partial class ResidentSystem
             case "drink":
                 return WantsFood(comp) ? 8f : 0.3f;
             case "melee":
-                return comp.Courage < 0.5f || comp.Traits.HasFlag(ResidentTrait.Paranoid) ? 3f : 0.4f;
+                return armed ? 0.6f : 6f;
+            case "cuffs":
+                return comp.Traits.HasFlag(ResidentTrait.Aggressive) || comp.Traits.HasFlag(ResidentTrait.Paranoid) ? 4f : 1.2f;
+            case "peel":
+                return comp.Traits.HasFlag(ResidentTrait.Joker) || comp.Traits.HasFlag(ResidentTrait.Aggressive) ? 3f : 1.2f;
+            case "waterbucket":
+                return comp.Traits.HasFlag(ResidentTrait.Joker) ? 2.5f : 0.8f;
+            case "misc":
+                return 0.7f + comp.Curiosity * 0.5f + (greedy ? 0.5f : 0f);
             case "cash":
                 return greedy ? 4f : 1.5f;
             case "hat":
@@ -210,6 +239,52 @@ public sealed partial class ResidentSystem
                 return 1f + comp.Curiosity;
             default:
                 return ResidentCatalog.CuriousTakeables.Contains(category) ? 0.5f + comp.Curiosity + (greedy ? 0.5f : 0f) : 0f;
+        }
+    }
+
+    private void LearnLoot(ResidentComponent comp, EntityUid entity, string category, bool isLocker, string area)
+    {
+        if (category == string.Empty || category == "misc")
+            return;
+
+        for (var i = comp.KnownLoot.Count - 1; i >= 0; i--)
+        {
+            if (comp.KnownLoot[i].Entity == entity && comp.KnownLoot[i].Category == category)
+                comp.KnownLoot.RemoveAt(i);
+        }
+
+        comp.KnownLoot.Add(new KnownLoot
+        {
+            Entity = entity,
+            Category = category,
+            IsLocker = isLocker,
+            Area = area,
+            Seen = _timing.CurTime,
+        });
+
+        if (comp.KnownLoot.Count > 60)
+            comp.KnownLoot.RemoveAt(0);
+    }
+
+    private void LearnVisibleLoot(EntityUid uid, ResidentComponent comp, float range)
+    {
+        var coords = _transform.GetMapCoordinates(uid);
+        var learned = 0;
+
+        foreach (var (item, _) in _lookup.GetEntitiesInRange<ItemComponent>(coords, range, LookupFlags.Dynamic | LookupFlags.Sundries | LookupFlags.Uncontained))
+        {
+            if (learned >= 10)
+                break;
+
+            if (_container.IsEntityInContainer(item))
+                continue;
+
+            var category = ItemCategory(item);
+            if (category == string.Empty || category == "gun" || !_examine.InRangeUnOccluded(uid, item, range))
+                continue;
+
+            LearnLoot(comp, item, category, false, comp.Area);
+            learned++;
         }
     }
 
@@ -244,48 +319,180 @@ public sealed partial class ResidentSystem
         return (found, bestCategory);
     }
 
-    private EntityUid? FindLocker(EntityUid uid, ResidentComponent comp, float range, Func<EntityUid, bool>? contents)
+    private bool NeedMatches(NeedKind need, string category, EntityUid item)
+    {
+        switch (need)
+        {
+            case NeedKind.Food:
+                return category == "food";
+            case NeedKind.Drink:
+                return category == "drink";
+            case NeedKind.Medicine:
+                return IsHealing(item) || category == "medkit";
+            case NeedKind.Weapon:
+                return WeaponScore(item) >= 7f;
+            case NeedKind.Cigarette:
+                return category == "cigarette" || category == "cigpack";
+            case NeedKind.Lighter:
+                return category == "lighter";
+            case NeedKind.Alcohol:
+                return category == "alcohol";
+            case NeedKind.Cuffs:
+                return category == "cuffs";
+            case NeedKind.Peel:
+                return category == "peel";
+            case NeedKind.WaterBucket:
+                return category == "waterbucket";
+            default:
+                return false;
+        }
+    }
+
+    private bool NeedMatchesCategory(NeedKind need, string category)
+    {
+        switch (need)
+        {
+            case NeedKind.Food:
+                return category == "food";
+            case NeedKind.Drink:
+                return category == "drink";
+            case NeedKind.Medicine:
+                return ResidentCatalog.HealingCategories.Contains(category) || category == "medkit";
+            case NeedKind.Weapon:
+                return category == "melee" || category == "crowbar" || category == "toolbox" || category == "wrench" || category == "extinguisher";
+            case NeedKind.Cigarette:
+                return category == "cigarette" || category == "cigpack";
+            case NeedKind.Lighter:
+                return category == "lighter";
+            case NeedKind.Alcohol:
+                return category == "alcohol";
+            case NeedKind.Cuffs:
+                return category == "cuffs";
+            case NeedKind.Peel:
+                return category == "peel";
+            case NeedKind.WaterBucket:
+                return category == "waterbucket";
+            default:
+                return false;
+        }
+    }
+
+    private static string ReasonOf(NeedKind need)
+    {
+        return need.ToString().ToLowerInvariant();
+    }
+
+    private static NeedKind? NeedOf(string reason)
+    {
+        return Enum.TryParse<NeedKind>(reason, true, out var need) ? need : null;
+    }
+
+    private EntityUid? FindLocker(EntityUid uid, ResidentComponent comp, float range, NeedKind? need)
     {
         var coords = _transform.GetMapCoordinates(uid);
+        var now = _timing.CurTime;
         EntityUid? best = null;
-        var bestDist = float.MaxValue;
+        var bestScore = float.MaxValue;
 
         foreach (var (locker, storage) in _lookup.GetEntitiesInRange<EntityStorageComponent>(coords, range, LookupFlags.Static | LookupFlags.Dynamic))
         {
             if (storage.Open || IsBad(comp, locker) || _lock.IsLocked(locker))
                 continue;
 
-            if (contents != null)
-            {
-                var match = false;
-                foreach (var contained in storage.Contents.ContainedEntities)
-                {
-                    if (contents(contained) || StorageHas(contained, contents))
-                    {
-                        match = true;
-                        break;
-                    }
-                }
-
-                if (!match)
-                    continue;
-            }
-
-            var dist = (_transform.GetWorldPosition(locker) - coords.Position).Length();
-            if (dist >= bestDist)
+            if (comp.Explored.TryGetValue(locker, out var explored) && now - explored < TimeSpan.FromMinutes(20))
                 continue;
 
-            bestDist = dist;
+            var pos = _transform.GetWorldPosition(locker);
+            var score = (pos - coords.Position).Length();
+
+            if (need is { } wanted && ResidentCatalog.NeedAreas.TryGetValue(wanted, out var areas))
+            {
+                var area = AreaAt(coords.MapId, pos);
+                if (Array.IndexOf(areas, area) >= 0)
+                    score -= 15f;
+            }
+
+            if (score >= bestScore)
+                continue;
+
+            bestScore = score;
             best = locker;
         }
 
         return best;
     }
 
+    private bool TryKnownLoot(EntityUid uid, ResidentComponent comp, NeedKind need, TimeSpan now)
+    {
+        var coords = _transform.GetMapCoordinates(uid);
+        KnownLoot? best = null;
+        var bestDist = float.MaxValue;
+
+        foreach (var known in comp.KnownLoot)
+        {
+            if (!Exists(known.Entity) || IsBad(comp, known.Entity) || now - known.Seen > TimeSpan.FromMinutes(40))
+                continue;
+
+            if (!NeedMatchesCategory(need, known.Category))
+                continue;
+
+            if (known.IsLocker)
+            {
+                if (!TryComp<EntityStorageComponent>(known.Entity, out var storage) || storage.Open || _lock.IsLocked(known.Entity))
+                    continue;
+            }
+            else if (_container.IsEntityInContainer(known.Entity) || HasComp<ResidentComponent>(known.Entity))
+            {
+                continue;
+            }
+
+            var dist = (_transform.GetWorldPosition(known.Entity) - coords.Position).Length();
+            if (dist >= bestDist)
+                continue;
+
+            bestDist = dist;
+            best = known;
+        }
+
+        if (best == null)
+            return false;
+
+        Say(uid, comp, need == NeedKind.Medicine ? "loot-medicine-known" : need == NeedKind.Weapon ? "loot-weapon-known" : "loot-go-known", item: best.Category, area: best.Area);
+        StartTask(uid, comp, best.IsLocker ? ResidentTaskKind.Locker : ResidentTaskKind.Pickup, best.Entity, ReasonOf(need), 70f, now);
+        return true;
+    }
+
+    private bool SearchForNeed(EntityUid uid, ResidentComponent comp, NeedKind need, TimeSpan now)
+    {
+        if (TryKnownLoot(uid, comp, need, now))
+            return true;
+
+        var found = FindLoose(uid, comp, 25f, (category, item) => NeedMatches(need, category, item));
+        if (found is { } pick)
+        {
+            LearnLoot(comp, pick.Item, pick.Category, false, comp.Area);
+            StartTask(uid, comp, ResidentTaskKind.Pickup, pick.Item, ReasonOf(need), 60f, now);
+            return true;
+        }
+
+        var radius = comp.SearchNeed == need ? 45f : 28f;
+        comp.SearchNeed = need;
+        var locker = FindLocker(uid, comp, radius, need);
+        if (locker is { } storage)
+        {
+            Say(uid, comp, "loot-explore");
+            StartTask(uid, comp, ResidentTaskKind.Locker, storage, ReasonOf(need), 70f, now);
+            return true;
+        }
+
+        return false;
+    }
+
     private void StartTask(EntityUid uid, ResidentComponent comp, ResidentTaskKind kind, EntityUid target, string reason, float seconds, TimeSpan now)
     {
         ReleasePose(uid, comp);
-        StopMoving(uid);
+        if (!IsObstacleBusy(uid))
+            StopMoving(uid);
 
         comp.State = ResidentState.Task;
         comp.TaskKind = kind;
@@ -293,6 +500,7 @@ public sealed partial class ResidentSystem
         comp.TaskReason = reason;
         comp.TaskDeadline = now + TimeSpan.FromSeconds(seconds);
         comp.LastPos = null;
+        comp.LastMoved = now;
         comp.Goal = null;
     }
 
@@ -315,7 +523,13 @@ public sealed partial class ResidentSystem
             return;
         }
 
-        if (now >= comp.TaskDeadline || CheckStuck(comp, xform, now))
+        if (IsObstacleBusy(uid))
+        {
+            comp.LastMoved = now;
+            return;
+        }
+
+        if (now >= comp.TaskDeadline || CheckStuck(uid, comp, xform, now))
         {
             MarkBad(comp, target, 120f);
             EndTask(uid, comp, false);
@@ -335,8 +549,8 @@ public sealed partial class ResidentSystem
             return;
         }
 
-        var reach = comp.TaskKind == ResidentTaskKind.Locker ? 1.6f : 1.4f;
-        var urgent = comp.HungerRatio < 0.25f || comp.ThirstRatio < 0.25f || HealthFraction(uid) < 0.4f;
+        var reach = comp.TaskKind == ResidentTaskKind.Pickup ? 1.4f : 1.6f;
+        var urgent = comp.HungerRatio < 0.25f || comp.ThirstRatio < 0.25f || HealthFraction(uid) < 0.4f || comp.ZombieAware;
 
         if (distance > reach)
         {
@@ -358,10 +572,21 @@ public sealed partial class ResidentSystem
 
         StopMoving(uid);
 
-        if (comp.TaskKind == ResidentTaskKind.Pickup)
-            PerformPickup(uid, comp, target, now);
-        else
-            PerformLocker(uid, comp, target, now);
+        switch (comp.TaskKind)
+        {
+            case ResidentTaskKind.Pickup:
+                PerformPickup(uid, comp, target, now);
+                break;
+            case ResidentTaskKind.Locker:
+                PerformLocker(uid, comp, target, now);
+                break;
+            case ResidentTaskKind.Door:
+                PerformDoor(uid, comp, target, now);
+                break;
+            case ResidentTaskKind.HideSpot:
+                PerformHide(uid, comp, target, now);
+                break;
+        }
     }
 
     private void PerformPickup(EntityUid uid, ResidentComponent comp, EntityUid item, TimeSpan now)
@@ -402,13 +627,18 @@ public sealed partial class ResidentSystem
                 Say(uid, comp, "pocketed-item", item: name);
         }
 
+        if (WeaponScore(item) >= 5f)
+            SetActiveHandOf(uid, item);
+
         comp.NextUse = now;
+        comp.SearchNeed = null;
         EndTask(uid, comp, true);
     }
 
     private void PerformLocker(EntityUid uid, ResidentComponent comp, EntityUid locker, TimeSpan now)
     {
         MarkBad(comp, locker, 300f);
+        comp.Explored[locker] = now;
 
         if (_lock.IsLocked(locker))
         {
@@ -428,29 +658,39 @@ public sealed partial class ResidentSystem
         Say(uid, comp, comp.TaskReason == "medicine" ? "medicine-search" : "locker-open", force: true);
 
         var reason = comp.TaskReason;
+        var need = NeedOf(reason);
         var hurt = HealthFraction(uid) < 0.8f;
 
+        var coords = _transform.GetMapCoordinates(uid);
+        foreach (var (item, _) in _lookup.GetEntitiesInRange<ItemComponent>(coords, 3f, LookupFlags.Dynamic | LookupFlags.Sundries | LookupFlags.Uncontained))
+        {
+            var category = ItemCategory(item);
+            if (category == string.Empty || category == "gun" || _container.IsEntityInContainer(item))
+                continue;
+
+            LearnLoot(comp, item, category, false, comp.Area);
+            LearnLoot(comp, locker, category, true, comp.Area);
+        }
+
+        var armed = HasMeleeWeapon(uid) || HasCarriedWeapon(uid);
         var found = FindLoose(uid, comp, 3f, (category, item) =>
         {
-            if (reason == "medicine")
-                return IsHealing(item) || category == "medkit";
+            if (need is { } wanted)
+                return NeedMatches(wanted, category, item);
 
-            if (reason == "food")
-                return category == "food" || category == "drink";
-
-            var score = Interest(comp, category, hurt);
-            return score >= 3f || _random.Prob(score * 0.12f);
+            var score = Interest(comp, category, hurt, armed);
+            return score >= 3f || _random.Prob(Math.Min(0.9f, score * 0.3f));
         });
 
         if (found is not { } pick)
         {
-            Say(uid, comp, reason == "medicine" ? "medicine-none" : "locker-empty");
-            EndTask(uid, comp, false);
+            Say(uid, comp, need == NeedKind.Medicine ? "medicine-none" : "locker-empty");
+            EndTask(uid, comp, true);
             return;
         }
 
         Say(uid, comp, "locker-found");
-        Remember(comp, "locker-found", ResidentCatalog.Memory["locker-found"].Replace("{area}", comp.Area), null, 1f);
+        Remember(comp, "locker-found", ResidentCatalog.Memory["locker-found"].Replace("{area}", ResidentCatalog.AreaName(comp.Area)), null, 1f);
         StartTask(uid, comp, ResidentTaskKind.Pickup, pick.Item, reason, 25f, now);
     }
 
@@ -464,7 +704,7 @@ public sealed partial class ResidentSystem
 
         comp.OpenedLocker = null;
 
-        if (!Exists(locker) || !_random.Prob(0.7f))
+        if (!Exists(locker) || comp.ZombieAware || !_random.Prob(0.7f))
             return;
 
         var coords = _transform.GetMapCoordinates(uid);
@@ -486,9 +726,12 @@ public sealed partial class ResidentSystem
         var hp = HealthFraction(uid);
         var hurt = hp < 0.8f || (hp < 0.95f && IsBleeding(uid));
 
-        if (WantsFood(comp))
+        if (comp.Vendor == null && WantsFood(comp))
         {
             if (TryEatCarried(uid, comp, now))
+                return true;
+
+            if (TryStartVending(uid, comp, xform, now, true, false))
                 return true;
 
             if (StartFoodSearch(uid, comp, now))
@@ -504,16 +747,25 @@ public sealed partial class ResidentSystem
                 return true;
         }
 
-        if (comp.Traits.HasFlag(ResidentTrait.Smoker) && now >= comp.NextCraving && TrySmoke(uid, comp, now))
+        if (comp.ZombieAware)
+            return false;
+
+        var walking = comp.State == ResidentState.Travel || comp.Vendor != null;
+
+        if (!walking && comp.Traits.HasFlag(ResidentTrait.Smoker) && now >= comp.NextCraving && TrySmoke(uid, comp, now))
             return true;
 
-        if (comp.Traits.HasFlag(ResidentTrait.Drinker) && now >= comp.NextDrink && TryDrinkAlcohol(uid, comp, now))
+        if (!walking && comp.Traits.HasFlag(ResidentTrait.Drinker) && now >= comp.NextDrink && TryDrinkAlcohol(uid, comp, now))
+            return true;
+
+        if (!walking && now >= comp.NextGear && GearUp(uid, comp, now))
             return true;
 
         if (now >= comp.NextCuriosity)
         {
-            comp.NextCuriosity = now + TimeSpan.FromSeconds(_random.NextFloat(8f, 25f) / (0.5f + comp.Curiosity));
-            return Curiosity(uid, comp, hurt, now);
+            var pace = comp.Inquisitive ? _random.NextFloat(6f, 18f) : _random.NextFloat(45f, 120f);
+            comp.NextCuriosity = now + TimeSpan.FromSeconds(pace / (0.5f + comp.Curiosity));
+            return comp.Vendor == null && (comp.Inquisitive || !walking) && Curiosity(uid, comp, hurt, now);
         }
 
         return false;
@@ -568,24 +820,9 @@ public sealed partial class ResidentSystem
     private bool StartFoodSearch(EntityUid uid, ResidentComponent comp, TimeSpan now)
     {
         var drink = comp.ThirstRatio < comp.HungerRatio;
-
-        var found = FindLoose(uid, comp, 25f, (category, _) => drink ? category == "drink" : category == "food");
-        if (found is { } pick)
+        if (SearchForNeed(uid, comp, drink ? NeedKind.Drink : NeedKind.Food, now))
         {
             Say(uid, comp, drink ? "drink-found" : "food-found");
-            StartTask(uid, comp, ResidentTaskKind.Pickup, pick.Item, drink ? "drink" : "food", 60f, now);
-            return true;
-        }
-
-        var locker = FindLocker(uid, comp, 25f, item =>
-        {
-            var category = ItemCategory(item);
-            return drink ? category == "drink" : category == "food";
-        });
-
-        if (locker is { } storage)
-        {
-            StartTask(uid, comp, ResidentTaskKind.Locker, storage, "food", 60f, now);
             return true;
         }
 
@@ -646,18 +883,9 @@ public sealed partial class ResidentSystem
 
     private bool StartMedicineSearch(EntityUid uid, ResidentComponent comp, TimeSpan now)
     {
-        var found = FindLoose(uid, comp, 25f, (category, item) => IsHealing(item) || category == "medkit");
-        if (found is { } pick)
+        if (SearchForNeed(uid, comp, NeedKind.Medicine, now))
         {
             Say(uid, comp, "medicine-found");
-            StartTask(uid, comp, ResidentTaskKind.Pickup, pick.Item, "medicine", 60f, now);
-            return true;
-        }
-
-        var locker = FindLocker(uid, comp, 25f, item => IsHealing(item) || ItemCategory(item) == "medkit");
-        if (locker is { } storage)
-        {
-            StartTask(uid, comp, ResidentTaskKind.Locker, storage, "medicine", 60f, now);
             return true;
         }
 
@@ -686,12 +914,8 @@ public sealed partial class ResidentSystem
                 return true;
             }
 
-            var found = FindLoose(uid, comp, 14f, (category, _) => category == "cigarette" || category == "cigpack" || (!hasLighter && category == "lighter"));
-            if (found is { } pick)
-            {
-                StartTask(uid, comp, ResidentTaskKind.Pickup, pick.Item, "cigarette", 40f, now);
+            if (SearchForNeed(uid, comp, NeedKind.Cigarette, now))
                 return true;
-            }
 
             if (OffCooldown(comp, uid, "smoke-no-cigs", 120f))
                 Say(uid, comp, "smoke-no-cigs");
@@ -702,12 +926,8 @@ public sealed partial class ResidentSystem
 
         if (!hasLighter)
         {
-            var found = FindLoose(uid, comp, 14f, (category, _) => category == "lighter");
-            if (found is { } pick)
-            {
-                StartTask(uid, comp, ResidentTaskKind.Pickup, pick.Item, "lighter", 40f, now);
+            if (SearchForNeed(uid, comp, NeedKind.Lighter, now))
                 return true;
-            }
 
             if (OffCooldown(comp, uid, "smoke-no-lighter", 120f))
                 Say(uid, comp, "smoke-no-lighter");
@@ -764,9 +984,12 @@ public sealed partial class ResidentSystem
         var found = FindLoose(uid, comp, atBar ? 12f : 8f, (category, _) => category == "alcohol");
         if (found is { } pick)
         {
-            StartTask(uid, comp, ResidentTaskKind.Pickup, pick.Item, "alcohol", 40f, now);
+            StartTask(uid, comp, ResidentTaskKind.Pickup, pick.Item, ReasonOf(NeedKind.Alcohol), 40f, now);
             return true;
         }
+
+        if (TryKnownLoot(uid, comp, NeedKind.Alcohol, now))
+            return true;
 
         if (OffCooldown(comp, uid, "drink-no-booze", 150f))
             Say(uid, comp, "drink-no-booze");
@@ -780,15 +1003,18 @@ public sealed partial class ResidentSystem
         if (comp.Seated || comp.Leaning)
             return false;
 
-        var found = FindLoose(uid, comp, 7f, (_, _) => true);
+        LearnVisibleLoot(uid, comp, 10f);
+
+        var armed = HasMeleeWeapon(uid) || HasCarriedWeapon(uid);
+        var found = FindLoose(uid, comp, 10f, (_, _) => true);
         if (found is { } pick)
         {
             var category = pick.Category;
-            if (OffCooldown(comp, uid, $"see-{category}", 90f) && _random.Prob(0.6f))
+            if (category != "misc" && OffCooldown(comp, uid, $"see-{category}", 90f) && _random.Prob(0.6f))
                 Say(uid, comp, $"item-{category}-see", item: ItemName(pick.Item));
 
-            var score = Interest(comp, category, hurt);
-            if (score >= 3f || _random.Prob(score * 0.1f))
+            var score = Interest(comp, category, hurt, armed);
+            if (score >= 3f || _random.Prob(Math.Min(0.9f, score * 0.3f)))
             {
                 StartTask(uid, comp, ResidentTaskKind.Pickup, pick.Item, "curious", 40f, now);
                 return true;
@@ -797,7 +1023,7 @@ public sealed partial class ResidentSystem
 
         if (_random.Prob(0.12f + comp.Curiosity * 0.25f))
         {
-            var locker = FindLocker(uid, comp, 8f, null);
+            var locker = FindLocker(uid, comp, 10f, null);
             if (locker is { } storage)
             {
                 StartTask(uid, comp, ResidentTaskKind.Locker, storage, "curious", 40f, now);
