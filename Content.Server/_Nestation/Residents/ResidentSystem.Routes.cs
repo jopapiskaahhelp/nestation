@@ -224,6 +224,9 @@ public sealed partial class ResidentSystem
 
     private void ThinkRoutine(EntityUid uid, ResidentComponent comp, TransformComponent xform, TimeSpan now)
     {
+        if (TryHandleDeadDoor(uid, comp, xform, now))
+            return;
+
         switch (comp.State)
         {
             case ResidentState.Travel:
@@ -452,6 +455,9 @@ public sealed partial class ResidentSystem
     private void ChooseNext(EntityUid uid, ResidentComponent comp, TransformComponent xform, TimeSpan now)
     {
         ReleasePose(uid, comp);
+
+        if (ResumePry(uid, comp, now))
+            return;
 
         WaypointInfo? waypoint = null;
         if (comp.PendingWaypoint is { } pending)

@@ -42,6 +42,7 @@ public enum ResidentTaskKind : byte
     Locker,
     Door,
     HideSpot,
+    Pry,
 }
 
 public enum SurvivalMode : byte

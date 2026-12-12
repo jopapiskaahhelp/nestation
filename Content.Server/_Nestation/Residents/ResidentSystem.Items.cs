@@ -529,7 +529,7 @@ public sealed partial class ResidentSystem
             return;
         }
 
-        if (now >= comp.TaskDeadline || CheckStuck(uid, comp, xform, now))
+        if (now >= comp.TaskDeadline || (comp.PryDoAfter == null && CheckStuck(uid, comp, xform, now)))
         {
             MarkBad(comp, target, 120f);
             EndTask(uid, comp, false);
@@ -549,7 +549,7 @@ public sealed partial class ResidentSystem
             return;
         }
 
-        var reach = comp.TaskKind == ResidentTaskKind.Pickup ? 1.4f : 1.6f;
+        var reach = comp.TaskKind == ResidentTaskKind.Pickup ? 1.4f : comp.TaskKind == ResidentTaskKind.Pry ? 2f : 1.6f;
         var urgent = comp.HungerRatio < 0.25f || comp.ThirstRatio < 0.25f || HealthFraction(uid) < 0.4f || comp.ZombieAware;
 
         if (distance > reach)
@@ -585,6 +585,9 @@ public sealed partial class ResidentSystem
                 break;
             case ResidentTaskKind.HideSpot:
                 PerformHide(uid, comp, target, now);
+                break;
+            case ResidentTaskKind.Pry:
+                PerformPry(uid, comp, target, now);
                 break;
         }
     }

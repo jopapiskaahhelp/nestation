@@ -1,5 +1,6 @@
 // Nestation New City CC BY-NC 3.0
 using System.Numerics;
+using Content.Shared.DoAfter;
 using Robust.Shared.Map;
 
 namespace Content.Server._Nestation.Residents;
@@ -130,6 +131,13 @@ public sealed partial class ResidentComponent : Component
     public TimeSpan NextFailReset;
     public EntityUid? StripThief;
     public TimeSpan StripUntil;
+
+    public TimeSpan NextDoorCheck;
+    public Dictionary<EntityUid, int> DoorTries = new();
+    public DoAfterId? PryDoAfter;
+    public bool PryInterrupted;
+    public bool PryToolSearched;
+    public EntityUid? PryResume;
     public TimeSpan NextInfectedLine;
 
     public List<KnownLoot> KnownLoot = new();

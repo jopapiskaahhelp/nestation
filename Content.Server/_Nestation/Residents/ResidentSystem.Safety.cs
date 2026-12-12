@@ -82,6 +82,7 @@ public sealed partial class ResidentSystem
         {
             comp.NextFailReset = now + TimeSpan.FromMinutes(8);
             comp.FailedGoals.Clear();
+            comp.DoorTries.Clear();
         }
 
         var pos = _transform.GetWorldPosition(xform);

@@ -298,6 +298,12 @@ public sealed partial class ResidentSystem
         comp.PulledBy = puller;
         comp.ResistAt = now + TimeSpan.FromSeconds(_random.NextFloat(1.5f, 3f));
 
+        if (comp.TaskKind == ResidentTaskKind.Pry && comp.PryDoAfter != null)
+        {
+            comp.PryInterrupted = true;
+            Say(uid, comp, "pry-pulled", NameOf(puller), force: true);
+        }
+
         var friend = comp.Relations.TryGetValue(puller, out var relation) && relation.Affinity >= 30f;
         if (Incapacitated(uid))
         {
