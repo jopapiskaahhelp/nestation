@@ -50,7 +50,6 @@ using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Content.Shared.Chemistry.Events;
 using Content.Shared.Nutrition;
-using Content.Shared.Strip.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
