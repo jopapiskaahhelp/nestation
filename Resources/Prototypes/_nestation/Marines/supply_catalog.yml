@@ -322,3 +322,21 @@
   price: 60
   entities:
   - RadioHandheld
+
+- type: marineSupply
+  id: MarineSupplySupportTablet
+  name: Планшет ракетного удара + шашка
+  category: weapons
+  price: 520
+  entities:
+  - SupportTablet
+  - SupportFlare
+
+- type: marineSupply
+  id: MarineSupplySupportFlares
+  name: Наводящие шашки ракетного удара (x2)
+  category: grenades
+  price: 220
+  entities:
+  - SupportFlare
+  - SupportFlare

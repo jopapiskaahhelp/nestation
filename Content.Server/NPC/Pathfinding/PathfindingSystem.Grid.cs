@@ -535,6 +535,14 @@ public sealed partial class PathfindingSystem
                             if (_doorQuery.HasComponent(ent))
                             {
                                 flags |= PathfindingBreadcrumbFlag.Door;
+
+                                // Distinguish bolted/welded airlocks so A* strongly prefers unbolted/pryable doors!
+                                if ((_doorBoltQuery.TryGetComponent(ent, out var bolts) && bolts.BoltsDown)
+                                    || (_weldableQuery.TryGetComponent(ent, out var weld) && weld.IsWelded))
+                                {
+                                    flags |= PathfindingBreadcrumbFlag.Access;
+                                    damage += 400f;
+                                }
                             }
 
                             if (_climbableQuery.HasComponent(ent))

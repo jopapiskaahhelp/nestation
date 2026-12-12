@@ -52,6 +52,17 @@
     key: marine-sandbags
     base: sandbag
   - type: Climbable
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 260
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -63,7 +74,7 @@
         mask:
         - MobMask
         layer:
-        - MidImpassable
+        - TableLayer
         - LowImpassable
         hard: true
       cover:

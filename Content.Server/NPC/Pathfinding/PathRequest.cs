@@ -57,6 +57,10 @@ public sealed class AStarPathRequest : PathRequest
     /// </summary>
     public float Distance;
 
+    public PathPoly? BestNode;
+    public float BestHeuristic = float.MaxValue;
+    public int ExpandedNodes;
+
     public AStarPathRequest(
         EntityCoordinates start,
         EntityCoordinates end,

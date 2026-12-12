@@ -37,6 +37,7 @@ public sealed partial class MarineTownSystem : EntitySystem
     [Dependency] private MarineSceneSystem _scene = default!;
     [Dependency] private MarineSystem _marines = default!;
     [Dependency] private MarineCivilianLifeSystem _life = default!;
+    [Dependency] private MarineMissionSystem _mission = default!;
 
     private sealed class Activity
     {
@@ -727,6 +728,9 @@ public sealed partial class MarineTownSystem : EntitySystem
         if (points.Count == 0)
             return false;
 
+        if (_mission.IsMissionStarted("dday"))
+            return false;
+
         EntityUid? officer = null;
         var query = EntityQueryEnumerator<MarineComponent>();
         while (query.MoveNext(out var uid, out var comp))
@@ -928,6 +932,12 @@ public sealed partial class MarineTownSystem : EntitySystem
 
             if (!comp.Police)
                 continue;
+
+            if (_mission.IsMissionStarted(comp.MissionId))
+            {
+                comp.PatrolGoal = null;
+                continue;
+            }
 
             PatrolStep(uid, comp, pos, xform.MapID, now);
         }

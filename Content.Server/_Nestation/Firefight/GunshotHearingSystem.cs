@@ -101,8 +101,12 @@ public sealed partial class GunshotHearingSystem : EntitySystem
 
     private void AddDose(EntityUid uid, float amount, float strength)
     {
+        // Tactical headsets muffle indoor gunfire significantly (0.35x dose), rather than 100% disabling audio fatigue!
         if (_protection.IsProtected(uid))
-            return;
+        {
+            amount *= 0.35f;
+            strength *= 0.65f;
+        }
 
         var comp = EnsureComp<EarRingingComponent>(uid);
         var now = _timing.CurTime;

@@ -10,7 +10,7 @@
     - state: red
     - state: ai
   - type: MarineSpawnZone
-    marine: MobNorthKoreanGuard
+    marine: MobNorthKoreanSoldier
     group: defenders
     spawnOnInit: false
 
@@ -21,6 +21,6 @@
   description: Spawns the opposing army guard at the start of the round. The guard keeps this spot as its post.
   components:
   - type: MarineSpawnZone
-    marine: MobNorthKoreanGuard
+    marine: MobNorthKoreanSoldier
     group: defenders
     spawnOnInit: true

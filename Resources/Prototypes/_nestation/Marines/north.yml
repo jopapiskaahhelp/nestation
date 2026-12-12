@@ -44,12 +44,31 @@
   - type: Clothing
     sprite: _nestation/Clothing/north_korea/helmet.rsi
 
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterArmorNorthKorean
+  name: KPA tactical combat vest
+  description: A rugged dark tactical flak and webbing vest issued to KPA frontline infantry.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Vests/webvest.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Vests/webvest.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.5
+        Heat: 0.9
+
 - type: startingGear
   id: NorthKoreanGear
   equipment:
     jumpsuit: ClothingUniformJumpsuitNorthKorean
     shoes: ClothingShoesBootsMerc
     head: ClothingHeadHelmetNorthKorean
+    outerClothing: ClothingOuterArmorNorthKorean
 
 - type: entity
   parent: CartridgeLightRifle
@@ -82,12 +101,12 @@
     - Back
     - suitStorage
   - type: Gun
-    fireRate: 3.5
+    fireRate: 4
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
-    minAngle: 3
-    maxAngle: 16
+    minAngle: 2
+    maxAngle: 14
     angleIncrease: 3
     angleDecay: 12
     soundGunshot:
@@ -121,11 +140,20 @@
   - type: Marine
     team: north
     defender: true
-    canBuild: true
+    canBuild: false
+    canRemanEmplacement: false
+    targetXeno: false
     targetXenoStructures: false
+    skill: 0.76
+    smokeGrenades: 0
     gunProto: WeaponRifleAkNorth
-    criticalHealth: 30
-    deadHealth: 45
+    gunPool:
+      WeaponRifleAkNorth: 54
+      WeaponSmgDrozdMarine: 20
+      WeaponRifleEstocMarine: 14
+      WeaponShotgunKammererUnbalanced: 12
+    criticalHealth: 80
+    deadHealth: 120
 
 - type: entity
   parent: MarineSpawnZone

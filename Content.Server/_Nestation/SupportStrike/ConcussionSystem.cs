@@ -19,7 +19,14 @@ public sealed partial class ConcussionSystem : EntitySystem
 
     public void Apply(EntityUid uid, float strength, float seconds)
     {
+        // Tactical headsets soften blast concussion slightly instead of granting 100% immunity to mortar/grenade shockwaves!
         if (_protection.IsProtected(uid))
+        {
+            strength *= 0.68f;
+            seconds *= 0.72f;
+        }
+
+        if (strength < 0.15f || seconds < 0.8f)
             return;
 
         var now = _timing.CurTime;

@@ -31,6 +31,7 @@ public sealed partial class MarineReactionSystem : EntitySystem
     [Dependency] private SharedIdCardSystem _idCards = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private MarineTacticalDirectorSystem _director = default!;
 
     private sealed class GunWatch
     {
@@ -98,6 +99,8 @@ public sealed partial class MarineReactionSystem : EntitySystem
 
         var pos = _transform.GetWorldPosition(player);
         var coords = _transform.GetMapCoordinates(player);
+
+        _director.ReportContact("north", player, player, pos, Vector2.Zero, coords.MapId, 16f, now);
 
         foreach (var (other, comp) in _lookup.GetEntitiesInRange<MarineComponent>(coords, 30f, LookupFlags.Dynamic | LookupFlags.Uncontained))
         {
