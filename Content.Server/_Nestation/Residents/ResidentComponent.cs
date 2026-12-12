@@ -114,6 +114,22 @@ public sealed partial class ResidentComponent : Component
     public string NeedArea = string.Empty;
     public int MedbayFails;
     public TimeSpan MedbayBlockedUntil;
+
+    public HashSet<string> Unbreakable = new();
+    public HashSet<string> Breakable = new();
+    public EntityUid? Smash;
+    public string SmashProto = string.Empty;
+    public int SmashHits;
+    public TimeSpan SmashStarted;
+    public Dictionary<EntityUid, TimeSpan> PreyIgnore = new();
+    public Vector2? RoamTarget;
+    public TimeSpan RoamUntil;
+    public TimeSpan NextRoam;
+    public Vector2? WatchPos;
+    public TimeSpan WatchSince;
+    public TimeSpan NextFailReset;
+    public EntityUid? StripThief;
+    public TimeSpan StripUntil;
     public TimeSpan NextInfectedLine;
 
     public List<KnownLoot> KnownLoot = new();

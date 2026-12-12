@@ -50,6 +50,7 @@ using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Content.Shared.Chemistry.Events;
 using Content.Shared.Nutrition;
+using Content.Shared.Strip.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
@@ -124,6 +125,8 @@ public sealed partial class ResidentSystem : EntitySystem
         SubscribeLocalEvent<ResidentComponent, PullStartedMessage>(OnPulled);
         SubscribeLocalEvent<ResidentComponent, TargetBeforeInjectEvent>(OnTargetInjected);
         SubscribeLocalEvent<ResidentComponent, AttemptIngestEvent>(OnAttemptIngested);
+        SubscribeLocalEvent<TransformComponent, BeforeStripEvent>(OnBeforeStrip);
+        SubscribeLocalEvent<ResidentComponent, BeforeGettingStrippedEvent>(OnBeforeGettingStripped);
         SubscribeLocalEvent<TransformComponent, StrippableDoAfterEvent>(OnStripFinished);
     }
 
@@ -219,6 +222,7 @@ public sealed partial class ResidentSystem : EntitySystem
     {
         FlushPending(uid, comp, now);
         HandlePulled(uid, comp, now);
+        HandleStrip(uid, comp, now);
         comp.Fear = Math.Max(0f, comp.Fear - 0.02f);
 
         if (_standing.IsDown(uid) || HasComp<Content.Shared.Bed.Sleep.SleepingComponent>(uid))
@@ -227,6 +231,7 @@ public sealed partial class ResidentSystem : EntitySystem
         UpdateArea(uid, comp, xform, now);
         UpdateNeeds(uid, comp, xform, now);
         Perceive(uid, comp, xform, now);
+        Watchdog(uid, comp, xform, now);
 
         if (IsObstacleBusy(uid) && (comp.State == ResidentState.Travel || comp.State == ResidentState.Task || comp.State == ResidentState.Idle))
         {

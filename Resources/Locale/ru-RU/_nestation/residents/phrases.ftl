@@ -1806,3 +1806,7 @@ resident-ev-feed-poison-1 = Что за гадость ты мне суёшь?!
 resident-ev-feed-poison-2 = Это же отрава, ты с ума сошёл?!
 resident-ev-feed-poison-3 = Отойди, я это не буду!
 resident-ev-feed-poison-4 = Ты хочешь меня отравить?!
+resident-ev-theft-stop-1 = Эй, руки убрал!
+resident-ev-theft-stop-2 = Куда полез? Не трогай мои вещи!
+resident-ev-theft-stop-3 = Ты что творишь? А ну прекрати!
+resident-ev-theft-stop-4 = Стоять! Что ты там делаешь?!

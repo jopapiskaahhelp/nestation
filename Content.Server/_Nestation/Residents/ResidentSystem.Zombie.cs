@@ -114,16 +114,28 @@ public sealed partial class ResidentSystem
         if (IsObstacleBusy(uid))
             return;
 
-        if (TryComp<NPCSteeringComponent>(uid, out var steering) && steering.Status == SteeringStatus.NoPath)
-        {
-            StopMoving(uid);
-            z.Noise = null;
-            z.PatrolWaypoint = null;
-            z.LastKnown = null;
-        }
-
         var map = _transform.GetMapCoordinates(uid, xform);
         var pos = map.Position;
+
+        if (comp.Smash != null)
+        {
+            ZombieSmashStep(uid, comp, z, map, now);
+            return;
+        }
+
+        var noPath = TryComp<NPCSteeringComponent>(uid, out var steering) && steering.Status == SteeringStatus.NoPath;
+        if (noPath || ZombieStuck(uid, comp, pos, now))
+        {
+            if (ZombieHandleBlock(uid, comp, z, map, now, noPath))
+                return;
+
+            if (noPath)
+            {
+                StopMoving(uid);
+                AbandonTarget(comp, z, now);
+            }
+        }
+
         var hp = HealthFraction(uid);
 
         var allies = new List<(EntityUid Id, Vector2 Pos)>();
@@ -145,7 +157,7 @@ public sealed partial class ResidentSystem
 
         z.Leader = leader == uid ? null : leader;
 
-        ZombieFindPrey(uid, z, map, now);
+        ZombieFindPrey(uid, comp, z, map, now);
 
         if (z.RetreatUntil > now)
         {
@@ -175,7 +187,7 @@ public sealed partial class ResidentSystem
             if ((known - pos).Length() < 2f)
             {
                 z.LastKnown = null;
-                z.LurkUntil = now + TimeSpan.FromSeconds(_random.NextFloat(15f, 35f));
+                z.LurkUntil = now + TimeSpan.FromSeconds(_random.NextFloat(5f, 12f));
                 StopMoving(uid);
             }
             else
@@ -193,7 +205,7 @@ public sealed partial class ResidentSystem
             if ((noise - pos).Length() < 3f)
             {
                 z.Noise = null;
-                z.LurkUntil = now + TimeSpan.FromSeconds(_random.NextFloat(10f, 25f));
+                z.LurkUntil = now + TimeSpan.FromSeconds(_random.NextFloat(4f, 10f));
                 StopMoving(uid);
             }
             else
@@ -207,7 +219,13 @@ public sealed partial class ResidentSystem
         ZombieIdle(uid, comp, z, map, allies, now);
     }
 
-    private void ZombieFindPrey(EntityUid uid, ResidentZombieComponent z, MapCoordinates map, TimeSpan now)
+    private bool IsObserver(EntityUid uid)
+    {
+        var id = ProtoOf(uid);
+        return id.Contains("Observer", StringComparison.OrdinalIgnoreCase) || id.Contains("Ghost", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void ZombieFindPrey(EntityUid uid, ResidentComponent comp, ResidentZombieComponent z, MapCoordinates map, TimeSpan now)
     {
         EntityUid? best = null;
         var bestScore = float.MinValue;
@@ -217,7 +235,10 @@ public sealed partial class ResidentSystem
             if (other == uid || state.CurrentState == MobState.Dead)
                 continue;
 
-            if (HasComp<ZombieComponent>(other) || HasComp<ZombieImmuneComponent>(other) || !HasComp<HumanoidProfileComponent>(other))
+            if (HasComp<ZombieComponent>(other) || HasComp<ZombieImmuneComponent>(other) || IsObserver(other))
+                continue;
+
+            if (comp.PreyIgnore.TryGetValue(other, out var ignoreUntil) && ignoreUntil > now)
                 continue;
 
             if (!_examine.InRangeUnOccluded(uid, other, 12f))
@@ -261,6 +282,7 @@ public sealed partial class ResidentSystem
 
         if (z.Prey == null && z.Leader is { } leader && TryComp<ResidentZombieComponent>(leader, out var leaderZ)
             && leaderZ.Prey is { } shared && Exists(shared) && _mobState.IsAlive(shared)
+            && !(comp.PreyIgnore.TryGetValue(shared, out var sharedIgnore) && sharedIgnore > now)
             && (_transform.GetWorldPosition(shared) - map.Position).Length() < 20f)
         {
             z.Prey = shared;
@@ -420,12 +442,12 @@ public sealed partial class ResidentSystem
             return;
         }
 
-        if (z.Horde < 3 && now - z.LastPreySeen > TimeSpan.FromSeconds(60) && now >= z.NextPatrol && _random.Prob(0.3f))
+        if (z.Horde < 3 && now - z.LastPreySeen > TimeSpan.FromSeconds(60) && now >= z.NextPatrol && _random.Prob(0.1f))
         {
             if (TryFindWallSpot(uid, 14f, out var spot, out _))
             {
                 z.Tactic = ZombieTactic.Lurk;
-                z.LurkUntil = now + TimeSpan.FromSeconds(_random.NextFloat(30f, 70f));
+                z.LurkUntil = now + TimeSpan.FromSeconds(_random.NextFloat(8f, 20f));
                 z.NextPatrol = z.LurkUntil + TimeSpan.FromSeconds(2);
                 comp.Walking = true;
                 GoTo(uid, comp, spot, 0.4f, true);
@@ -433,35 +455,6 @@ public sealed partial class ResidentSystem
             }
         }
 
-        z.Tactic = ZombieTactic.Patrol;
-        comp.Walking = z.Horde < 3;
-
-        if (now < z.NextPatrol)
-            return;
-
-        var current = z.PatrolWaypoint is { } wp ? FindWaypoint(wp) : null;
-        if (current != null && (current.Pos - pos).Length() > 2.5f)
-        {
-            ZombieMove(uid, comp, map.MapId, current.Pos, 1.5f, comp.Walking);
-            return;
-        }
-
-        var options = new List<WaypointInfo>();
-        foreach (var info in _waypoints)
-        {
-            if (info.Map == map.MapId && info.Uid != z.PatrolWaypoint && (info.Pos - pos).Length() > 6f)
-                options.Add(info);
-        }
-
-        if (options.Count == 0)
-        {
-            z.NextPatrol = now + TimeSpan.FromSeconds(5);
-            return;
-        }
-
-        var pick = _random.Pick(options);
-        z.PatrolWaypoint = pick.Uid;
-        z.NextPatrol = now + TimeSpan.FromSeconds(_random.NextFloat(6f, 14f));
-        ZombieMove(uid, comp, map.MapId, pick.Pos, 1.5f, comp.Walking);
+        ZombieRoam(uid, comp, z, map, now);
     }
 }

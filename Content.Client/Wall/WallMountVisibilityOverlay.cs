@@ -1,3 +1,4 @@
+// Nestation New City CC BY-NC 3.0
 using System.Numerics;
 using Content.Client.Graphics;
 using Content.Client.Wall.Systems;
@@ -164,11 +165,21 @@ public sealed partial class WallMountVisibilityOverlay : Overlay
         if (xform.GridUid is not { } gridUid || !_gridQuery.TryGetComponent(gridUid, out var grid))
             return 1f;
 
+        var (pos, rot) = _xform.GetRenderWorldPositionRotation((uid, xform));
+
         var tile = _map.TileIndicesFor(gridUid, grid, xform.Coordinates);
         if (!_visibility.IsTileBlocked((gridUid, grid), tile))
-            return 1f;
+        {
+            if (!_spriteQuery.TryGetComponent(uid, out var sprite) || sprite.Offset == Vector2.Zero)
+                return 1f;
 
-        var (pos, rot) = _xform.GetRenderWorldPositionRotation((uid, xform));
+            var spritePos = pos + rot.RotateVec(sprite.Offset);
+            if (!_visibility.IsTileBlocked((gridUid, grid), _map.WorldToTile(gridUid, grid, spritePos)))
+                return 1f;
+
+            pos = spritePos;
+        }
+
         var facingAngle = rot + eye.Rotation + wallmount.Direction;
 
         var entityScreenPos = Vector2.Transform(pos, matrix);

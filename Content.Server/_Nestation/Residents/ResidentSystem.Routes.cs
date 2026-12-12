@@ -638,15 +638,27 @@ public sealed partial class ResidentSystem
             var xform = Transform(uid);
             if (info != null && (reason == "no-path" || reason == "door-locked") && comp.Detours < 2 && TryDetour(uid, comp, info, xform, now))
             {
-                Say(uid, comp, "nav-detour");
+                if (OffCooldown(comp, EntityUid.Invalid, "nav-say", 60f))
+                    Say(uid, comp, "nav-detour");
+
                 return;
             }
 
-            MarkBad(comp, waypoint, 60f * fails);
+            var markTime = 60f * Math.Min(fails, 3);
+            if (info != null && (reason == "no-path" || reason == "door-locked"))
+            {
+                foreach (var other in _waypoints)
+                {
+                    if (other.Map == info.Map && (other.Pos - info.Pos).Length() < 10f)
+                        MarkBad(comp, other.Uid, markTime);
+                }
+            }
+
+            MarkBad(comp, waypoint, markTime);
             comp.Detours = 0;
         }
 
-        if (reason != null && OffCooldown(comp, EntityUid.Invalid, reason, 25f))
+        if (reason != null && OffCooldown(comp, EntityUid.Invalid, "nav-say", 60f))
             Say(uid, comp, reason);
     }
 
@@ -777,10 +789,7 @@ public sealed partial class ResidentSystem
 
         if (comp.Seated)
         {
-            comp.Seated = false;
-            if (TryComp<BuckleComponent>(uid, out var buckle))
-                _buckle.TryUnbuckle(new Entity<BuckleComponent?>(uid, buckle), uid, false);
-
+            ForceStand(uid, comp);
             Say(uid, comp, "stand-up");
         }
 
