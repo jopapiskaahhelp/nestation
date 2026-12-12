@@ -2,6 +2,7 @@
 using System.Numerics;
 using Content.Server.NPC.Components;
 using Content.Shared.DoAfter;
+using Content.Shared.Doors;
 using Content.Shared.Doors.Components;
 using Content.Shared.Item;
 using Content.Shared.Prying.Components;
@@ -32,7 +33,7 @@ public sealed partial class ResidentSystem
         foreach (var door in _lookup.GetEntitiesInRange<DoorComponent>(coords, 1.8f, LookupFlags.Static))
         {
             var id = door.Owner;
-            if (!_door.IsClosed(id, door.Comp) || _receiver.IsPowered(id) || IsBad(comp, id))
+            if (door.Comp.State != DoorState.Closed || _receiver.IsPowered(id) || IsBad(comp, id))
                 continue;
 
             var delta = _transform.GetWorldPosition(id) - pos;
@@ -63,6 +64,9 @@ public sealed partial class ResidentSystem
 
         return false;
     }
+
+    private bool IsDoorClosed(EntityUid door) =>
+        TryComp<DoorComponent>(door, out var d) && d.State == DoorState.Closed;
 
     private bool TryGetPryTool(EntityUid uid, out EntityUid tool)
     {
@@ -114,7 +118,7 @@ public sealed partial class ResidentSystem
 
             comp.PryDoAfter = null;
 
-            if (_door.IsClosed(door))
+            if (IsDoorClosed(door))
             {
                 if (comp.PryInterrupted)
                 {
@@ -136,7 +140,7 @@ public sealed partial class ResidentSystem
             return;
         }
 
-        if (!_door.IsClosed(door) || _receiver.IsPowered(door))
+        if (!IsDoorClosed(door) || _receiver.IsPowered(door))
         {
             EndTask(uid, comp, true);
             return;
@@ -189,7 +193,7 @@ public sealed partial class ResidentSystem
             return false;
 
         comp.PryResume = null;
-        if (!Exists(door) || !_door.IsClosed(door) || _receiver.IsPowered(door))
+        if (!Exists(door) || !IsDoorClosed(door) || _receiver.IsPowered(door))
             return false;
 
         comp.PryDoAfter = null;
