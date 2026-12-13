@@ -203,6 +203,11 @@ public sealed partial class ResidentSystem
                     id = "saw-enemy";
                     danger = 0.3f;
                 }
+                else if (HasGrudge(comp, other, now))
+                {
+                    id = "saw-enemy";
+                    danger = 0.3f;
+                }
                 else if (armed != null)
                 {
                     var distance = (_transform.GetWorldPosition(other) - _transform.GetWorldPosition(uid)).Length();

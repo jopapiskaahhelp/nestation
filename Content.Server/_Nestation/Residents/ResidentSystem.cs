@@ -122,6 +122,8 @@ public sealed partial class ResidentSystem : EntitySystem
         SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevel);
         SubscribeLocalEvent<GravityChangedEvent>(OnGravityChanged);
         SubscribeLocalEvent<ResidentComponent, PullStartedMessage>(OnPulled);
+        SubscribeLocalEvent<ResidentComponent, PullStoppedMessage>(OnPullStopped);
+        SubscribeLocalEvent<ResidentComponent, ThrowHitByEvent>(OnThrownHit);
         SubscribeLocalEvent<ResidentComponent, TargetBeforeInjectEvent>(OnTargetInjected);
         SubscribeLocalEvent<ResidentComponent, AttemptIngestEvent>(OnAttemptIngested);
         SubscribeLocalEvent<TransformComponent, BeforeStripEvent>(OnBeforeStrip);
@@ -222,6 +224,7 @@ public sealed partial class ResidentSystem : EntitySystem
         FlushPending(uid, comp, now);
         HandlePulled(uid, comp, now);
         HandleStrip(uid, comp, now);
+        HandleEvade(uid, comp, xform, now);
         comp.Fear = Math.Max(0f, comp.Fear - 0.02f);
 
         if (_standing.IsDown(uid) || HasComp<Content.Shared.Bed.Sleep.SleepingComponent>(uid))
@@ -347,6 +350,8 @@ public sealed partial class ResidentSystem : EntitySystem
 
             foreach (var entity in gone)
                 comp.Relations.Remove(entity);
+
+            PruneKnowledge(comp);
         }
     }
 
@@ -439,11 +444,29 @@ public sealed partial class ResidentSystem : EntitySystem
         return MetaData(uid).EntityName;
     }
 
+    private const int MaxMemories = 300;
+
     public void Remember(ResidentComponent comp, string id, string text, EntityUid? subject, float weight)
     {
+        var now = _timing.CurTime;
+
+        for (var i = comp.Memories.Count - 1; i >= 0 && i >= comp.Memories.Count - 40; i--)
+        {
+            var old = comp.Memories[i];
+            if (old.Id != id || old.Subject != subject || old.Area != comp.Area || now - old.Last > TimeSpan.FromSeconds(120))
+                continue;
+
+            old.Count++;
+            old.Last = now;
+            old.Text = text;
+            old.Weight = Math.Min(8f, Math.Max(old.Weight, weight) + 0.2f);
+            return;
+        }
+
         comp.Memories.Add(new ResidentMemory
         {
-            Time = _timing.CurTime,
+            Time = now,
+            Last = now,
             Id = id,
             Text = text,
             Subject = subject,
@@ -451,14 +474,17 @@ public sealed partial class ResidentSystem : EntitySystem
             Weight = weight,
         });
 
-        if (comp.Memories.Count <= 120)
+        if (comp.Memories.Count <= MaxMemories)
             return;
 
         var worst = 0;
         var worstScore = float.MaxValue;
         for (var i = 0; i < comp.Memories.Count - 10; i++)
         {
-            var score = comp.Memories[i].Weight + (float) comp.Memories[i].Time.TotalSeconds / 100000f;
+            var memory = comp.Memories[i];
+            var ageMinutes = (float) (now - memory.Last).TotalMinutes;
+            var halfLife = memory.Weight >= 3f ? 240f : 30f;
+            var score = memory.Weight * (1f + 0.1f * Math.Min(memory.Count, 10)) / (1f + ageMinutes / halfLife);
             if (score >= worstScore)
                 continue;
 

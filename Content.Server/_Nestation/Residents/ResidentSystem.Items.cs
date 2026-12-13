@@ -262,7 +262,7 @@ public sealed partial class ResidentSystem
             Seen = _timing.CurTime,
         });
 
-        if (comp.KnownLoot.Count > 60)
+        if (comp.KnownLoot.Count > 150)
             comp.KnownLoot.RemoveAt(0);
     }
 

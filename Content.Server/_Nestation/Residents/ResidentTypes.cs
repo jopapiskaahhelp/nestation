@@ -105,6 +105,8 @@ public enum Stimulus : byte
 public sealed class ResidentMemory
 {
     public TimeSpan Time;
+    public TimeSpan Last;
+    public int Count = 1;
     public string Id = string.Empty;
     public string Text = string.Empty;
     public EntityUid? Subject;
@@ -120,6 +122,7 @@ public sealed class ResidentRelation
     public int Meetings;
     public TimeSpan FirstMet;
     public TimeSpan LastSeen;
+    public List<(TimeSpan At, string Id)> Log = new();
 }
 
 public sealed class ResidentBio

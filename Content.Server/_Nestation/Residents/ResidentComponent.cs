@@ -91,6 +91,11 @@ public sealed partial class ResidentComponent : Component
     public Dictionary<(EntityUid, string), TimeSpan> Cooldowns = new();
     public Dictionary<string, TimeSpan> AvoidAreas = new();
     public Dictionary<EntityUid, TimeSpan> BadEntities = new();
+    public Dictionary<EntityUid, TimeSpan> Muted = new();
+    public EntityUid? Evading;
+    public TimeSpan EvadeUntil;
+    public TimeSpan EvadeLast;
+    public float EvadeChase;
     public List<ResidentPendingLine> Pending = new();
 
     public bool ZombieAware;

@@ -42,6 +42,9 @@ public sealed partial class ResidentSystem
 
         UpdateRelations(comp, id, subject);
 
+        if (subject is { } actor && actor != uid && Exists(actor) && (HarmIds.Contains(id) || HelpIds.Contains(id)))
+            ActionCombo(uid, comp, actor, id, now);
+
         if (ResidentCatalog.Memory.TryGetValue(id, out var memory))
         {
             var weight = stim == Stimulus.Attacked || stim == Stimulus.FriendKilled ? 3f : 1f + danger * 2f;
@@ -304,9 +307,13 @@ public sealed partial class ResidentSystem
 
         var now = _timing.CurTime;
         var message = Normalize(args.Message);
-        var id = "hear-other";
+        var rude = ResidentCatalogRude.Match(message, new HashSet<string>(WordSplit.Split(message)));
+        var id = rude != null ? "hear-rude" : "hear-other";
         foreach (var (words, intent) in ResidentCatalog.Intents)
         {
+            if (id != "hear-other")
+                break;
+
             var matched = false;
             foreach (var word in words)
             {
@@ -324,6 +331,9 @@ public sealed partial class ResidentSystem
             break;
         }
 
+        if (id == "hear-other" && ResidentCatalogExtra.Match(message, new HashSet<string>(WordSplit.Split(message))) is { } extra)
+            id = extra;
+
         if (id == "hear-other" && message.Contains('?'))
             id = "hear-question";
 
@@ -333,6 +343,11 @@ public sealed partial class ResidentSystem
         var first = Normalize(comp.Bio.FirstName);
         var last = Normalize(comp.Bio.LastName);
         var mention = message.Contains(first) || (last != string.Empty && message.Contains(last));
+
+        if (id == "hear-other" && IsShout(args.Message))
+            id = "hear-shout";
+        else if (id == "hear-other" && mention)
+            id = "hear-called";
 
         var spoken = new HashSet<string>(WordSplit.Split(message));
         var addressWord = false;
@@ -351,9 +366,18 @@ public sealed partial class ResidentSystem
         if (!addressed)
             return;
 
+        if (!alarming && comp.Muted.TryGetValue(source, out var mutedUntil) && mutedUntil > now)
+            return;
+
         var relation = Relate(comp, source);
         relation.LastSeen = now;
         relation.Meetings++;
+
+        if (rude is { } rudeKind)
+        {
+            HandleRude(uid, comp, source, relation, rudeKind, sourceName, now);
+            return;
+        }
 
         switch (id)
         {
@@ -374,12 +398,16 @@ public sealed partial class ResidentSystem
                 break;
         }
 
+        if (ApplyExtraSpeech(uid, comp, source, id, relation, sourceName, now))
+            return;
+
         if (ResidentCatalog.Memory.TryGetValue(id, out var memory))
             Remember(comp, id, memory.Replace("{area}", ResidentCatalog.AreaName(comp.Area)).Replace("{target}", sourceName), source, 1f);
 
-        if (IntentDanger.TryGetValue(id, out var danger))
+        if (IntentDanger.TryGetValue(id, out var danger) || ResidentCatalogExtra.Danger.TryGetValue(id, out danger))
         {
             Respond(uid, comp, id, source, danger, Stimulus.Speech);
+            ExtraSpeechAction(uid, comp, source, id, relation, now);
             return;
         }
 
@@ -486,6 +514,7 @@ public sealed partial class ResidentSystem
                 break;
         }
 
+        ExtraSpeechAction(uid, comp, source, id, relation, now);
         Schedule(comp, replyId, sourceName, item, _random.NextFloat(0.8f, 1.8f), area);
     }
 }
