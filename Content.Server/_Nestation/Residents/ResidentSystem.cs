@@ -160,6 +160,14 @@ public sealed partial class ResidentSystem : EntitySystem
                 continue;
             }
 
+            if (HasComp<ResidentFinisherComponent>(uid))
+            {
+                StopMoving(uid);
+                mover.CurTickWalkMovement = Vector2.Zero;
+                mover.CurTickSprintMovement = Vector2.Zero;
+                continue;
+            }
+
             if (HasComp<ZombieComponent>(uid))
             {
                 if (!HasComp<ResidentZombieComponent>(uid))
