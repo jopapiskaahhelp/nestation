@@ -30,6 +30,11 @@ public sealed partial class ResidentComponent : Component
 
     public TimeSpan NextThink;
     public TimeSpan CalmUntil;
+    public bool AirEscaping;
+    public TimeSpan NextAirCheck;
+    public TimeSpan AirUntil;
+    public TimeSpan AirSafeSince;
+    public EntityUid? AirGoal;
     public TimeSpan NextPerceive;
     public TimeSpan NextNeeds;
     public TimeSpan NextPlan;

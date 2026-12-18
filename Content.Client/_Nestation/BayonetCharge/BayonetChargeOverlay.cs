@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._Nestation.BayonetCharge;
 
-public sealed class BayonetChargeOverlay : Overlay
+public sealed partial class BayonetChargeOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> HazeShader = "Cataracts";
 

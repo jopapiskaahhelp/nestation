@@ -16,7 +16,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Nestation.BayonetCharge;
 
-public sealed class BayonetChargeSystem : EntitySystem
+public sealed partial class BayonetChargeSystem : EntitySystem
 {
     [Dependency] private ActionContainerSystem _actionContainer = default!;
     [Dependency] private SharedActionsSystem _actions = default!;

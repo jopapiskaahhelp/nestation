@@ -131,6 +131,7 @@ public sealed partial class ResidentSystem : EntitySystem
         SubscribeLocalEvent<TransformComponent, StrippableDoAfterEvent>(OnStripFinished);
 
         InitializeCadets();
+        InitializeHazards();
     }
 
     public override void Update(float frameTime)
@@ -265,6 +266,9 @@ public sealed partial class ResidentSystem : EntitySystem
         UpdateNeeds(uid, comp, xform, now);
         Perceive(uid, comp, xform, now);
         Watchdog(uid, comp, xform, now);
+
+        if (ThinkAir(uid, comp, xform, now))
+            return;
 
         if (ThinkCadet(uid, comp, xform, now))
             return;

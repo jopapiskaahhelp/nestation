@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nestation.PitBike;
 
-public sealed class PitBikeSystem : EntitySystem
+public sealed partial class PitBikeSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private VehicleSystem _vehicle = default!;
@@ -27,6 +27,7 @@ public sealed class PitBikeSystem : EntitySystem
     {
         _audio.PlayPvs(bike.Comp.StartSound, bike, AudioParams.Default.WithVariation(0.05f));
         bike.Comp.NextPutt = _timing.CurTime + TimeSpan.FromSeconds(1.2);
+        bike.Comp.Moving = false;
     }
 
     public override void Update(float frameTime)
@@ -36,22 +37,54 @@ public sealed class PitBikeSystem : EntitySystem
         var query = EntityQueryEnumerator<PitBikeComponent, VehicleComponent, PhysicsComponent>();
         while (query.MoveNext(out var uid, out var bike, out var vehicle, out var physics))
         {
-            if (_timing.CurTime < bike.NextPutt || !_vehicle.HasOperator((uid, vehicle)))
-                continue;
-
             var speed = physics.LinearVelocity.Length();
-            if (speed < bike.MinSpeed)
-                continue;
 
+            if (!_vehicle.HasOperator((uid, vehicle)))
+            {
+                bike.Moving = false;
+                continue;
+            }
+
+            if (speed < bike.MinSpeed)
+            {
+                if (speed < bike.MinSpeed * 0.5f)
+                    bike.Moving = false;
+
+                continue;
+            }
+
+            var now = _timing.CurTime;
             var t = Math.Clamp((speed - bike.MinSpeed) / (bike.MaxSpeed - bike.MinSpeed), 0f, 1f);
 
-            bike.NextPutt = _timing.CurTime + TimeSpan.FromSeconds(MathHelper.Lerp(bike.SlowInterval, bike.FastInterval, t));
+            if (!bike.Moving)
+            {
+                bike.Moving = true;
+                bike.NextRun = now + TimeSpan.FromSeconds(bike.RevDelay);
+                _audio.PlayPvs(bike.RevSound, uid, AudioParams.Default.WithVariation(0.04f));
+            }
 
-            var audio = AudioParams.Default
-                .WithPitchScale(MathHelper.Lerp(bike.MinPitch, bike.MaxPitch, t))
-                .WithVariation(0.08f);
+            if (now >= bike.NextRun)
+            {
+                bike.NextRun = now + TimeSpan.FromSeconds(bike.RunInterval);
 
-            _audio.PlayPvs(bike.PuttSound, uid, audio);
+                var run = AudioParams.Default
+                    .WithPitchScale(MathHelper.Lerp(bike.RunMinPitch, bike.RunMaxPitch, t))
+                    .WithVariation(0.03f);
+
+                _audio.PlayPvs(bike.RunSound, uid, run);
+            }
+
+            if (now >= bike.NextPutt)
+            {
+                bike.NextPutt = now + TimeSpan.FromSeconds(MathHelper.Lerp(bike.SlowInterval, bike.FastInterval, t));
+
+                var putt = AudioParams.Default
+                    .WithVolume(bike.PuttVolume)
+                    .WithPitchScale(MathHelper.Lerp(bike.MinPitch, bike.MaxPitch, t))
+                    .WithVariation(0.08f);
+
+                _audio.PlayPvs(bike.PuttSound, uid, putt);
+            }
         }
     }
 }

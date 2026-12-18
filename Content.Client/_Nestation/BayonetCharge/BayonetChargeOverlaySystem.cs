@@ -5,7 +5,7 @@ using Robust.Shared.Player;
 
 namespace Content.Client._Nestation.BayonetCharge;
 
-public sealed class BayonetChargeOverlaySystem : EntitySystem
+public sealed partial class BayonetChargeOverlaySystem : EntitySystem
 {
     [Dependency] private IOverlayManager _overlayManager = default!;
     [Dependency] private IPlayerManager _player = default!;

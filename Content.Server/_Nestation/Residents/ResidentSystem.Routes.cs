@@ -224,6 +224,9 @@ public sealed partial class ResidentSystem
 
     private void ThinkRoutine(EntityUid uid, ResidentComponent comp, TransformComponent xform, TimeSpan now)
     {
+        if (TryAvoidShockedDoor(uid, comp, xform, now))
+            return;
+
         if (TryHandleDeadDoor(uid, comp, xform, now))
             return;
 
@@ -346,11 +349,12 @@ public sealed partial class ResidentSystem
         if (need != null)
             return need;
 
+        var airOk = AirPressure(uid) >= AirSafe;
         var scored = new List<(WaypointInfo Info, float Weight)>();
         var hops = new List<(WaypointInfo Info, float Weight)>();
         foreach (var info in _waypoints)
         {
-            if (info.Map != xform.MapID || IsBad(comp, info.Uid))
+            if (info.Map != xform.MapID || IsBad(comp, info.Uid) || (airOk && WaypointAirless(info.Uid, now)))
                 continue;
 
             var dist = (info.Pos - pos).Length();
@@ -642,7 +646,7 @@ public sealed partial class ResidentSystem
 
             var info = FindWaypoint(waypoint);
             var xform = Transform(uid);
-            if (info != null && (reason == "no-path" || reason == "door-locked") && comp.Detours < 2 && TryDetour(uid, comp, info, xform, now))
+            if (info != null && (reason == "no-path" || reason == "door-locked" || reason == "door-shocked") && comp.Detours < 2 && TryDetour(uid, comp, info, xform, now))
             {
                 if (OffCooldown(comp, EntityUid.Invalid, "nav-say", 60f))
                     Say(uid, comp, "nav-detour");
@@ -651,7 +655,7 @@ public sealed partial class ResidentSystem
             }
 
             var markTime = 60f * Math.Min(fails, 3);
-            if (info != null && (reason == "no-path" || reason == "door-locked"))
+            if (info != null && (reason == "no-path" || reason == "door-locked" || reason == "door-shocked"))
             {
                 foreach (var other in _waypoints)
                 {
