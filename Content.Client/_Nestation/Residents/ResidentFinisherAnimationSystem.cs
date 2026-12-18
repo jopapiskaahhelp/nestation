@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._Nestation.Residents;
 
-public sealed class ResidentFinisherAnimationSystem : EntitySystem
+public sealed partial class ResidentFinisherAnimationSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SpriteSystem _sprite = default!;
