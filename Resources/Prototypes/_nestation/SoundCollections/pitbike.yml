@@ -5,3 +5,15 @@
   - /Audio/_Nestation/PitBike/pitbike_putt_2.ogg
   - /Audio/_Nestation/PitBike/pitbike_putt_3.ogg
   - /Audio/_Nestation/PitBike/pitbike_putt_4.ogg
+
+- type: soundCollection
+  id: PitBikeRev
+  files:
+  - /Audio/_Nestation/PitBike/pitbike_rev_1.ogg
+  - /Audio/_Nestation/PitBike/pitbike_rev_2.ogg
+
+- type: soundCollection
+  id: PitBikeRun
+  files:
+  - /Audio/_Nestation/PitBike/pitbike_run_1.ogg
+  - /Audio/_Nestation/PitBike/pitbike_run_2.ogg
