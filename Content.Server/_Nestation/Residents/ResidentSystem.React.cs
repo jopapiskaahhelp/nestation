@@ -45,6 +45,9 @@ public sealed partial class ResidentSystem
         if (subject is { } actor && actor != uid && Exists(actor) && (HarmIds.Contains(id) || HelpIds.Contains(id)))
             ActionCombo(uid, comp, actor, id, now);
 
+        if (TryComp<SecurityCadetComponent>(uid, out var cadetComp) && CadetRespond(uid, comp, cadetComp, id, subject, danger, stim, now))
+            return;
+
         if (ResidentCatalog.Memory.TryGetValue(id, out var memory))
         {
             var weight = stim == Stimulus.Attacked || stim == Stimulus.FriendKilled ? 3f : 1f + danger * 2f;

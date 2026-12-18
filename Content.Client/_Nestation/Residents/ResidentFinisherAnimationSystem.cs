@@ -26,7 +26,10 @@ public sealed class ResidentFinisherAnimationSystem : EntitySystem
     private const float StrideRate = 16f;
     private const float HeadRest = 0.22f;
     private const float HeadReach = 0.08f;
-    private const float HeadMax = 0.36f;
+    private const float HeadMax = 0.24f;
+    private const float HeadComfort = 0.12f;
+    private const float MaxHeadPull = 0.30f;
+    private const float FeastCycle = 1.7f;
     private const float HeadTiltMax = 0.32f;
 
     private static readonly Vector2 Up = new(0f, 1f);
@@ -79,6 +82,9 @@ public sealed class ResidentFinisherAnimationSystem : EntitySystem
         public float LegGain;
         public float FeedStart;
         public float StruggleStart;
+        public bool Feast;
+        public int Role;
+        public float Phase;
 
         public List<(float T, Vector2 V)> ZombieOff = new();
         public List<(float T, float V)> ZombieScale = new();
@@ -150,6 +156,7 @@ public sealed class ResidentFinisherAnimationSystem : EntitySystem
         base.Initialize();
 
         SubscribeNetworkEvent<ResidentFinisherEvent>(OnFinisher);
+        SubscribeNetworkEvent<ResidentFeastEvent>(OnFeast);
     }
 
     private static Vector2 Norm(Vector2 v)
@@ -818,7 +825,10 @@ public sealed class ResidentFinisherAnimationSystem : EntitySystem
                 continue;
             }
 
-            Apply(a, e, zombieSprite, victimSprite);
+            if (a.Feast)
+                ApplyFeast(a, e, zombieSprite);
+            else
+                Apply(a, e, zombieSprite, victimSprite);
         }
     }
 
@@ -847,6 +857,228 @@ public sealed class ResidentFinisherAnimationSystem : EntitySystem
         }
 
         phi += (ccw ? ArmSpread : -ArmSpread) * (1f - 0.7f * gripW) * MathF.Min(1f, MathF.Abs(phi) / 0.5f);
+    }
+
+    private int FacingOf(Angle rot)
+    {
+        var angle = (rot + _eye.CurrentEye.Rotation).Reduced().FlipPositive();
+        return SpriteComponent.Layer.GetDirection(RsiDirectionType.Dir4, angle) switch
+        {
+            RsiDirection.South => 0,
+            RsiDirection.North => 1,
+            RsiDirection.East => 2,
+            _ => 3,
+        };
+    }
+
+    private void OnFeast(ResidentFeastEvent ev)
+    {
+        var victim = GetEntity(ev.Victim);
+        if (!TryComp(victim, out SpriteComponent? victimSprite))
+            return;
+
+        for (var i = _anims.Count - 1; i >= 0; i--)
+        {
+            var old = _anims[i];
+            if (old.Victim == victim || old.Zombie == victim)
+            {
+                Restore(old);
+                _anims.RemoveAt(i);
+            }
+        }
+
+        var count = Math.Min(ev.Zombies.Length, ev.Dirs.Length);
+        for (var i = 0; i < count; i++)
+        {
+            var zombie = GetEntity(ev.Zombies[i]);
+            if (!TryComp(zombie, out SpriteComponent? zombieSprite))
+                continue;
+
+            for (var j = _anims.Count - 1; j >= 0; j--)
+            {
+                var old = _anims[j];
+                if (old.Zombie == zombie || old.Victim == zombie)
+                {
+                    Restore(old);
+                    _anims.RemoveAt(j);
+                }
+            }
+
+            var dir = ev.Dirs[i];
+            var anim = new Anim
+            {
+                Zombie = zombie,
+                Victim = victim,
+                Kind = ResidentFinisherKind.Pounce,
+                T = ResidentFinisherTimings.Get(ResidentFinisherKind.Pounce),
+                Start = _timing.CurTime,
+                Dir = dir,
+                Side = new Vector2(-dir.Y, dir.X),
+                ZombieRot = dir.ToWorldAngle(),
+                VictimRot = (-dir).ToWorldAngle(),
+                Length = ResidentFeastTimings.Total + 0.25f,
+                Feast = true,
+                Role = i,
+                Phase = i * 0.37f,
+            };
+
+            anim.Facing = FacingOf(anim.ZombieRot);
+            BuildFeast(anim, zombieSprite);
+            _anims.Add(anim);
+        }
+    }
+
+    private void BuildFeast(Anim a, SpriteComponent zombieSprite)
+    {
+        var d = a.Dir;
+        var u = Up;
+        var approach = ResidentFeastTimings.Approach;
+        var standStart = ResidentFeastTimings.StandStart;
+        var standEnd = ResidentFeastTimings.StandEnd;
+        var feedEnd = ResidentFeastTimings.FeedEnd;
+        var total = ResidentFeastTimings.Total;
+        var middle = a.Role == 0;
+
+        var lean = middle ? 0.14f : 0.28f;
+        var drop = middle ? 0.12f : 0.10f;
+        var crouch = d * lean - u * drop;
+        var upright = d * 0.04f + u * 0.02f;
+
+        var aim = new List<(float T, Vector2 V)>
+        {
+            (0f, Rest),
+            (0.25f, Norm(-d * 0.3f + Rest)),
+            (0.65f, Norm(d + u * 0.3f)),
+            (approach, Norm(d - u * 0.2f)),
+            (feedEnd, Norm(d - u * 0.2f)),
+            (total, Rest),
+        };
+
+        a.ZombieOff.Add((0f, Vector2.Zero));
+        a.ZombieOff.Add((0.25f, -d * 0.05f - u * 0.03f));
+        a.ZombieOff.Add((0.65f, d * (lean + 0.06f) + u * 0.04f));
+        a.ZombieOff.Add((approach, crouch));
+
+        a.ZombieScale.Add((0f, 1f));
+
+        if (middle)
+        {
+            a.ZombieOff.Add((standStart, crouch));
+            a.ZombieOff.Add((standEnd, upright));
+            a.ZombieOff.Add((feedEnd, upright));
+            a.ZombieScale.Add((standStart, 1f));
+            a.ZombieScale.Add((standEnd, 1.05f));
+            a.ZombieScale.Add((feedEnd, 1.05f));
+        }
+        else
+        {
+            a.ZombieOff.Add((feedEnd, crouch));
+        }
+
+        a.ZombieOff.Add((total, Vector2.Zero));
+        a.ZombieOff.Add((total + 0.25f, Vector2.Zero));
+        a.ZombieScale.Add((total, 1f));
+        a.ZombieScale.Add((total + 0.25f, 1f));
+
+        a.ArmScale.Add((0f, 1f));
+        a.ArmScale.Add((0.65f, 1.2f));
+        a.ArmScale.Add((approach, 1.1f));
+        a.ArmScale.Add((feedEnd, 1.1f));
+        a.ArmScale.Add((total, 1f));
+        a.ArmScale.Add((total + 0.25f, 1f));
+
+        foreach (var (at, vec) in aim)
+        {
+            var local = ToLocal(zombieSprite, a.ZombieRot, vec);
+            a.PhiCcw.Add((at, Branch(local, true)));
+            a.PhiCw.Add((at, Branch(local, false)));
+        }
+    }
+
+    private static float DipPulse(float p)
+    {
+        if (p < 0.15f)
+            return 0.3f + 0.7f * Smooth(p / 0.15f);
+
+        if (p < 0.45f)
+            return 1f;
+
+        if (p < 0.65f)
+            return 1f - 0.7f * Smooth((p - 0.45f) / 0.2f);
+
+        return 0.3f;
+    }
+
+    private Vector2 FeastHand(Anim a, int limb, float e, float cycle, Vector2 center, Vector2 mouth, Vector2 zombieOff, float stand)
+    {
+        var d = a.Dir;
+        var q = cycle + limb * 0.5f;
+        var p = q - MathF.Floor(q);
+
+        var body = center + a.Side * (limb == 0 ? 0.16f : -0.16f) - d * 0.06f;
+        var held = zombieOff + d * 0.2f + Up * 0.03f;
+        var grab = Vector2.Lerp(body, held, stand);
+        var pull = grab - d * 0.08f + Up * 0.03f;
+
+        if (p < 0.30f)
+            return Vector2.Lerp(mouth, grab, Smooth(p / 0.30f));
+
+        if (p < 0.45f)
+            return Vector2.Lerp(grab, pull, Smooth((p - 0.30f) / 0.15f));
+
+        if (p < 0.75f)
+            return Vector2.Lerp(pull, mouth, Smooth((p - 0.45f) / 0.30f));
+
+        return mouth + Up * (0.012f * MathF.Sin(e * 30f));
+    }
+
+    private void ApplyFeast(Anim a, float e, SpriteComponent zombieSprite)
+    {
+        a.ZombieBase ??= (zombieSprite.Offset, zombieSprite.Scale);
+
+        var zEnt = (a.Zombie, zombieSprite);
+        var d = a.Dir;
+        var feedT = e - ResidentFeastTimings.Approach;
+        var w = Smooth(feedT / 0.4f) * (1f - Smooth((e - ResidentFeastTimings.FeedEnd) / 0.3f));
+        var stand = a.Role == 0
+            ? Smooth((e - ResidentFeastTimings.StandStart) / (ResidentFeastTimings.StandEnd - ResidentFeastTimings.StandStart))
+            : 0f;
+
+        var cycle = a.Phase + MathF.Max(0f, feedT) / FeastCycle;
+        var pulse = DipPulse(cycle - MathF.Floor(cycle));
+
+        var zombieOff = SampleV(a.ZombieOff, e) + (d * 0.02f - Up * 0.025f) * (pulse * w * (1f - stand));
+        var zScale = MathF.Max(0.5f, SampleF(a.ZombieScale, e));
+        var armKey = SampleF(a.ArmScale, e);
+
+        var center = _transform.GetWorldPosition(a.Victim) - _transform.GetWorldPosition(a.Zombie);
+
+        _sprite.SetOffset(zEnt, a.ZombieBase.Value.Offset + ToLocal(zombieSprite, a.ZombieRot, zombieOff));
+        _sprite.SetScale(zEnt, a.ZombieBase.Value.Scale * zScale);
+
+        var headRest = zombieOff + new Vector2(0f, HeadRest * zScale);
+        var toBite = center - d * 0.03f - headRest;
+        var biteDist = toBite.Length();
+        var stretch = biteDist > HeadReach
+            ? toBite / biteDist * MathF.Min(biteDist - HeadReach, HeadMax)
+            : Vector2.Zero;
+
+        var depth = w * (1f - stand * 0.85f) * pulse;
+        var chew = Up * (0.012f * MathF.Sin(e * 28f) * w * (1f - pulse));
+        var headWorld = stretch * depth + chew;
+        var tilt = a.Facing == 2 ? -HeadTiltMax * depth : a.Facing == 3 ? HeadTiltMax * depth : 0f;
+        var headOffset = PivotOffset(NeckPx, tilt, 1f) + ToLocal(zombieSprite, a.ZombieRot, headWorld) / zScale;
+
+        var mouth = zombieOff + new Vector2(0f, (HeadRest - 0.05f) * zScale) + headWorld + d * 0.05f;
+        var handL = FeastHand(a, 0, e, cycle, center, mouth, zombieOff, stand);
+        var handR = FeastHand(a, 1, e, cycle, center, mouth, zombieOff, stand);
+
+        ArmPose(a, zombieSprite, 0, e, zombieOff, zScale, armKey, handL, w, out var phiL, out var scaleL);
+        ArmPose(a, zombieSprite, 1, e, zombieOff, zScale, armKey, handR, w, out var phiR, out var scaleR);
+
+        var stride = e < ResidentFeastTimings.Approach + 0.1f ? 0.4f * (1f - Smooth((e - 0.5f) / 0.4f)) : 0f;
+
+        WriteLayers(a, zombieSprite, headOffset, tilt, phiL, scaleL, phiR, scaleR, 0f, stride, e);
     }
 
     private void Apply(Anim a, float e, SpriteComponent zombieSprite, SpriteComponent victimSprite)
@@ -886,6 +1118,21 @@ public sealed class ResidentFinisherAnimationSystem : EntitySystem
                 center -= to / dist * (MathF.Min(dist - max, MaxPull) * gripW);
         }
 
+        var depth = Math.Clamp(SampleF(a.Depth, e), 0f, 1f);
+        var chomp = 1f - feed * 0.3f * (1f - beat);
+        var reachK = depth * chomp;
+        var headRest = zombieOff + new Vector2(0f, HeadRest * zScale);
+        var biteOff = SampleV(a.BitePt, e);
+
+        if (depth > 0.01f)
+        {
+            var pullVec = center + biteOff - headRest;
+            var pullDist = pullVec.Length();
+            var excess = pullDist - HeadReach - HeadComfort;
+            if (excess > 0f && pullDist > 0.001f)
+                center -= pullVec / pullDist * (MathF.Min(excess, MaxHeadPull) * depth);
+        }
+
         var victimOff = center - delta;
         var victimScale = MathF.Max(0.5f, SampleF(a.VictimScale, e));
 
@@ -894,12 +1141,7 @@ public sealed class ResidentFinisherAnimationSystem : EntitySystem
         _sprite.SetOffset(vEnt, a.VictimBase.Value.Offset + ToLocal(victimSprite, a.VictimRot, victimOff));
         _sprite.SetScale(vEnt, a.VictimBase.Value.Scale * victimScale);
 
-        var depth = Math.Clamp(SampleF(a.Depth, e), 0f, 1f);
-        var chomp = 1f - feed * 0.3f * (1f - beat);
-        var reachK = depth * chomp;
-
-        var headRest = zombieOff + new Vector2(0f, HeadRest * zScale);
-        var toBite = center + SampleV(a.BitePt, e) - headRest;
+        var toBite = center + biteOff - headRest;
         var biteDist = toBite.Length();
         var stretch = biteDist > HeadReach
             ? toBite / biteDist * MathF.Min(biteDist - HeadReach, HeadMax)
@@ -913,8 +1155,13 @@ public sealed class ResidentFinisherAnimationSystem : EntitySystem
         ArmPose(a, zombieSprite, 0, e, zombieOff, zScale, armKey, grip, gripW, out var phiL, out var scaleL);
         ArmPose(a, zombieSprite, 1, e, zombieOff, zScale, armKey, grip, gripW, out var phiR, out var scaleR);
 
-        var legK = SampleF(a.LegK, e);
-        var stride = SampleF(a.Stride, e);
+        WriteLayers(a, zombieSprite, headOffset, tilt, phiL, scaleL, phiR, scaleR, SampleF(a.LegK, e), SampleF(a.Stride, e), e);
+    }
+
+    private void WriteLayers(Anim a, SpriteComponent zombieSprite, Vector2 headOffset, float tilt,
+        float phiL, float scaleL, float phiR, float scaleR, float legK, float stride, float e)
+    {
+        var zEnt = (a.Zombie, zombieSprite);
         var legActive = MathF.Abs(legK) > 0.01f || MathF.Abs(stride) > 0.01f;
         var legAim = ToLocal(zombieSprite, a.ZombieRot, Norm(a.Dir * (a.LegGain * legK) + Rest));
         var step = stride * MathF.Sin(e * StrideRate);

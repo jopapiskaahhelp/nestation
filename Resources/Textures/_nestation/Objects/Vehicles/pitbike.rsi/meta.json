@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-3.0",
+  "copyright": "Nestation Anarhey",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "vehicle-red",
+      "directions": 4
+    },
+    {
+      "name": "vehicle-blue",
+      "directions": 4
+    },
+    {
+      "name": "vehicle-green",
+      "directions": 4
+    }
+  ]
+}

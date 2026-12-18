@@ -1,0 +1,35 @@
+- type: entity
+  parent: BaseAction
+  id: ActionBayonetCharge
+  name: Bayonet charge
+  description: Dash forward with the bayonet. A hit on a humanoid deals critical damage.
+  components:
+  - type: Action
+    useDelay: 120
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/combat_knife.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:BayonetChargeActionEvent {}
+
+- type: entity
+  id: BayonetMount
+  abstract: true
+  components:
+  - type: BayonetCharge
+  - type: ItemSlots
+    slots:
+      gun_bayonet:
+        name: bayonet-slot-name
+        insertSound: /Audio/Items/sheath.ogg
+        ejectSound: /Audio/Items/unsheath.ogg
+        priority: 3
+        whitelist:
+          tags:
+          - CombatKnife
+        whitelistFailPopup: bayonet-slot-whitelist-fail
+  - type: ContainerContainer
+    containers:
+      gun_bayonet: !type:ContainerSlot

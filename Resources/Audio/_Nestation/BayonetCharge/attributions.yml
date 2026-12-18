@@ -1,0 +1,15 @@
+- files:
+  - bayonet_charge_1.ogg
+  - bayonet_charge_2.ogg
+  - bayonet_charge_3.ogg
+  - bayonet_charge_4.ogg
+  - bayonet_charge_5.ogg
+  license: "Custom"
+  copyright: "soldier emotes deathscreams (wave 16, 22, 30, 33, 35). Converted to mono ogg for Nestation New City"
+  source: "https://github.com/jopapiskaahhelp/nestation"
+
+- files:
+  - bayonet_ring.ogg
+  license: "CC-BY-NC-3.0"
+  copyright: "Nestation Anarhey"
+  source: "https://github.com/jopapiskaahhelp/nestation"

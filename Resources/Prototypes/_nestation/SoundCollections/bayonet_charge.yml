@@ -1,0 +1,8 @@
+- type: soundCollection
+  id: BayonetChargeScreams
+  files:
+  - /Audio/_Nestation/BayonetCharge/bayonet_charge_1.ogg
+  - /Audio/_Nestation/BayonetCharge/bayonet_charge_2.ogg
+  - /Audio/_Nestation/BayonetCharge/bayonet_charge_3.ogg
+  - /Audio/_Nestation/BayonetCharge/bayonet_charge_4.ogg
+  - /Audio/_Nestation/BayonetCharge/bayonet_charge_5.ogg

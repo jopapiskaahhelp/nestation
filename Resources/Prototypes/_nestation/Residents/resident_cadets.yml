@@ -1,0 +1,99 @@
+# Nestation New City CC BY-NC 3.0
+- type: entity
+  parent: CartridgePistol
+  id: CartridgePistolCadet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    deleteOnSpawn: true
+
+- type: entity
+  parent: BaseItem
+  id: WeaponPistolMk58Cadet
+  name: Mk 58
+  description: A conventional semi-automatic pistol issued to security cadets. It cannot be taken away from its owner.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Pistols/mk58.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,0
+    - 0,1,0,1
+    storedOffset: 0,-2
+  - type: Tag
+    tags:
+    - Sidearm
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Pistols/mk58.rsi
+    quickEquip: false
+    slots:
+    - suitStorage
+    - Belt
+  - type: Gun
+    minAngle: 2
+    maxAngle: 17
+    angleIncrease: 2
+    angleDecay: 14
+    fireRate: 5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+  - type: BasicEntityAmmoProvider
+    proto: CartridgePistolCadet
+  - type: CadetSidearm
+
+- type: entity
+  parent: ResidentSpawner
+  id: ResidentSpawnerCadet
+  name: resident spawner (security cadets)
+  description: Keeps a small group of security cadets alive. Each cadet patrols the zones listed in the routes field, one after another.
+  components:
+  - type: ResidentSpawner
+    job: SecurityCadet
+    cadet: true
+    count: 2
+    routes:
+    - security
+    - hallway
+    - bridge
+    - cargo
+    - medbay
+    - engineering
+    - dorms
+
+- type: entity
+  parent: MarkerBase
+  id: CadetBrigSeatZone
+  name: cadet brig seat zone
+  description: The seat zone of the brig. A cadet leads an arrested person here and seats them on the nearest chair within the radius.
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ai
+  - type: CadetBrigZone
+    kind: Seat
+    radius: 3
+
+- type: entity
+  parent: MarkerBase
+  id: CadetBrigExitZone
+  name: cadet brig exit zone
+  description: Optional exit point of the brig. After the term a cadet leads the prisoner here and removes the handcuffs.
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ai
+  - type: CadetBrigZone
+    kind: Exit
+    radius: 2

@@ -85,6 +85,9 @@ public sealed partial class ResidentSystem
         EnsureComp<ActiveListenerComponent>(uid);
         _faction.AddFaction(uid, OwnFaction);
 
+        if (spawner.Cadet)
+            SetupCadet(uid, comp, spawner);
+
         return uid;
     }
 

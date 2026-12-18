@@ -171,7 +171,7 @@
 
 - type: entity
   name: Kammerer
-  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponShotgun, BaseGunWieldable, BaseSecurityContraband] # Corvax-Contraband
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponShotgun, BaseGunWieldable, BaseSecurityContraband, BayonetMount] # Corvax-Contraband
   id: WeaponShotgunKammerer
   description: An old yet faithful design, and a favorite among irregular forces of many worlds. Uses .50 shotgun shells.
   components: # intend for Kammerer to have tighter choke for slower fire rate and/or manual cycling
@@ -282,7 +282,7 @@
 
 - type: entity
   name: improvised shotgun
-  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponShotgun, BaseGunWieldable, BaseMinorContraband] # Corvax-Contraband
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponShotgun, BaseGunWieldable, BaseMinorContraband, BayonetMount] # Corvax-Contraband
   id: WeaponShotgunImprovised
   description: A shitty, hand-made shotgun that uses .50 shotgun shells. It can only hold one round in the chamber.
   components:

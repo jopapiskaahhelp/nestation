@@ -1,0 +1,7 @@
+- type: soundCollection
+  id: PitBikePutt
+  files:
+  - /Audio/_Nestation/PitBike/pitbike_putt_1.ogg
+  - /Audio/_Nestation/PitBike/pitbike_putt_2.ogg
+  - /Audio/_Nestation/PitBike/pitbike_putt_3.ogg
+  - /Audio/_Nestation/PitBike/pitbike_putt_4.ogg

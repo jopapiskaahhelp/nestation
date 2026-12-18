@@ -29,6 +29,7 @@ public sealed partial class ResidentComponent : Component
     public EntityUid? Spawner;
 
     public TimeSpan NextThink;
+    public TimeSpan CalmUntil;
     public TimeSpan NextPerceive;
     public TimeSpan NextNeeds;
     public TimeSpan NextPlan;

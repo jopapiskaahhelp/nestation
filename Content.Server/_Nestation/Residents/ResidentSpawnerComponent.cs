@@ -14,6 +14,9 @@ public sealed partial class ResidentSpawnerComponent : Component
     public bool Shuffle;
 
     [DataField]
+    public bool Cadet;
+
+    [DataField]
     public int Count = 4;
 
     [DataField]

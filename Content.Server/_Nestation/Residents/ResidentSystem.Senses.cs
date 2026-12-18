@@ -150,7 +150,7 @@ public sealed partial class ResidentSystem
 
         var hostile = dead ? null : HostileId(other);
 
-        if (HasComp<ZombieComponent>(other))
+        if (HasComp<ZombieComponent>(other) && !HasComp<SecurityCadetComponent>(uid))
         {
             if (dead)
             {
@@ -338,8 +338,10 @@ public sealed partial class ResidentSystem
 
         if (attacker is { } source && source != uid && Exists(source))
         {
-            if (HasComp<ZombieComponent>(source))
+            if (HasComp<ZombieComponent>(source) && !HasComp<SecurityCadetComponent>(uid))
                 id = "zombie-bitten";
+            else if (HasComp<ZombieComponent>(source))
+                id = "attacked-person";
             else if (HostileId(source) != null && !HasComp<HumanoidProfileComponent>(source))
                 id = "attacked-hostile";
             else if (HasComp<HumanoidProfileComponent>(source))
@@ -431,11 +433,20 @@ public sealed partial class ResidentSystem
         if (total < 3f || args.Origin is not { } attacker || attacker == uid || !HasComp<MobStateComponent>(uid))
             return;
 
+        if (HasComp<MobStateComponent>(attacker))
+        {
+            _lastHit[attacker] = now;
+            _lastVictim[attacker] = uid;
+        }
+
         var victimMap = _transform.GetMapCoordinates(uid);
         foreach (var witness in _lookup.GetEntitiesInRange<ResidentComponent>(victimMap, SightRange + 1f, LookupFlags.Dynamic | LookupFlags.Uncontained))
         {
             var id = witness.Owner;
             if (id == uid || id == attacker || !_mobState.IsAlive(id))
+                continue;
+
+            if (!HasComp<HumanoidProfileComponent>(uid) && HasComp<SecurityCadetComponent>(id))
                 continue;
 
             var friend = witness.Comp.Relations.TryGetValue(uid, out var relation) && relation.Affinity >= 30f;
@@ -502,6 +513,7 @@ public sealed partial class ResidentSystem
 
     private void OnGunNoise(EntityUid shooter, MapCoordinates map)
     {
+        _lastShot[shooter] = _timing.CurTime;
         ZombieHear(map, 40f);
         foreach (var listener in _lookup.GetEntitiesInRange<ResidentComponent>(map, 28f, LookupFlags.Dynamic | LookupFlags.Uncontained))
         {

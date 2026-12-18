@@ -107,7 +107,7 @@
 
 - type: entity
   name: Lecter
-  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRifle, BaseSecurityContraband] # Corvax-Contraband
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRifle, BaseSecurityContraband, BayonetMount] # Corvax-Contraband
   id: WeaponRifleLecter
   description: "Popular gas-operated combat rifle used heavily by Nanotrasen and SolGov. Operating in semi or fully automatic, its accuracy, stopping power, and reliability make it excel in all manner of environments.\nFeeds from .20 rifle magazines."
   components:
@@ -146,10 +146,20 @@
         whitelist:
           tags:
             - CartridgeRifle
+      gun_bayonet:
+        name: bayonet-slot-name
+        insertSound: /Audio/Items/sheath.ogg
+        ejectSound: /Audio/Items/unsheath.ogg
+        priority: 3
+        whitelist:
+          tags:
+            - CombatKnife
+        whitelistFailPopup: bayonet-slot-whitelist-fail
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot
       gun_chamber: !type:ContainerSlot
+      gun_bayonet: !type:ContainerSlot
   - type: MagazineVisuals
     magState: mag
     steps: 5

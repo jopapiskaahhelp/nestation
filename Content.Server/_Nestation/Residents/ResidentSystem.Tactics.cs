@@ -290,7 +290,7 @@ public sealed partial class ResidentSystem
 
     private void OnPulled(EntityUid uid, ResidentComponent comp, PullStartedMessage args)
     {
-        if (args.PulledUid != uid || HasComp<ActorComponent>(uid) || HasComp<ZombieComponent>(uid) || !_mobState.IsAlive(uid))
+        if (args.PulledUid != uid || HasComp<ActorComponent>(uid) || HasComp<ZombieComponent>(uid) || HasComp<CadetPrisonerComponent>(uid) || !_mobState.IsAlive(uid))
             return;
 
         var puller = args.PullerUid;

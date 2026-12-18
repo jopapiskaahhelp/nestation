@@ -1,0 +1,70 @@
+- type: entity
+  id: BasePitBike
+  parent: BaseVehicleStrap
+  abstract: true
+  name: pit bike
+  description: A small, fast and very loud dirt bike. Its engine sounds like it is constantly farting.
+  components:
+  - type: PitBike
+  - type: GravityAffected
+  - type: MovementSpeedModifier
+    weightlessModifier: 0
+    baseWalkSpeed: 9
+    baseSprintSpeed: 9
+    baseAcceleration: 0.85
+    baseFriction: 0.07
+    acceleration: 0.85
+    friction: 0.56
+    frictionNoInput: 0.56
+  - type: Strap
+    buckleOffset: "0,0.1"
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  id: PitBikeRed
+  parent: BasePitBike
+  name: red pit bike
+  components:
+  - type: Sprite
+    sprite: _nestation/Objects/Vehicles/pitbike.rsi
+    noRot: true
+    layers:
+    - state: vehicle-red
+
+- type: entity
+  id: PitBikeBlue
+  parent: BasePitBike
+  name: blue pit bike
+  components:
+  - type: Sprite
+    sprite: _nestation/Objects/Vehicles/pitbike.rsi
+    noRot: true
+    layers:
+    - state: vehicle-blue
+
+- type: entity
+  id: PitBikeGreen
+  parent: BasePitBike
+  name: green pit bike
+  components:
+  - type: Sprite
+    sprite: _nestation/Objects/Vehicles/pitbike.rsi
+    noRot: true
+    layers:
+    - state: vehicle-green

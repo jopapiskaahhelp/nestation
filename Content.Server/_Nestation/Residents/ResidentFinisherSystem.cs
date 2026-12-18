@@ -32,7 +32,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nestation.Residents;
 
-public sealed class ResidentFinisherSystem : EntitySystem
+public sealed partial class ResidentFinisherSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -96,6 +96,15 @@ public sealed class ResidentFinisherSystem : EntitySystem
     private readonly List<EntityUid> _keys = new();
     private readonly List<EntityUid> _expired = new();
     private TimeSpan _nextPrune;
+    private readonly Dictionary<EntityUid, Dictionary<EntityUid, TimeSpan>> _hits = new();
+    private readonly List<Action> _deferred = new();
+    private readonly HashSet<EntityUid> _pending = new();
+    private readonly List<Action> _batch = new();
+
+    private bool Busy(EntityUid uid)
+    {
+        return _pending.Contains(uid) || HasComp<ResidentFinisherComponent>(uid);
+    }
 
     public override void Initialize()
     {
@@ -116,7 +125,13 @@ public sealed class ResidentFinisherSystem : EntitySystem
         if (args.Cancelled)
             return;
 
-        if (HasComp<ResidentFinisherComponent>(ent.Owner))
+        if (_pending.Contains(ent.Owner))
+        {
+            args.Cancelled = true;
+            return;
+        }
+
+        if (TryComp<ResidentFinisherComponent>(ent.Owner, out var locked) && locked.Invulnerable)
         {
             args.Cancelled = true;
             return;
@@ -129,7 +144,16 @@ public sealed class ResidentFinisherSystem : EntitySystem
         if (incoming <= FixedPoint2.Zero)
             return;
 
-        if (!CanFinish(zombie, ent.Owner, _damageable.GetTotalDamage(new Entity<DamageableComponent?>(ent.Owner, ent.Comp)) + incoming))
+        RecordHit(zombie, ent.Owner);
+
+        var projected = _damageable.GetTotalDamage(new Entity<DamageableComponent?>(ent.Owner, ent.Comp)) + incoming;
+        if (TryBeginFeast(ent.Owner, projected))
+        {
+            args.Cancelled = true;
+            return;
+        }
+
+        if (!CanFinish(zombie, ent.Owner, projected))
             return;
 
         if (Begin(zombie, ent.Owner))
@@ -140,7 +164,7 @@ public sealed class ResidentFinisherSystem : EntitySystem
     {
         var now = _timing.CurTime;
 
-        if (zombie == victim || HasComp<ResidentFinisherComponent>(zombie) || HasComp<ResidentFinisherComponent>(victim))
+        if (zombie == victim || Busy(zombie) || Busy(victim))
             return false;
 
         if (_cooldown.TryGetValue(zombie, out var zombieUntil) && zombieUntil > now)
@@ -171,6 +195,26 @@ public sealed class ResidentFinisherSystem : EntitySystem
     }
 
     private bool Begin(EntityUid zombie, EntityUid victim)
+    {
+        _pending.Add(zombie);
+        _pending.Add(victim);
+
+        _deferred.Add(() =>
+        {
+            _pending.Remove(zombie);
+            _pending.Remove(victim);
+
+            if (!Exists(zombie) || !Exists(victim) || !_mobState.IsAlive(zombie) || !_mobState.IsAlive(victim)
+                || Transform(zombie).MapID != Transform(victim).MapID)
+                return;
+
+            CommitBegin(zombie, victim);
+        });
+
+        return true;
+    }
+
+    private void CommitBegin(EntityUid zombie, EntityUid victim)
     {
         var now = _timing.CurTime;
         var kind = (ResidentFinisherKind) _random.Next(3);
@@ -213,7 +257,6 @@ public sealed class ResidentFinisherSystem : EntitySystem
         };
 
         RaiseNetworkEvent(new ResidentFinisherEvent(GetNetEntity(zombie), GetNetEntity(victim), kind), Filter.Pvs(zombie, entityManager: EntityManager));
-        return true;
     }
 
     public override void Update(float frameTime)
@@ -221,6 +264,27 @@ public sealed class ResidentFinisherSystem : EntitySystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
+
+        if (_deferred.Count > 0)
+        {
+            _batch.Clear();
+            _batch.AddRange(_deferred);
+            _deferred.Clear();
+
+            foreach (var action in _batch)
+            {
+                try
+                {
+                    action();
+                }
+                catch (Exception e)
+                {
+                    Log.Error($"Resident finisher deferred start failed: {e}");
+                }
+            }
+
+            _batch.Clear();
+        }
 
         _expired.Clear();
         var locks = EntityQueryEnumerator<ResidentFinisherComponent>();
@@ -245,7 +309,11 @@ public sealed class ResidentFinisherSystem : EntitySystem
 
             foreach (var uid in _expired)
                 _cooldown.Remove(uid);
+
+            PruneHits(now);
         }
+
+        UpdateFeast(now);
 
         if (_scripts.Count == 0)
             return;
@@ -397,20 +465,26 @@ public sealed class ResidentFinisherSystem : EntitySystem
             }
         }
 
-        if (!finish || !Exists(s.Victim) || !_mobState.IsAlive(s.Victim))
+        if (finish)
+            ForceCrit(s.Victim, Exists(s.Zombie) ? s.Zombie : null);
+    }
+
+    private void ForceCrit(EntityUid victim, EntityUid? origin)
+    {
+        if (!Exists(victim) || !_mobState.IsAlive(victim))
             return;
 
-        if (!_thresholds.TryGetThresholdForState(s.Victim, MobState.Critical, out var crit) || !TryComp<DamageableComponent>(s.Victim, out var damageable))
+        if (!_thresholds.TryGetThresholdForState(victim, MobState.Critical, out var crit) || !TryComp<DamageableComponent>(victim, out var damageable))
             return;
 
-        var need = crit.Value - _damageable.GetTotalDamage(new Entity<DamageableComponent?>(s.Victim, damageable)) + FixedPoint2.New(1);
+        var need = crit.Value - _damageable.GetTotalDamage(new Entity<DamageableComponent?>(victim, damageable)) + FixedPoint2.New(1);
         if (need > FixedPoint2.Zero)
         {
             var spec = new DamageSpecifier();
             spec.DamageDict[SlashId] = need > FixedPoint2.New(300) ? FixedPoint2.New(300) : need;
-            _damageable.ChangeDamage(s.Victim, spec, ignoreResistances: true, interruptsDoAfters: true, origin: Exists(s.Zombie) ? s.Zombie : null, ignoreGlobalModifiers: true);
+            _damageable.ChangeDamage(victim, spec, ignoreResistances: true, interruptsDoAfters: true, origin: origin, ignoreGlobalModifiers: true);
         }
 
-        _standing.Down(s.Victim, false, true, true);
+        _standing.Down(victim, false, true, true);
     }
 }

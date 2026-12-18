@@ -129,6 +129,8 @@ public sealed partial class ResidentSystem : EntitySystem
         SubscribeLocalEvent<TransformComponent, BeforeStripEvent>(OnBeforeStrip);
         SubscribeLocalEvent<ResidentComponent, BeforeGettingStrippedEvent>(OnBeforeGettingStripped);
         SubscribeLocalEvent<TransformComponent, StrippableDoAfterEvent>(OnStripFinished);
+
+        InitializeCadets();
     }
 
     public override void Update(float frameTime)
@@ -144,6 +146,7 @@ public sealed partial class ResidentSystem : EntitySystem
         RefreshSpots(now);
         PollGunfire();
         UpdateSpawners(now);
+        UpdateCadets(now);
 
         var query = EntityQueryEnumerator<ResidentComponent, TransformComponent, InputMoverComponent>();
         while (query.MoveNext(out var uid, out var comp, out var xform, out var mover))
@@ -153,6 +156,9 @@ public sealed partial class ResidentSystem : EntitySystem
 
             if (!_mobState.IsAlive(uid))
             {
+                if (TryComp<SecurityCadetComponent>(uid, out var deadCadet))
+                    CadetRetire(uid, deadCadet);
+
                 if (comp.State != ResidentState.Idle || HasComp<NPCSteeringComponent>(uid))
                     StopAll(uid, comp);
 
@@ -170,6 +176,9 @@ public sealed partial class ResidentSystem : EntitySystem
 
             if (HasComp<ZombieComponent>(uid))
             {
+                if (HasComp<SecurityCadetComponent>(uid))
+                    RemComp<SecurityCadetComponent>(uid);
+
                 if (!HasComp<ResidentZombieComponent>(uid))
                     ConvertToZombie(uid, comp);
 
@@ -196,6 +205,13 @@ public sealed partial class ResidentSystem : EntitySystem
 
     private void ApplyWalk(EntityUid uid, ResidentComponent comp, InputMoverComponent mover)
     {
+        if (TryComp<SecurityCadetComponent>(uid, out var reloading) && reloading.Reloading)
+        {
+            mover.CurTickWalkMovement = Vector2.Zero;
+            mover.CurTickSprintMovement = Vector2.Zero;
+            return;
+        }
+
         if (!HasComp<NPCSteeringComponent>(uid) || comp.Seated)
         {
             mover.CurTickWalkMovement = Vector2.Zero;
@@ -230,6 +246,13 @@ public sealed partial class ResidentSystem : EntitySystem
     private void Think(EntityUid uid, ResidentComponent comp, TransformComponent xform, TimeSpan now)
     {
         FlushPending(uid, comp, now);
+
+        if (HasComp<CadetPrisonerComponent>(uid))
+        {
+            PrisonerFreeze(uid, comp);
+            return;
+        }
+
         HandlePulled(uid, comp, now);
         HandleStrip(uid, comp, now);
         HandleEvade(uid, comp, xform, now);
@@ -242,6 +265,9 @@ public sealed partial class ResidentSystem : EntitySystem
         UpdateNeeds(uid, comp, xform, now);
         Perceive(uid, comp, xform, now);
         Watchdog(uid, comp, xform, now);
+
+        if (ThinkCadet(uid, comp, xform, now))
+            return;
 
         if (IsObstacleBusy(uid) && (comp.State == ResidentState.Travel || comp.State == ResidentState.Task || comp.State == ResidentState.Idle))
         {

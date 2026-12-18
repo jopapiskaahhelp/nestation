@@ -33,6 +33,9 @@ public sealed partial class ResidentSystem
 
     private void MarkZombieSeen(EntityUid uid, ResidentComponent comp, TimeSpan now)
     {
+        if (HasComp<SecurityCadetComponent>(uid))
+            return;
+
         var first = !comp.ZombieAware;
         comp.ZombieEverSeen = true;
         comp.ZombieLastSeen = now;
@@ -65,6 +68,9 @@ public sealed partial class ResidentSystem
 
     private void HearZombieAlarm(EntityUid uid, ResidentComponent comp, string area, string source, TimeSpan now)
     {
+        if (HasComp<SecurityCadetComponent>(uid))
+            return;
+
         var was = comp.ZombieAware;
         comp.ZombieEverSeen = true;
         comp.ZombieLastSeen = now;

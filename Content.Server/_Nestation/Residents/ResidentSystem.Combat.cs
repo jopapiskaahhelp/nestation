@@ -14,6 +14,9 @@ public sealed partial class ResidentSystem
 {
     private void StartFlee(EntityUid uid, ResidentComponent comp, EntityUid? from, TimeSpan now, bool run = true)
     {
+        if (from != null && HasComp<SecurityCadetComponent>(uid))
+            return;
+
         RemComp<NPCMeleeCombatComponent>(uid);
         StopMoving(uid);
         ReleasePose(uid, comp);
@@ -114,6 +117,17 @@ public sealed partial class ResidentSystem
     {
         if (!Exists(target) || !_mobState.IsAlive(target))
             return;
+
+        if (now < comp.CalmUntil)
+            return;
+
+        if (TryComp<SecurityCadetComponent>(uid, out var cadetFight))
+        {
+            if (cadetFight.Mode == CadetMode.None)
+                BeginIncident(uid, comp, cadetFight, target, CadetIncident.Fight, now);
+
+            return;
+        }
 
         if (comp.State == ResidentState.Fight && comp.Target == target)
             return;
