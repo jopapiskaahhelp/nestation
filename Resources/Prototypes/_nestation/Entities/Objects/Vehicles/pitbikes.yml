@@ -18,6 +18,8 @@
     frictionNoInput: 0.56
   - type: Strap
     buckleOffset: "0,0.1"
+    size: 400
+  - type: PitBikeSeats
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable

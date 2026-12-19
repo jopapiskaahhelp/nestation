@@ -1,0 +1,8 @@
+- type: reagent
+  id: Gazyava
+  name: reagent-name-gazyava
+  parent: BaseSoda
+  desc: reagent-desc-gazyava
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: lemonlimesoda
+  color: "#E8C52E"

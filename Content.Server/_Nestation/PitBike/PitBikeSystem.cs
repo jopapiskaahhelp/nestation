@@ -45,6 +45,12 @@ public sealed partial class PitBikeSystem : EntitySystem
                 continue;
             }
 
+            if (HasComp<PitBikeDriftingComponent>(uid) && _timing.CurTime >= bike.NextSkid)
+            {
+                bike.NextSkid = _timing.CurTime + TimeSpan.FromSeconds(bike.SkidInterval);
+                _audio.PlayPvs(bike.SkidSound, uid, AudioParams.Default.WithVolume(bike.SkidVolume).WithVariation(0.06f));
+            }
+
             if (speed < bike.MinSpeed)
             {
                 if (speed < bike.MinSpeed * 0.5f)

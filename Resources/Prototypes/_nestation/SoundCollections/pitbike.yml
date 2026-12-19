@@ -17,3 +17,10 @@
   files:
   - /Audio/_Nestation/PitBike/pitbike_run_1.ogg
   - /Audio/_Nestation/PitBike/pitbike_run_2.ogg
+
+- type: soundCollection
+  id: PitBikeSkid
+  files:
+  - /Audio/_Nestation/PitBike/pitbike_skid_1.ogg
+  - /Audio/_Nestation/PitBike/pitbike_skid_2.ogg
+  - /Audio/_Nestation/PitBike/pitbike_skid_3.ogg

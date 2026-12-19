@@ -1,3 +1,4 @@
+using Content.Shared._Nestation.Buckle;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.Alert;
@@ -145,7 +146,10 @@ public abstract partial class SharedBuckleSystem
             return;
         }
 
-        var delta = (xform.LocalPosition - strapComp.BuckleOffset).LengthSquared();
+        var offsetEv = new BuckleOffsetEvent(strapUid, buckle, strapComp.BuckleOffset);
+        RaiseLocalEvent(strapUid, ref offsetEv);
+
+        var delta = (xform.LocalPosition - offsetEv.Offset).LengthSquared();
         if (delta > 1e-5)
             Unbuckle(buckle, (strapUid, strapComp), null);
     }

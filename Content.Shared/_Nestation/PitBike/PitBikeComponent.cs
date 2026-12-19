@@ -1,3 +1,4 @@
+using System.Numerics;
 using Robust.Shared.Audio;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -51,7 +52,33 @@ public sealed partial class PitBikeComponent : Component
     [DataField]
     public float RevDelay = 1.8f;
 
+    [DataField]
+    public SoundSpecifier SkidSound = new SoundCollectionSpecifier("PitBikeSkid");
+
+    [DataField]
+    public float SkidVolume = -4f;
+
+    [DataField]
+    public float SkidInterval = 0.32f;
+
+    [DataField]
+    public float DriftMinSpeed = 5f;
+
+    [DataField]
+    public float DriftAcceleration = 2.6f;
+
+    [DataField]
+    public float DriftFriction = 0.35f;
+
+    [DataField]
+    public float TurnThreshold = 1.2f;
+
+    public Vector2 PrevVelocity;
+
     public bool Moving;
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextSkid;
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextPutt;

@@ -1,0 +1,24 @@
+- type: entity
+  parent: FoodSnackChips
+  id: FoodSnackKhrumka
+  name: Khrumka
+  description: Crunchy rusks in a red pack. Crunch, crunch, and the pack is empty.
+  components:
+  - type: Sprite
+    sprite: _nestation/Objects/Consumable/Food/khrumka.rsi
+    state: icon
+  - type: Item
+    heldPrefix: khrumka
+  - type: Edible
+    trash:
+    - FoodPacketKhrumkaTrash
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: FoodPacketChipsTrash
+  id: FoodPacketKhrumkaTrash
+  name: Khrumka
+  components:
+  - type: Sprite
+    sprite: _nestation/Objects/Consumable/Food/khrumka.rsi
+    state: trash
