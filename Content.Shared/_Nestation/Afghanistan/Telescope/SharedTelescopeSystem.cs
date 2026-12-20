@@ -9,10 +9,10 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Nestation.Afghanistan.Telescope;
 
-public abstract class SharedTelescopeSystem : EntitySystem
+public abstract partial class SharedTelescopeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {

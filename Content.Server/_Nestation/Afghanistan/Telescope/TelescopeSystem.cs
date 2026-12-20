@@ -4,4 +4,4 @@ using Content.Shared._Nestation.Afghanistan.Telescope;
 
 namespace Content.Server._Nestation.Afghanistan.Telescope;
 
-public sealed class TelescopeSystem : SharedTelescopeSystem;
+public sealed partial class TelescopeSystem : SharedTelescopeSystem;

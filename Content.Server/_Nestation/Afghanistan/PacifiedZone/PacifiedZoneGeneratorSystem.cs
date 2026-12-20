@@ -8,12 +8,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nestation.Afghanistan.PacifiedZone;
 
-public sealed class PacifiedZoneGeneratorSystem : EntitySystem
+public sealed partial class PacifiedZoneGeneratorSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly SharedJobSystem _jobSystem = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SharedMindSystem _mindSystem = default!;
+    [Dependency] private SharedJobSystem _jobSystem = default!;
 
     public override void Initialize()
     {

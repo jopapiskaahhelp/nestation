@@ -10,9 +10,9 @@ using Content.Shared.Weapons.Melee;
 
 namespace Content.Server._Nestation.Afghanistan.HolyStamp;
 
-public sealed class HolyStampSystem : EntitySystem
+public sealed partial class HolyStampSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {
