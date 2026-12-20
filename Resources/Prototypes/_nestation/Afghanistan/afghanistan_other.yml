@@ -1,30 +1,5 @@
 # Nestation New City CC BY-NC 3.0
 # Content adapted from Afgan14 (taken from Afgan14; original license applies)
-- type: dataset
-  id: names_rab
-  values:
-  - Ничтожный
-  - Ебливый
-  - Вонючий
-  - Тупорылый
-  - Свинский
-  - Безмозглый
-  - Беспомощный
-  - Безполезный
-  - Мерзкий
-
-- type: dataset
-  id: names_rab_title
-  values:
-  - Свин
-  - Уёбок
-  - Говноед
-  - Пидорас
-  - Беттер
-  - Унтерменш
-  - Сброд
-  - Скот
-
 - type: emote
   id: Agony
   name: chat-emote-name-agony
@@ -280,10 +255,6 @@
       rules: подчиняйтесь рабовладельцу. Осуществлять попытки побега можно (даже нужно)
     - type: Loadout
       prototypes: [ RabGear ]
-    - type: RandomMetadata
-      nameSegments:
-        - names_rab
-        - names_rab_title
 
 - type: speechSounds
   id: GoatGOD

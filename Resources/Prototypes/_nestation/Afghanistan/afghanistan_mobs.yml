@@ -474,10 +474,6 @@
     - type: Sprite
       sprite: _nestation/Afghanistan/Clothing/Jumpsuit/rab.rsi
       state: icon
-    - type: RandomMetadata
-      nameSegments:
-        - names_rab
-        - names_rab_title
     - type: RandomHumanoidSpawner
       settings: Rab
     - type: RandomHumanoidAppearance
