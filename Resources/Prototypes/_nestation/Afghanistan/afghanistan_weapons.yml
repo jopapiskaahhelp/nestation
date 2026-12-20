@@ -1,0 +1,1293 @@
+# Nestation New City CC BY-NC 3.0
+# Content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: entity
+  name: Алебарда
+  parent: BaseSword
+  id: AfganAlebard
+  description: Мощное, но тяжелое оружие.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Melee/alebard.rsi
+  - type: MeleeWeapon
+    attackRate: 0.4
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 15
+    soundHit:
+        collection: Chops
+  - type: Item
+    sprite: _nestation/Afghanistan/Weapons/Melee/alebard.rsi
+    size: Ginormous
+  - type: Construction
+    graph: AlebardGraph
+    node: alebard
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - back
+    equipSound:
+      path: /Audio/Items/unsheath.ogg
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 25
+        Structural: 10
+  - type: UseDelay
+
+- type: entity
+  name: фрагмент хаоса
+  parent: BaseItem
+  id: AfganChaosFragment
+  description: Я
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Melee/chaos_fragment.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 40
+        Structural: 5
+    soundHit:
+      collection: MetalThud
+  - type: Item
+    size: Huge
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - belt
+    equipSound:
+      path: /Audio/Items/unsheath.ogg
+  - type: MeleeThrowOnHit
+  - type: StaminaDamageOnHit
+    damage: 15
+
+- type: entity
+  name: рука хаоса
+  parent: AfganChaosFragment
+  id: AfganChaosFragmentHand
+  description: рука ебучего варлока
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Melee/chaos_fragment.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 80
+        Structural: 20
+    soundHit:
+      collection: MetalThud
+  - type: StaminaDamageOnHit
+    damage: 25
+
+- type: entity
+  name: булава
+  parent: BaseItem
+  id: AfganMace
+  description: Разъебашить зубы неверующему? Легко!
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Melee/mace.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 18
+        Structural: 5
+    soundHit:
+      collection: MetalThud
+  - type: Item
+    size: Huge
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - belt
+    equipSound:
+      path: /Audio/Items/unsheath.ogg
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 250
+  - type: MeleeThrowOnHit
+  - type: StaminaDamageOnHit
+    damage: 11
+  - type: Construction
+    graph: MaceGraph
+    node: mace
+
+- type: entity
+  name: Самодельное ружье
+  parent: [BaseWeaponShotgun, BaseGunWieldable]
+  id: AfganPipegun
+  description: Это труба на которую намотали приклад изолентой с самодельным ресивиром из гвоздей и говна
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Snipers/bolt_gun_wood.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+    sprite: Objects/Weapons/Guns/Snipers/bolt_gun_wood.rsi
+  - type: GunRequiresWield
+  - type: Gun
+    fireRate: 4
+  - type: Item
+    size: Normal
+  - type: BallisticAmmoProvider
+    capacity: 1
+    proto: ShellShotgunImprovised
+    whitelist:
+      tags:
+      - ShellShotgun
+  - type: Construction
+    graph: PipeGraph
+    node: pipe
+  - type: Telescope
+    divisor: 1
+
+- type: entity
+  id: AfganShellBiboks
+  name: двойной патрон 20g
+  parent: BaseShellShotgun
+  description: Двойной патрон для Бибокса.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Ammunition/biboks_shell.rsi
+    layers:
+      - state: base
+        map: [ "enum.AmmoVisualLayers.Base" ]
+  - type: CartridgeAmmo
+    soundEject:
+      path: /Audio/_Nestation/Afghanistan/Wearpons/Biboks/cock.ogg
+    proto: PelletShotgunAfgan
+  - type: Tag
+    tags:
+    - ShellBiboks
+
+- type: entity
+  name: меч
+  parent: BaseSword
+  id: AfganSword
+  description: припитан запахом вырезанных глоток.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Melee/sword.rsi
+  - type: MeleeWeapon
+    attackRate: 1.5
+    damage:
+      types:
+        Slash: 18
+    soundHit:
+        path: /Audio/Weapons/bladeslice.ogg
+  - type: Reflect
+    reflectProb: .1
+    spread: 90
+  - type: Item
+    sprite: _nestation/Afghanistan/Weapons/Melee/sword.rsi
+    size: Huge
+  - type: DisarmMalus
+  - type: Construction
+    graph: SwordGraph
+    node: sword
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - belt
+    equipSound:
+      path: /Audio/Items/unsheath.ogg
+  - type: Tag
+    tags:
+      - Sword
+
+- type: entity
+  name: золотой меч
+  parent: BaseSword
+  id: AfganSwordGold
+  description: О таком мече ходят легенды... Воистину легендарен.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Melee/swordgold.rsi
+  - type: MeleeWeapon
+    attackRate: 1.5
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 20
+    soundHit:
+        path: /Audio/Weapons/bladeslice.ogg
+  - type: Reflect
+    reflectProb: .3
+    spread: 90
+  - type: Item
+    sprite: _nestation/Afghanistan/Weapons/Melee/swordgold.rsi
+    size: Huge
+  - type: DisarmMalus
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - belt
+    equipSound:
+      path: /Audio/Items/unsheath.ogg
+
+- type: entity
+  name: вшитый в руку меч
+  parent: AfganSwordGold
+  id: AfganSwordGoldHero
+  description: Этот золотой меч был вшит в его руку тысячилетиями...
+  suffix: Афганистан
+  components:
+  - type: MeleeWeapon
+    attackRate: 1.5
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 20
+    soundHit:
+        path: /Audio/Weapons/bladeslice.ogg
+  - type: Unremoveable
+
+- type: entity
+  name: двуручный меч
+  parent: BaseSword
+  id: AfganThanded
+  description: Мощнейший, древний двуручный меч.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Melee/twohanded.rsi
+  - type: MeleeWeapon
+    attackRate: 0.9
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 5
+    soundHit:
+        collection: Thanded
+  - type: Item
+    sprite: _nestation/Afghanistan/Weapons/Melee/twohanded.rsi
+    size: Ginormous
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - back
+    equipSound:
+      path: /Audio/Items/unsheath.ogg
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 40
+        Structural: 15
+  - type: UseDelay
+  - type: Reflect
+    reflectProb: .1
+    spread: 90
+
+- type: entity
+  name: Бибокс
+  parent: BaseItem
+  id: AfganWeaponBiboks
+  description: Крайне брутальное оружие для скрытных и брутальных убийств.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/boboks.rsi
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+  - type: Item
+    size: Small
+    sprite: _nestation/Afghanistan/Weapons/Guns/boboks.rsi
+  - type: ItemSlots
+    slots:
+      gun_chamber:
+        name: Chamber
+        startingItem: AfganShellBiboks
+        priority: 1
+        whitelist:
+          tags:
+             - ShellBiboks
+  - type: ContainerContainer
+    containers:
+      gun_chamber: !type:ContainerSlot
+  - type: ChamberMagazineAmmoProvider
+    autoCycle: false
+    boltClosed: false
+    canRack: false
+    soundBoltClosed: /Audio/_Nestation/Afghanistan/Wearpons/Biboks/close.ogg
+    soundBoltOpened: /Audio/_Nestation/Afghanistan/Wearpons/Biboks/open.ogg
+    soundRack: /Audio/_Nestation/Afghanistan/Wearpons/Biboks/cock.ogg
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Weapons/Guns/boboks.rsi
+    quickEquip: false
+    slots:
+    - Belt
+    - suitStorage
+  - type: Appearance
+  - type: Gun
+    fireRate: 8
+    selectedMode: SemiAuto
+    availableModes:
+      - SemiAuto
+    soundGunshot:
+      path: /Audio/_Nestation/Afghanistan/Wearpons/Biboks/shot.ogg
+
+- type: entity
+  name: Болтовка из труб
+  parent: [BaseWeaponSniper, BaseGunWieldable]
+  id: AfganWeaponPipeSniper
+  description: довольно-таки мощная самоделка в руках профессионала.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/pipesniper.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Weapons/Guns/pipesniper.rsi
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - Cartridge
+    capacity: 1
+    proto: Cartridge50BMG
+  - type: Construction
+    graph: BoltGraph
+    node: bolt
+  - type: Telescope
+
+- type: entity
+  name: дьявольская СКС
+  parent: BaseWeaponRifle
+  id: AfganWeaponSKS
+  description: крайне самосборная хрень.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/sks.rsi
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-0
+        map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Weapons/Guns/sks.rsi
+  - type: Telescope
+    divisor: 0.4
+  - type: GunWieldBonus
+    minAngle: -20
+    maxAngle: -18
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineSKS
+        insertSound: /Audio/_Nestation/Afghanistan/WeaponSounds/outmag.ogg
+        ejectSound: /Audio/_Nestation/Afghanistan/WeaponSounds/inmag.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - SKSmagaz
+      gun_chamber:
+        name: Chamber
+        startingItem: Cartridge762
+        priority: 1
+        whitelist:
+          tags:
+            - Cartridge7_62
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Gun
+    cameraRecoilScalar: 0.5
+    minAngle: 29
+    maxAngle: 42
+    fireRate: 3
+    selectedMode: SemiAuto
+    availableModes:
+      - SemiAuto
+    soundGunshot:
+      path: /Audio/_Nestation/Afghanistan/WeaponSounds/sks.ogg
+  - type: Construction
+    graph: SksGraph
+    node: sks
+
+- type: entity
+  name: цвайхендер
+  parent: BaseSword
+  id: AfganZweihender
+  description: Двуручный меч, освященный эссенцией Ортодоксии.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Melee/cvaihander_icon.rsi
+    scale: 0.8, 0.8
+  - type: MeleeWeapon
+    attackRate: 0.9
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 5
+    soundHit:
+        collection: Thanded
+  - type: Item
+    sprite: _nestation/Afghanistan/Weapons/Melee/cvaihander.rsi
+    size: Ginormous
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Weapons/Melee/cvaihander.rsi
+    quickEquip: false
+    slots:
+    - back
+    equipSound:
+      path: /Audio/Items/unsheath.ogg
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 30
+        Structural: 5
+  - type: UseDelay
+  - type: Reflect
+    reflectProb: .3
+    spread: 90
+
+- type: entity
+  id: BaseBulletEssence
+  name: эссенция
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Weapons/Projectiles/projectiles2.rsi
+    layers:
+    - state: essence
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 3
+
+- type: entity
+  id: BaseCartridge9mm
+  name: патрон 9мм
+  parent: BaseCartridgePistol
+  suffix: Афганистан
+  components:
+  - type: CartridgeAmmo
+    proto: Bullet9mm
+  - type: Tag
+    tags:
+      - Cartridge
+      - Cartridge9mm
+
+- type: entity
+  id: BaseMagazineLuty20
+  name: Самодельный магазин алюминиевого сплава на 20 патрон 9мм
+  parent: BaseMagazinePistolSubMachineGun
+  suffix: Афганистан
+  components:
+  - type: Tag
+    tags:
+      - MagazineLuty20
+  - type: BallisticAmmoProvider
+    capacity: 20
+    proto: BaseCartridge9mm
+    whitelist:
+      tags:
+        - Cartridge9mm
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Ammunition/lutymag.rsi
+    scale: "0.5, 0.5"
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: BaseMagazineMP9evil
+  name: Самодельный магазин для ПП 9мм
+  parent: BaseMagazinePistolSubMachineGun
+  suffix: Афганистан
+  components:
+  - type: Tag
+    tags:
+      - MagazineMP9evil
+  - type: BallisticAmmoProvider
+    capacity: 15
+    proto: BaseCartridge9mm
+    whitelist:
+      tags:
+        - Cartridge9mm
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Ammunition/mp9evilmag.rsi
+    scale: "0.6, 0.6"
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: BaseMagazinePP30
+  name: магазин для ПП на 30 патрон
+  parent: BaseMagazinePistolSubMachineGun
+  suffix: Афганистан
+  components:
+  - type: Tag
+    tags:
+      - MagazineLuty20
+  - type: BallisticAmmoProvider
+    capacity: 30
+    proto: BaseCartridge9mm
+    whitelist:
+      tags:
+        - Cartridge9mm
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Ammunition/ppmag30.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  id: Bullet50BMG
+  name: пуля 50 БМГ
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 35
+        Structural: 30
+    ignoreResistances: true
+  - type: StaminaDamageOnCollide
+    damage: 40
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  id: Bullet762
+  name: пуля 7.62 х 39
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 20
+  - type: StaminaDamageOnCollide
+    damage: 15
+
+- type: entity
+  id: Bullet9mm
+  name: пуля 9мм
+  parent: BulletPistol
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 12
+
+- type: entity
+  id: BulletLightRifleAK
+  name: пуля 5.45
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 16
+
+- type: entity
+  id: BulletLightRifleG34
+  name: пуля 5.56
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 18
+
+- type: entity
+  name : рельса
+  id: BulletRail
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Reflective
+    reflective:
+    - Energy
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/beam.rsi
+    layers:
+    - state: beam
+      shader: unshaded
+  - type: StaminaDamageOnCollide
+    damage: 50
+  - type: Projectile
+    impactEffect: BulletImpactEffectKinetic
+    damage:
+      types:
+        Heat: 20
+        Piercing: 20
+        Blunt: 20
+        Slash: 20
+
+- type: entity
+  parent: BaseCartridge
+  id: Cartridge50BMG
+  name: ".50 BMG"
+  suffix: Афганистан
+  description: очень мощный патрон, способен положить тушку за пару выстрелов. ШЬЁТ ВСЮ БРОНЮ!
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+  - type: CartridgeAmmo
+    proto: Bullet50BMG
+  - type: Sprite
+    scale: 0.7, 0.7
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/large_casing.rsi
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+
+- type: entity
+  parent: BaseCartridge
+  id: Cartridge762
+  name: 7.62 x 39
+  suffix: Афганистан
+  description: не плохой ружейный патрон.
+  components:
+  - type: CartridgeAmmo
+    proto: Bullet762
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/large_casing.rsi
+    scale: 0.7, 0.7
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+  - type: Tag
+    tags:
+      - Cartridge7_62
+
+- type: entity
+  id: CartridgeLightRifleAK
+  suffix: Афганистан
+  name: патрон 5.45
+  parent: BaseCartridgeLightRifle
+  components:
+  - type: CartridgeAmmo
+    proto: BulletLightRifleAK
+
+- type: entity
+  id: CartridgeLightRifleG34
+  suffix: Афганистан
+  name: патрон 5.56
+  parent: BaseCartridgeLightRifle
+  components:
+  - type: CartridgeAmmo
+    proto: BulletLightRifleG34
+
+- type: entity
+  id: MagazineLightRifleAK
+  name: магазин для калашникова
+  suffix: Афганистан
+  parent: BaseMagazineLightRifle
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeLightRifleAK
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Ammunition/samodel_ak_magaz.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineLightRifleAK60
+  name: магазин для калашникова на 60 патрон
+  suffix: Афганистан
+  parent: BaseMagazineLightRifle
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeLightRifleAK
+    capacity: 60
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Ammunition/samodel_ak_magaz60.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineLightRifleG34
+  name: магазин
+  suffix: Афганистан
+  parent: BaseMagazineLightRifle
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeLightRifleG34
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Ammunition/g36.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 8
+    zeroVisible: false
+
+- type: entity
+  id: MagazineSKS
+  name: самопальный магазин для скс
+  suffix: Афганистан
+  parent: BaseMagazineLightRifle
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762
+    whitelist:
+      tags:
+        - Cartridge7_62
+    capacity: 12
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Ammunition/sks_magaz.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Tag
+    tags:
+      - SKSmagaz
+
+- type: entity
+  id: PelletShotgunAfgan
+  name: дробинка
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    state: buckshot
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 17
+
+- type: entity
+  name: раилган
+  parent: [BaseWeaponBattery, BaseGunWieldable]
+  id: WeaponRailgun
+  description: высокотехнологичная пушка Вольдоксов, плод 5 столетий в шахтах и лаборанских.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/railgun.rsi
+    scale: 0.8, 0.8
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-unshaded-4
+      map: ["enum.GunVisualLayers.MagUnshaded"]
+      shader: unshaded
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Weapons/Guns/railgun32.rsi
+  - type: Item
+    sprite: _nestation/Afghanistan/Weapons/Guns/railgun32.rsi
+  - type: Battery
+    maxCharge: 400
+    startingCharge: 400
+  - type: Gun
+    projectileSpeed: 10
+    soundGunshot:
+      path: /Audio/_Nestation/Afghanistan/Wearpons/railgun.ogg
+      params:
+        variation: 0.2
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: BatteryAmmoProvider
+    proto: BulletRail
+    fireCost: 100
+
+- type: entity
+  name: Блейд
+  parent: BaseWeaponRevolver
+  id: WeaponRevolverBlade
+  description: Стандартный револьвер агента.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite:   _nestation/Afghanistan/Weapons/Guns/blade.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-unshaded-3
+      map: ["enum.GunVisualLayers.MagUnshaded"]
+      shader: unshaded
+  - type: Gun
+    fireRate: 2
+    minAngle: 5
+    maxAngle: 12
+  - type: RevolverAmmoProvider
+    capacity: 4
+    chambers: [ True, True, True, True ]
+    ammoSlots: [ null, null, null, null ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 4
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  name: Самодельный АК-74
+  parent: BaseWeaponRifle
+  id: WeaponRifleAKSamodel
+  description: Ебучий самосбор... Зато мощный.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Rifels/samodel_AK.rsi
+    scale: "1.2, 1.2"
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-0
+        map: ["enum.GunVisualLayers.Mag"]
+  - type: Gun
+    cameraRecoilScalar: 0.25
+    minAngle: 28
+    maxAngle: 40
+    fireRate: 5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
+  - type: GunWieldBonus
+    minAngle: -19
+    maxAngle: -17
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineLightRifleAK
+        insertSound: /Audio/_Nestation/Afghanistan/WeaponSounds/outmag.ogg
+        ejectSound: /Audio/_Nestation/Afghanistan/WeaponSounds/inmag.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineLightRifle
+      gun_chamber:
+        name: Chamber
+        startingItem: CartridgeLightRifleAK
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeLightRifle
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Construction
+    graph: AKGraph
+    node: ak
+  - type: Telescope
+    divisor: 0.7
+
+- type: entity
+  name: G-36
+  parent: BaseWeaponRifle
+  id: WeaponRifleG36
+  description: Стильно и мощно.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Rifels/g36.rsi
+    scale: 0.9, 0.9
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-0
+        map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _nestation/Afghanistan/Weapons/Guns/Rifels/handsg36.rsi
+  - type: Gun
+    cameraRecoilScalar: 0.4
+    minAngle: 15
+    maxAngle: 30
+    fireRate: 4
+    soundGunshot:
+      path: /Audio/_Nestation/Afghanistan/WeaponSounds/g36.ogg
+  - type: GunWieldBonus
+    minAngle: -20
+    maxAngle: -18
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/_Nestation/Afghanistan/WeaponSounds/zatvor.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineLightRifleG34
+        insertSound: /Audio/_Nestation/Afghanistan/WeaponSounds/g36_magout.ogg
+        ejectSound: /Audio/_Nestation/Afghanistan/WeaponSounds/g36_magin1.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineLightRifle
+      gun_chamber:
+        name: Chamber
+        startingItem: CartridgeLightRifleG34
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeLightRifle
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Telescope
+    divisor: 0.3
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Weapons/Guns/Rifels/handsg36.rsi
+
+- type: entity
+  name: ТАРАШНИКОВ
+  parent: BaseWeaponRifle
+  id: WeaponRifleTarashnikov
+  description: Еще более дешёвая версия калаша. Воистину ужасен.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/Rifels/tarashnikov.rsi
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-0
+        map: ["enum.GunVisualLayers.Mag"]
+  - type: Gun
+    cameraRecoilScalar: 0.4
+    minAngle: 35
+    maxAngle: 55
+    fireRate: 4
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
+  - type: GunWieldBonus
+    minAngle: -20
+    maxAngle: -18
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineLightRifleAK
+        insertSound: /Audio/_Nestation/Afghanistan/WeaponSounds/outmag.ogg
+        ejectSound: /Audio/_Nestation/Afghanistan/WeaponSounds/inmag.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineLightRifle
+      gun_chamber:
+        name: Chamber
+        startingItem: CartridgeLightRifleAK
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeLightRifle
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Construction
+    graph: TarashGraph
+    node: tarash
+  - type: Telescope
+    divisor: 0.8
+
+- type: entity
+  name: посох Эссенции
+  parent: WeaponWandBase
+  id: WeaponStaffEssence
+  description: Извергает сгустки эссенции.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Ortodoxian/staves.rsi
+    layers:
+    - state: staff
+    - state: essence-effect
+      shader: unshaded
+      map: ["effect"]
+  - type: Item
+    heldPrefix: staff
+    size: Huge
+    sprite: _nestation/Afghanistan/Weapons/Ortodoxian/staves.rsi
+  - type: Gun
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    fireRate: 5
+    soundGunshot:
+      path: /Audio/_Nestation/Afghanistan/Wearpons/magic.ogg
+  - type: BasicEntityAmmoProvider
+    proto: BaseBulletEssence
+    capacity: 100
+    count: 100
+
+- type: entity
+  name: посох Пламени
+  parent: WeaponWandBase
+  id: WeaponStaffFlame
+  description: Изжигает всё на своем пути.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Ortodoxian/staves.rsi
+    layers:
+    - state: staff
+    - state: fire-effect
+      shader: unshaded
+      map: ["effect"]
+  - type: Item
+    heldPrefix: staff
+    size: Huge
+    sprite: _nestation/Afghanistan/Weapons/Ortodoxian/staves.rsi
+  - type: Gun
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    fireRate: 2
+    soundGunshot:
+      path: /Audio/Magic/fireball.ogg
+  - type: BasicEntityAmmoProvider
+    proto: ProjectileDragonsBreath
+    capacity: 20
+    count: 20
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 10
+    rechargeSound:
+      path: /Audio/_Nestation/Afghanistan/Misc/essence.ogg
+
+- type: entity
+  name: Самодельный ПП Luty
+  parent: BaseWeaponSubMachineGun
+  id: WeaponSubMachineGunLuty
+  description: Самодельный ПП сделаный по инструкции из книги "Целесообразное самодельное огнестрельное оружие , том II PA Luty"
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/SMGs/ppLuty.rsi
+    scale: "0.8, 0.8"
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _nestation/Afghanistan/Weapons/Guns/SMGs/pm9evilgun64x.rsi
+  - type: Gun
+    cameraRecoilScalar: 0.15
+    minAngle: 18
+    maxAngle: 27
+    fireRate: 8
+    soundGunshot:
+      path: /Audio/_Nestation/Afghanistan/WeaponSounds/soundLuty.ogg
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/_Nestation/Afghanistan/WeaponSounds/zatvor.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: BaseMagazineLuty20
+        insertSound: /Audio/_Nestation/Afghanistan/WeaponSounds/outmag.ogg
+        ejectSound: /Audio/_Nestation/Afghanistan/WeaponSounds/inmag.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineLuty20
+            - MagazineMP9evil
+      gun_chamber:
+        name: Chamber
+        startingItem: BaseCartridge9mm
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgePistol
+  - type: Construction
+    graph: LutyGraph
+    node: luty
+  - type: Telescope
+    divisor: 0.8
+
+- type: entity
+  name: PM9 Evil Gun
+  parent: BaseWeaponSubMachineGun
+  id: WeaponSubMachineGunPM9
+  description: Самодельный ПП. Сделан из говна и палок, по сути плевалка пулями.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/SMGs/pm9evilgun.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _nestation/Afghanistan/Weapons/Guns/SMGs/pm9evilgun64x.rsi
+  - type: Gun
+    cameraRecoilScalar: 0.25
+    minAngle: 21
+    maxAngle: 32
+    fireRate: 6
+    soundGunshot:
+      path: /Audio/_Nestation/Afghanistan/WeaponSounds/soundMP9.ogg
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/_Nestation/Afghanistan/WeaponSounds/zatvor.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: BaseMagazineMP9evil
+        insertSound: /Audio/_Nestation/Afghanistan/WeaponSounds/outmag.ogg
+        ejectSound: /Audio/_Nestation/Afghanistan/WeaponSounds/inmag.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineMP9evil
+            - MagazineLuty20
+      gun_chamber:
+        name: Chamber
+        startingItem: BaseCartridge9mm
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgePistol
+  - type: Construction
+    graph: MP9Graph
+    node: mp9
+  - type: Telescope
+    divisor: 0.9
+
+- type: entity
+  name: PM-63 RAK
+  parent: BaseWeaponSubMachineGun
+  id: WeaponSubMachineGunPmRak
+  description: PM-63 RAK - Пистолет Пулемёт сделанный Поляками, украденной Американцами, украденной Совками, и массово произведённой Афганцами. Единственный не самосбор который остался после великой бури.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Guns/SMGs/pmRak.rsi
+    scale: "0.9, 0.9"
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _nestation/Afghanistan/Weapons/Guns/SMGs/pm9evilgun64x.rsi
+  - type: Gun
+    cameraRecoilScalar: 0.09
+    minAngle: 8
+    maxAngle: 15
+    fireRate: 10
+    soundGunshot:
+      path: /Audio/_Nestation/Afghanistan/WeaponSounds/soundLuty.ogg
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/_Nestation/Afghanistan/WeaponSounds/zatvor.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: BaseMagazinePP30
+        insertSound: /Audio/_Nestation/Afghanistan/WeaponSounds/outmag.ogg
+        ejectSound: /Audio/_Nestation/Afghanistan/WeaponSounds/inmag.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineLuty20
+            - MagazineMP9evil
+      gun_chamber:
+        name: Chamber
+        startingItem: BaseCartridge9mm
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgePistol
+  - type: AmmoCounter
+  - type: Telescope
+    divisor: 0.5

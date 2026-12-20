@@ -1,3 +1,4 @@
+using Content.Shared._Nestation.Afghanistan;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -168,13 +169,24 @@ namespace Content.Shared.Preferences
             _traitPreferences = traitPreferences;
             _loadouts = loadouts;
 
+            // Nestation: one high priority job per group (Afghanistan jobs and all other jobs)
             var hasHighPrority = false;
+            var hasHighProrityAfghan = false;
             foreach (var (key, value) in _jobPriorities)
             {
                 if (value == JobPriority.Never)
                     _jobPriorities.Remove(key);
                 else if (value != JobPriority.High)
                     continue;
+
+                if (AfghanistanJobs.IsAfghanJob(key.Id))
+                {
+                    if (hasHighProrityAfghan)
+                        _jobPriorities[key] = JobPriority.Medium;
+
+                    hasHighProrityAfghan = true;
+                    continue;
+                }
 
                 if (hasHighPrority)
                     _jobPriorities[key] = JobPriority.Medium;
@@ -467,7 +479,9 @@ namespace Content.Shared.Preferences
         public HumanoidCharacterProfile WithJobPriorities(IEnumerable<KeyValuePair<ProtoId<JobPrototype>, JobPriority>> jobPriorities)
         {
             var dictionary = new Dictionary<ProtoId<JobPrototype>, JobPriority>(jobPriorities);
+            // Nestation: one high priority job per group (Afghanistan jobs and all other jobs)
             var hasHighPrority = false;
+            var hasHighProrityAfghan = false;
 
             foreach (var (key, value) in dictionary)
             {
@@ -475,6 +489,15 @@ namespace Content.Shared.Preferences
                     dictionary.Remove(key);
                 else if (value != JobPriority.High)
                     continue;
+
+                if (AfghanistanJobs.IsAfghanJob(key.Id))
+                {
+                    if (hasHighProrityAfghan)
+                        dictionary[key] = JobPriority.Medium;
+
+                    hasHighProrityAfghan = true;
+                    continue;
+                }
 
                 if (hasHighPrority)
                     dictionary[key] = JobPriority.Medium;
@@ -522,10 +545,11 @@ namespace Content.Shared.Preferences
             }
             else if (priority == JobPriority.High)
             {
-                // There can only ever be one high priority job.
+                // There can only ever be one high priority job (per group: Afghanistan jobs / all other jobs).
+                var afghan = AfghanistanJobs.IsAfghanJob(jobId.Id);
                 foreach (var (job, value) in dictionary)
                 {
-                    if (value == JobPriority.High)
+                    if (value == JobPriority.High && AfghanistanJobs.IsAfghanJob(job.Id) == afghan)
                         dictionary[job] = JobPriority.Medium;
                 }
 

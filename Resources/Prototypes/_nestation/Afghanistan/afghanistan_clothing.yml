@@ -1,0 +1,2025 @@
+# Nestation New City CC BY-NC 3.0
+# Content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: entity
+  parent: ClothingHandsBase
+  id: ABagOfTeethFromGrandomotherUhbek
+  name: кастет из золотых зубов бабки ухбоера.
+  suffix: Афганистан, ShitPost
+  description: Спизжено из стакана позавчера. Легендарное оружие из легенд. Масло масленное растительное.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Gloves/bag_of_uhboer.rsi
+    state: icon
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Gloves/bag_of_uhboer.rsi
+  - type: MeleeWeapon
+    attackRate: 4
+    damage:
+      types:
+        Blunt: 20
+        Piercing: 20
+    soundHit:
+      path: "/Audio/Weapons/smash.ogg"
+    animation: WeaponArcBite
+    mustBeEquippedToUse: true
+
+- type: entity
+  parent: ClothingBeltStorageBase
+  id: ClothingBeltHalber
+  name: пояс-кишка
+  description: Пояс из кишки Хальберменша.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Belts/halber.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Belts/halber.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 1.8
+    sprintModifier: 1.8
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.65
+  - type: ExplosionResistance
+    damageCoefficient: 0.2
+
+- type: entity
+  parent: ClothingBeltStorageBase
+  id: ClothingBeltRPC
+  name: РПС
+  description: разгрузочно-поясничная система каждого солдата.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Belts/rpc.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Belts/rpc.rsi
+
+- type: entity
+  parent: ClothingBeltStorageBase
+  id: ClothingBeltRope
+  name: пояс-веревка
+  description: Надежно? Не думаю.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Belts/rope.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Belts/rope.rsi
+
+- type: entity
+  id: ClothingBeltRopeFilledEng
+  parent: ClothingBeltRope
+  suffix: Афганистан, Filled, ENG
+  components:
+  - type: StorageFill
+    contents:
+    - id: Welder
+    - id: Crowbar
+    - id: Wirecutter
+    - id: Screwdriver
+    - id: Wrench
+    - id: Multitool
+    - id: CableApcStack10
+
+- type: entity
+  id: ClothingBeltRopeFilledMedic
+  parent: ClothingBeltRope
+  suffix: Афганистан, Filled
+  components:
+  - type: StorageFill
+    contents:
+    - id: SyringeLariy
+    - id: SyringeLariy
+    - id: SyringeLariy
+    - id: SyringeLariy
+    - id: SyringeLariy
+    - id: SyringeLariy
+    - id: FoodGribHeal
+    - id: FoodGribHeal
+    - id: FoodGribHeal
+    - id: Bible
+    - id: Wrench
+
+- type: entity
+  parent: ClothingHandsBase
+  id: ClothingHandsGlovesClaws
+  name: когти
+  description: Я всех убью нахуй!! АААА!!
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Gloves/claws.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Gloves/claws.rsi
+  - type: Fiber
+    fiberMaterial: fibers-durathread
+    fiberColor: fibers-black
+  - type: Insulated
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.9
+  - type: FingerprintMask
+  - type: Reflect
+    reflectProb: 0.05
+  - type: MeleeWeapon
+    autoAttack: true
+    attackRate: 4
+    damage:
+      types:
+       Slash: 7
+    soundHit:
+      collection: ClawsStrike
+    animation: WeaponArcClaw
+    mustBeEquippedToUse: true
+
+- type: entity
+  parent: ClothingHandsBase
+  id: ClothingHandsGlovesHero
+  name: наручи
+  description: Носил их однажды герой павший.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Gloves/hero.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Gloves/hero.rsi
+  - type: Insulated
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.7
+  - type: FingerprintMask
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: Reflect
+    reflectProb: 0.03
+
+- type: entity
+  parent: ClothingHandsBase
+  id: ClothingHandsGlovesRing
+  name: кольцо
+  description: Смогу ли я овладать с такой мощью?
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Gloves/ring.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Gloves/ring.rsi
+  - type: Fiber
+    fiberMaterial: fibers-durathread
+    fiberColor: fibers-black
+  - type: Insulated
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.8
+  - type: FingerprintMask
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: Reflect
+    reflectProb: 0.05
+  - type: MeleeWeapon
+    autoAttack: true
+    attackRate: 4
+    damage:
+      types:
+       Blunt: 8
+    soundHit:
+      collection: PunchPower
+    animation: WeaponArcBite
+    mustBeEquippedToUse: true
+  - type: MeleeSpeech
+  - type: ActivatableUI
+    key: enum.MeleeSpeechUiKey.Key
+    verbOnly: true
+  - type: Actions
+  - type: UserInterface
+    interfaces:
+      enum.MeleeSpeechUiKey.Key:
+        type: MeleeSpeechBoundUserInterface
+
+- type: entity
+  parent: ClothingHandsBase
+  id: ClothingHandsGlovesStal
+  name: стальные наручи
+  description: Холодное железо.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Gloves/steel.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Gloves/steel.rsi
+  - type: Fiber
+    fiberMaterial: fibers-durathread
+    fiberColor: fibers-black
+  - type: Insulated
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.9
+        Piercing: 0.95
+  - type: FingerprintMask
+  - type: ClothingSpeedModifier
+    walkModifier: 0.97
+    sprintModifier: 0.97
+  - type: Reflect
+    reflectProb: 0.03
+
+- type: entity
+  parent: ClothingHeadBaseButcherable
+  id: ClothingHeadHatDirector
+  suffix: Афганистан
+  name: фуражка
+  description: Я здесь босс!
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Head/directorcap.rsi
+    - type: Clothing
+      sprite: _nestation/Afghanistan/Clothing/Head/directorcap.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.9
+          Slash: 0.9
+          Piercing: 0.95
+          Heat: 0.85
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatHoodAfganCoat
+  name: капюшон
+  description: тебя не заебало шифткликать на всё подряд?
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/coathood.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/coathood.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatHoodMantia
+  name: капюшон мантии
+  description: капюшон великой мантии.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/mantiahood.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/mantiahood.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair
+  - type: IdentityBlocker
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatHoodMantiaOrtodox
+  name: капюшон робы
+  description: Капюшон наисвятейшей робы.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/ortodoxhood.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/ortodoxhood.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair
+  - type: IdentityBlocker
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.65
+  - type: ExplosionResistance
+    damageCoefficient: 0.6
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatRape
+  suffix: Афганистан, DO NOT SPAWN
+  name: God Of Rape
+  description: He stalked me for about 5 minutes. I decided to stop and asked him, who he was. He stared at me and said,                     <<I AM THE GOD OF RAPE>>
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Head/rape.rsi
+    - type: Clothing
+      sprite: _nestation/Afghanistan/Clothing/Head/rape.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.3
+          Slash: 0.3
+          Piercing: 0.3
+          Heat: 0.3
+          Caustic: 0.3
+          Radiation: 0.3
+    - type: ExplosionResistance
+      damageCoefficient: 0.8
+    - type: PressureProtection
+      highPressureMultiplier: 0
+      lowPressureMultiplier: 2000
+    - type: HideLayerClothing
+      slots:
+      - Hair
+      - Snout
+      - HeadTop
+      - HeadSide
+    - type: Unremoveable
+
+- type: entity
+  parent: ClothingHeadBaseButcherable
+  id: ClothingHeadHatVeteran
+  suffix: Афганистан
+  name: шляпа
+  description: Сто лет пропердяйства.
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Head/veteran.rsi
+    - type: Clothing
+      sprite: _nestation/Afghanistan/Clothing/Head/veteran.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.9
+          Slash: 0.9
+          Piercing: 0.95
+          Heat: 0.8
+
+- type: entity
+  parent: ClothingHeadBaseButcherable
+  id: ClothingHeadHatWarlock
+  suffix: Афганистан
+  name: шлем варлока
+  description: Власть.
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Head/warlock.rsi
+    - type: Clothing
+      sprite: _nestation/Afghanistan/Clothing/Head/warlock.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.8
+          Slash: 0.8
+          Piercing: 0.75
+          Heat: 0.75
+    - type: ClothingSpeedModifier
+      walkModifier: 0.9
+      sprintModifier: 0.9
+
+- type: entity
+  parent: ClothingHeadBaseButcherable
+  id: ClothingHeadHatWildboy
+  suffix: Афганистан
+  name: шляпа
+  description: Обделанная из странной кожи шляпа.
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Head/wildboy.rsi
+    - type: Clothing
+      sprite: _nestation/Afghanistan/Clothing/Head/wildboy.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.9
+          Slash: 0.9
+          Piercing: 0.95
+          Heat: 0.8
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetAltin
+  name: алтын
+  description: довольно защищённый шлем
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/altin.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/altin.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.7
+        Heat: 0.8
+  - type: EyeProtection
+  - type: IngestionBlocker
+  - type: FlashImmunity
+  - type: IdentityBlocker
+  - type: Construction
+    graph: AltinGraph
+    node: altin
+  - type: ClothingSpeedModifier
+    walkModifier: 0.96
+    sprintModifier: 0.96
+  - type: Reflect
+    reflectProb: 0.07
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetBigman
+  name: шлем
+  description: Грубоскованная груда металла под голову здоровяка. Внушает страх.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/bigman.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/bigman.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.7
+        Heat: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+  - type: Reflect
+    reflectProb: 0.07
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetBlack
+  name: шлем из стали
+  description: Чёрный шлем.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/bhemelet.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/bhemelet.rsi
+  - type: Tag
+    tags:
+      - BlackHemelet
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.97
+    sprintModifier: 0.97
+  - type: Reflect
+    reflectProb: 0.03
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetCherep
+  name: ржавый шлем
+  description: ржавый стальной шлем с рисунком черепа. Достался от деда.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/cherep.rsi
+    scale: 0.8, 0.8
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/cherep.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.8
+        Heat: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.98
+    sprintModifier: 0.98
+  - type: Reflect
+    reflectProb: 0.05
+  - type: Tag
+    tags:
+      - BlackHemelet
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetCrown
+  name: корона
+  description: Её достоин далеко не каждый. Выкована в глубоких лесах Темнолесья не одну сотню лет назад.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/crown.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/crown.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.6
+  - type: Reflect
+    reflectProb: 0.09
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - Snout
+    - HeadTop
+    - HeadSide
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetHodok
+  name: шлем
+  description: Шлем, используемый ходоками. Внешне он хлипкий и непрочный, по большей части только защитит от ожогов. Однако в него встроены линзы для сварки.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/hodok.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/hodok.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.9
+        Heat: 0.7
+  - type: IdentityBlocker
+  - type: EyeProtection
+  - type: FlashImmunity
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetHundskull
+  name: хундскулл
+  description: Немного ржавый, шлем великого героя бывшей утопии Афгана.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/hundskull.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/hundskull.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.4
+        Heat: 0.8
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+  - type: Reflect
+    reflectProb: 0.07
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetITOBE
+  name: шлем ITOBE
+  description: Я возлагаю на него большие надежды...
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/itobe.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/itobe.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.98
+    sprintModifier: 0.98
+  - type: Reflect
+    reflectProb: 0.05
+  - type: Tag
+    tags:
+      - BlackHemelet
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetITOBEMedium
+  name: прочный шлем
+  description: Думаю, от рельсотрона спасёт.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/mhemelet.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/mhemelet.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.7
+        Heat: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  - type: Reflect
+    reflectProb: 0.05
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetKaratel
+  name: странный шлем
+  description: что это?
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/karatel.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/karatel.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.65
+        Piercing: 0.6
+        Heat: 0.7
+  - type: EyeProtection
+  - type: IngestionBlocker
+  - type: FlashImmunity
+  - type: IdentityBlocker
+  - type: ClothingSpeedModifier
+    walkModifier: 0.93
+    sprintModifier: 0.93
+  - type: Reflect
+    reflectProb: 0.005
+  - type: HideLayerClothing
+    slots:
+    - HeadTop
+    - HeadSide
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetLight
+  name: шлем Святой Нации
+  description: шлем элиты святой нации.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/light.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/light.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.7
+        Heat: 0.8
+  - type: ClothingSpeedModifier
+    walkModifier: 0.98
+    sprintModifier: 0.98
+  - type: Reflect
+    reflectProb: 0.05
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: ClothingHeadHelmetPovstanec
+  name: шлем повстанцев
+  description: покрашенный в зеленый цвет шлем.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Head/povstanhemelet.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Head/povstanhemelet.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.8
+        Heat: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.98
+    sprintModifier: 0.98
+  - type: Reflect
+    reflectProb: 0.05
+  - type: Tag
+    tags:
+      - BlackHemelet
+
+- type: entity
+  parent: ClothingMaskBase
+  id: ClothingMaskBalistic
+  name: баллистическая маска
+  description: защищает твоё немытое ебало от пуль и удара арматуры.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Mask/balmask.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Mask/balmask.rsi
+  - type: Item
+    storedRotation: -90
+  - type: HideLayerClothing
+    slots:
+    - Snout
+    hideOnToggle: true
+  - type: IdentityBlocker
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+  - type: Construction
+    graph: MaskGraph
+    node: mask
+  - type: ClothingSpeedModifier
+    walkModifier: 0.98
+    sprintModifier: 0.98
+  - type: Reflect
+    reflectProb: 0.05
+  - type: Tag
+    tags:
+      - BalMask
+
+- type: entity
+  parent: ClothingMaskBase
+  id: ClothingMaskBalisticEvil
+  name: дьявольская маска
+  description: СГИНЬ.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Mask/balmaskevil.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Mask/balmaskevil.rsi
+  - type: Item
+    storedRotation: -90
+  - type: HideLayerClothing
+    slots:
+    - Snout
+    - Hair
+    - HeadTop
+    - HeadSide
+    hideOnToggle: true
+  - type: IdentityBlocker
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.85
+        Heat: 0.85
+  - type: Construction
+    graph: MaskGraph
+    node: mask
+  - type: ClothingSpeedModifier
+    walkModifier: 0.96
+    sprintModifier: 0.96
+  - type: Reflect
+    reflectProb: 0.1
+
+- type: entity
+  parent: ClothingMaskBase
+  id: ClothingMaskBalisticExo
+  name: маска экзоскелета
+  description: часть экзоскелета вольдокса.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Mask/exo.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Mask/exo.rsi
+  - type: Item
+    storedRotation: -90
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - Snout
+    - HeadTop
+    - HeadSide
+  - type: IdentityBlocker
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.8
+  - type: Reflect
+    reflectProb: 0.05
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingMaskBase
+  id: ClothingMaskBalisticExoVoldemar
+  name: маска экзоскелета Вольдемара
+  description: часть экзоскелета лидера вольдокса Вольдемара.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Mask/exo_voldemar.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Mask/exo_voldemar.rsi
+  - type: Item
+    storedRotation: -90
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - Snout
+    - HeadTop
+    - HeadSide
+  - type: IdentityBlocker
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.75
+        Heat: 0.75
+  - type: Reflect
+    reflectProb: 0.05
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingMaskBase
+  id: ClothingMaskDirector
+  name: позолоченная маска
+  description: Веет таинственностью.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Mask/director.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Mask/director.rsi
+  - type: Item
+    storedRotation: -90
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - Snout
+    hideOnToggle: true
+  - type: IdentityBlocker
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.75
+        Heat: 0.75
+  - type: Reflect
+    reflectProb: 0.05
+
+- type: entity
+  parent: ClothingMaskPullableBase
+  id: ClothingMaskGasITOBE
+  name: противогаз ITOBE
+  description: Верный друг в экстренных ситуациях при переговорах с представителями фурри сообщества сс13.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Mask/agent.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Mask/agent.rsi
+  - type: BreathMask
+  - type: IngestionBlocker
+  - type: IdentityBlocker
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+  - type: HideLayerClothing
+    slots:
+    - Snout
+    hideOnToggle: true
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckGorjet
+  name: горжет
+  description: Отличная защита шеи.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Neck/gorjet.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.99
+    sprintModifier: 0.99
+  - type: Reflect
+    reflectProb: 0.03
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckLight
+  name: плащ Света
+  description: плащ великой Святой Нации. Без него - ты не являешься частью святой нации.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Neck/light.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckNaplechniki
+  name: стальные наплечники
+  description: сделано из стали.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Neck/stal.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.95
+  - type: ClothingSpeedModifier
+    walkModifier: 0.98
+    sprintModifier: 0.98
+  - type: Reflect
+    reflectProb: 0.02
+  - type: Tag
+    tags:
+      - Naplechniki
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckNaplechnikiCrimson
+  name: багровые наплечники
+  description: сделано из ...
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Neck/crimson.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.75
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: Reflect
+    reflectProb: 0.05
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckSkin
+  name: накидка
+  description: Плотная накидка из шкуры. В ней тепло.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Neck/shkura.rsi
+  - type: TemperatureProtection
+    coefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterAfganBomber
+  name: бомбер
+  description: Не плохой замшевый бомбер, пусть и сильно поношен.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Coats/bomber.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Coats/bomber.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.8
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterAfganBomber]
+  id: ClothingOuterAfganBomberOpened
+  name: бомбер
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterAfganCoat
+  name: куртка
+  description: греет в экстримальных условиях.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Coats/coat.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Coats/coat.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHatHoodAfganCoat
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: Construction
+    graph: CoatGraph
+    node: coat
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterExo
+  name: экзоскелет
+  description: Технически-продвинутая вещь. Такую носят солдаты-вольдоксы.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/exo.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/exo.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.45
+        Heat: 0.45
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: ClothingSpeedModifier
+    walkModifier: 0.45
+    sprintModifier: 0.45
+  - type: Reflect
+    reflectProb: 0.05
+  - type: Unremoveable
+  - type: Charger
+    slotId: charger_slot
+    portable: true
+  - type: PowerChargerVisuals
+  - type: ApcPowerReceiver
+    needsPower: false
+    powerLoad: 0
+  - type: ContainerContainer
+    containers:
+      charger_slot: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      charger_slot:
+        ejectOnInteract: true
+        whitelist:
+          components:
+          - HitscanBatteryAmmoProvider
+          - ProjectileBatteryAmmoProvider
+  - type: TemperatureProtection
+    coefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterExoVoldemar
+  name: экзоскелет Вольдемара
+  description: Технически-продвинутая вещь. Такую носят солдаты-вольдоксы.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/exo_voldemar.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/exo_voldemar.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.35
+        Heat: 0.35
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+  - type: ClothingSpeedModifier
+    walkModifier: 0.35
+    sprintModifier: 0.35
+  - type: Reflect
+    reflectProb: 0.09
+  - type: Unremoveable
+  - type: Charger
+    slotId: charger_slot
+    portable: true
+  - type: PowerChargerVisuals
+  - type: ApcPowerReceiver
+    needsPower: false
+    powerLoad: 0
+  - type: ContainerContainer
+    containers:
+      charger_slot: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      charger_slot:
+        ejectOnInteract: true
+        whitelist:
+          components:
+          - HitscanBatteryAmmoProvider
+          - ProjectileBatteryAmmoProvider
+  - type: TemperatureProtection
+    coefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterGreatcCoat
+  name: шинель ветерана
+  description: Имеет в себе вшитые кевларовые пластины. Сколько себя я отдал за этот кусок рваной, прошитой кровью и смертью ткани?
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Coats/coatgreat.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Coats/coatgreat.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.65
+        Piercing: 0.6
+        Heat: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterMantia
+  name: мантия алхимика
+  description: мантия великого ебанутого последнего алхимика Афгана.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Coats/mantia.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Coats/mantia.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHatHoodMantia
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.6
+        Heat: 0.4
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterMantiaOrtodox
+  name: святая роба
+  description: Роба, освященная лично Адамом Святым нахуй.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Coats/ortodox.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Coats/ortodox.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHatHoodMantiaOrtodox
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.65
+        Piercing: 0.65
+        Heat: 0.3
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterMedik
+  name: медицинский халат
+  description: Стерильная вещица, мне подлежащая.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Coats/medic.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Coats/medic.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+  - type: ClothingSpeedModifier
+    walkModifier: 1.2
+    sprintModifier: 1.2
+  - type: TemperatureProtection
+    coefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterOrtodoxian
+  name: тряпье
+  description: Освященная Иисусом связка из тряпок. Воистину прекрасна.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Coats/rags.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Coats/rags.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.7
+        Piercing: 0.7
+        Heat: 0.3
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterPawnJacket
+  name: стильная кожанка
+  description: Затерлась почти до дыр, но и похуй. В такой и по району гонять не стыдно.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Coats/pawn.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Coats/pawn.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.8
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterPawnJacket]
+  id: ClothingOuterPawnJacketOpened
+  name: стильная кожанка
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestBronik
+  name: бронежилет
+  description: Стандартный бронежилет.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/bronik.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/bronik.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.7
+        Heat: 0.9
+  - type: ExplosionResistance
+    damageCoefficient: 0.95
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestBronikHeavy
+  name: тяжёлый бронежилет
+  description: Более массивная версия бронежилета.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/bronik_heavy.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/bronik_heavy.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.5
+        Heat: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
+  - type: Reflect
+    reflectProb: 0.02
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestDirector
+  name: дорогое пальто
+  description: Ты - самый лучший.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/director.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/director.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.70
+        Piercing: 0.75
+        Heat: 0.75
+  - type: ExplosionResistance
+    damageCoefficient: 0.2
+  - type: ClothingSpeedModifier
+    walkModifier: 1.1
+    sprintModifier: 1.1
+  - type: Reflect
+    reflectProb: 0.001
+  - type: TemperatureProtection
+    coefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestGiga
+  name: сверх укреплённый бронежилет
+  description: В нем несколько плотных слоёв кевлара и материала, что ловит осколки от пуль.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/gigavest.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/gigavest.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
+        Heat: 0.65
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
+  - type: Reflect
+    reflectProb: 0.05
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestHero
+  name: доспех павшего Героя
+  description: Никто не знает кем был этот герой. Но после Великой Бури, его стали считать павшим, а имя его стерлость с страниц священнописаний.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/hero.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/hero.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.3
+        Heat: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.7
+  - type: ClothingSpeedModifier
+    walkModifier: 0.6
+    sprintModifier: 0.6
+  - type: Reflect
+    reflectProb: 0.1
+  - type: TemperatureProtection
+    coefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestHrumka
+  name: ХРУМКА
+  description: Варлок Серотый Войд открывший и использовавший временные аномалии, совсем сошёл с ума после своих путешествий во времени. Видел он такое, что пиздец прям. Он решил послать нахуй эксперименты со временем, и просто стать королём в стране Вигретта, ведь он законный наследник и уже давно должен был стать королём. Правил он недолго со своим больным разумом, ведь однажды он решил прийти к стародоброму другу-варлоку Фольку. Серотый решился стать рыбой вида "Хрумка" ведь ещё в детстве он встретил и влюбился в русалку которая показала ему древние руины Хальфира, царства что было до людей, якобы там жили виллеры и свинолюди, даже рыбки-Хрумки.. Одну из них русалка подарила нашей малютке Серотому. Невнимательно да спеша Серотый совершил сделку с Фольком... Подлый Фольк ведь знавший что Серотый безумец, отобрал половину разума у своего друга сделая его таким образом аутистом, да и избегая кары полубожьей, всё-таки превратил Серотого в Хрумку. И вот Серотый Войд, безумец-аутист-рыба, засыпает спрятавшись в водорослях. Ему начинает сниться УЖАСАЮЩИЙ кошмар.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/hrumka.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/hrumka.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.1
+        Slash: 0.1
+        Piercing: 0.1
+        Heat: 0.1
+  - type: ExplosionResistance
+    damageCoefficient: 1
+  - type: ClothingSpeedModifier
+    walkModifier: 1.5
+    sprintModifier: 1.5
+  - type: Reflect
+    reflectProb: 0.001
+  - type: MeleeWeapon
+    autoAttack: true
+    attackRate: 4
+    damage:
+      types:
+       Blunt: 8
+    soundHit:
+      collection: PunchPower
+    animation: WeaponArcBite
+    mustBeEquippedToUse: false
+  - type: TemperatureProtection
+    coefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestKaratel
+  name: броня дракона
+  description: Я такой не еще видел...
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/karatel.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/karatel.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.50
+        Piercing: 0.45
+        Heat: 0.55
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.65
+    sprintModifier: 0.65
+  - type: Reflect
+    reflectProb: 0.001
+  - type: TemperatureProtection
+    coefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestLight
+  name: доспех Святой Нации
+  description: Доспех рыцаря Света. Только для элиты.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/light.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/light.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.50
+        Piercing: 0.5
+        Heat: 0.55
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+  - type: ClothingSpeedModifier
+    walkModifier: 0.65
+    sprintModifier: 0.65
+  - type: Reflect
+    reflectProb: 0.05
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestPlasma
+  name: плазможилет
+  description: Броня из редкого металла. Обладает повышенной пулестойкостью, но плохой защитой для ближнего боя.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/plasma.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/plasma.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Piercing: 0.3
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.65
+    sprintModifier: 0.65
+  - type: Reflect
+    reflectProb: 0.05
+  - type: Construction
+    graph: PlasmaGraph
+    node: plasma
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestPravitel
+  name: бронежилет Правителя
+  description: эта броня была подарена Правителю лучшим кузнецом Афгана перед самой его кончиной.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/pravitelvest.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/pravitelvest.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.5
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.94
+    sprintModifier: 0.94
+  - type: Reflect
+    reflectProb: 0.01
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestStal
+  name: самодельная броня
+  description: стальная пластина на верёвке
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/samodel.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/samodel.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.85
+  - type: Construction
+    graph: ArmorGraph
+    node: armor
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  - type: Reflect
+    reflectProb: 0.05
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestWarlock
+  name: доспех Варлока
+  description: Я - СИЛА. ИМ ПИЗДЕЦ!!
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Armor/warlock.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Armor/warlock.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.3
+        Heat: 0.3
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+  - type: ClothingSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+  - type: Reflect
+    reflectProb: 0.08
+  - type: TemperatureProtection
+    coefficient: 0.1
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesBootsItobe
+  name: обувь
+  description: удобная обувь.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Boots/itobe.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Boots/itobe.rsi
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesBootsSandal
+  name: сандали
+  description: сандали из дерева.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Boots/sandali.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Boots/sandali.rsi
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesBootsSteel
+  name: стальные поножи
+  description: Сделаны из стали. Прям как в бывшей Афганской утопии.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Boots/steel.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Boots/steel.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.9
+        Piercing: 0.95
+  - type: ClothingSpeedModifier
+    walkModifier: 0.96
+    sprintModifier: 0.96
+  - type: Reflect
+    reflectProb: 0.03
+  - type: Tag
+    tags:
+      - SteelBoots
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesBootsSteelUpgrade
+  name: бронеберцы
+  description: высокие ботинки с кевларовой пластиной и стальной оболочкой.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Boots/berci.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Boots/berci.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.85
+        Piercing: 0.85
+  - type: ClothingSpeedModifier
+    walkModifier: 0.94
+    sprintModifier: 0.94
+  - type: Reflect
+    reflectProb: 0.05
+  - type: Construction
+    graph: BerciGraph
+    node: berci
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesBootsSubboots
+  name: сабатоны
+  description: Сабатоны павшего героя. Они такие одни.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Boots/subboots.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Boots/subboots.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.7
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: Reflect
+    reflectProb: 0.05
+
+- type: entity
+  abstract: true
+  parent: ClothingUniformBase
+  id: ClothingUniformBaseOpened
+  suffix: opened
+  components:
+  - type: Foldable
+    folded: true
+  - type: Clothing
+    equippedPrefix: open
+  - type: Item
+    heldPrefix: open
+  - type: Sprite
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+      visible: false
+    - state: icon-open
+      map: ["foldedLayer"]
+      visible: true
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitAgent
+  name: униформа
+  description: В ней моя повседневная жизнь.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/itobe.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/itobe.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitAlchem
+  name: майка и штаны
+  description: От них веет опиумом.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/alchem.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/alchem.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitBrave
+  name: одежда
+  description: Стоило бы постирать.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/brave.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/brave.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitDirector
+  name: деловой костюм
+  description: Я чуствую в нем силу.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/director.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/director.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitGanger
+  name: шмот
+  description: Задристанная майка и шаровары.Чертовски стильно.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/ganger.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/ganger.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitGangerCrime
+  name: бандитка
+  description: Грязный плащ, брюки и бандана. Время делать грязные дела.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/crime.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/crime.rsi
+  - type: IdentityBlocker
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitGangerSport
+  name: спортивка
+  description: Поебанные спортивные брюки и длинорукавка. Готов бить ебальники.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/sport.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/sport.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitGangerUhboer
+  name: стильный шмот
+  description: Свободная футболка и джинсы. Ебать как стильно.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/ganger_uhboer.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/ganger_uhboer.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitHauberk
+  name: кольчуга
+  description: Устаревшая броня, использовалась как защита от стрел и мечей.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/hauberk.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/hauberk.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+  - type: Reflect
+    reflectProb: 0.08
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitKaratel
+  name: роба супер-солдата
+  description: Они хотят правосудия? Они его получат.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/karatel.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/karatel.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitKaratelOrig
+  name: тело
+  description: Они хотят правосудия? Они его получат.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/karatel.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/karatel.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+  - type: Reflect
+    reflectProb: 0.01
+  - type: Unremoveable
+  - type: ClothingSpeedModifier
+    walkModifier: 1.5
+    sprintModifier: 1.5
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitOrtodox
+  name: порваное шмотье
+  description: Дырявая, грязная и изношенная до ниточки одежка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/ortodox.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/ortodox.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitPawn
+  name: рубаха
+  description: Пестрая гавайская рубашка. Все бабы на районе мои.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/pawn.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/pawn.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitPovstan
+  name: Христианский камиз
+  description: Удобный и символичный.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/povstanec.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/povstanec.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitPovstanKurtka
+  name: кожанная куртка
+  description: Стиль - наше всё.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/headpovstanec.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/headpovstanec.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitRab
+  name: ободранная рубашка
+  description: Одеяние рабов или же людей низшего сословия.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/rab.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/rab.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitShtany
+  name: штаны оборванца
+  description: дырявые, залатанные, изношенные штаны, присущие оборванцу.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/shtany.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/shtany.rsi
+
+- type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyLight
+  name: свет
+  description: нужен для связи.
+  components:
+  - type: EncryptionKey
+    channels:
+    - Service
+    defaultChannel: Service
+  - type: Sprite
+    layers:
+      - state: crypt_gray
+      - state: service_label
+
+- type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyVoldox
+  name: ключ
+  description: нужен для связи.
+  components:
+  - type: EncryptionKey
+    channels:
+    - Engineering
+    defaultChannel: Engineering
+  - type: Sprite
+    layers:
+      - state: crypt_gray
+      - state: service_label
+
+- type: entity
+  parent: ClothingHeadset
+  id: RadioLight
+  name: гарнитура Света
+  description: Устройство связи между бойцами Света.
+  suffix: Афганистан
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyLight
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/base.rsi
+  - type: Clothing
+    sprite: Clothing/Ears/Headsets/base.rsi
+
+- type: entity
+  parent: ClothingHeadset
+  id: RadioVoldox
+  name: Имплант электроуха
+  description: Устройство связи между бойцами Света.
+  suffix: Афганистан
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyVoldox
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Ears/ear.rsi
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Ears/ear.rsi

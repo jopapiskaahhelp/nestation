@@ -1,0 +1,152 @@
+# Nestation New City CC BY-NC 3.0
+# Content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: tile
+  id: FloorAfgan
+  name: песок
+  sprite: /Textures/_nestation/Afghanistan/Tiles/desert.png
+  variants: 6
+  placementVariants:
+  - 0.75
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.01
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAfganSand
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: FloorAfganComplex1
+  name: пол
+  sprite: /Textures/_nestation/Afghanistan/Tiles/complex.png
+  variants: 1
+  placementVariants:
+  - 0.75
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+  weather: false
+  indestructible: true
+
+- type: tile
+  id: FloorAfganComplex2
+  name: пол
+  sprite: /Textures/_nestation/Afghanistan/Tiles/complex2.png
+  variants: 1
+  placementVariants:
+  - 0.75
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+  weather: false
+  indestructible: true
+
+- type: tile
+  id: FloorAfganComplex3
+  name: пол
+  sprite: /Textures/_nestation/Afghanistan/Tiles/complex3.png
+  variants: 1
+  placementVariants:
+  - 0.75
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+  weather: false
+  indestructible: true
+
+- type: tile
+  id: FloorAfganComplex4
+  name: пол
+  sprite: /Textures/_nestation/Afghanistan/Tiles/complex4.png
+  variants: 1
+  placementVariants:
+  - 0.75
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+  weather: false
+  indestructible: true
+
+- type: tile
+  id: FloorAfganRed
+  name: кровавый песок
+  sprite: /Textures/_nestation/Afghanistan/Tiles/red.png
+  variants: 6
+  placementVariants:
+  - 0.75
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.01
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAfganSand
+  heatCapacity: 10000
+  weather: false
+  indestructible: true
+
+- type: tile
+  id: FloorAfganRust
+  name: ржавый пол
+  sprite: /Textures/_nestation/Afghanistan/Tiles/rust.png
+  variants: 6
+  placementVariants:
+  - 0.75
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.01
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAfganMetall
+  heatCapacity: 10000
+  weather: false
+  indestructible: true
+
+- type: tile
+  id: FloorAfganWood
+  name: деревянный пол
+  sprite: /Textures/_nestation/Afghanistan/Tiles/wood.png
+  variants: 6
+  placementVariants:
+  - 0.75
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.01
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepWood
+  heatCapacity: 10000
+  weather: false
+  indestructible: true
+
+- type: tile
+  id: FloorLowAfgan
+  name: мокрый песок
+  sprite: /Textures/_nestation/Afghanistan/Tiles/low_desert.png
+  variants: 6
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAfganSand
+  heatCapacity: 10000
+  weather: false
+  indestructible: true

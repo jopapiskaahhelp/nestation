@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Lobby.UI.Loadouts;
 using Content.Client.Lobby.UI.Roles;
+using Content.Shared._Nestation.Afghanistan;
 using Content.Shared.Clothing;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
@@ -113,9 +114,11 @@ public sealed partial class HumanoidProfileEditor
     public void RefreshJobs()
     {
         JobList.RemoveAllChildren();
+        AfghanJobList.RemoveAllChildren();
         _jobCategories.Clear();
         _jobPriorities.Clear();
         var firstCategory = true;
+        var firstAfghanCategory = true;
 
         // Get all displayed departments
         var departments = new List<DepartmentPrototype>();
@@ -140,6 +143,7 @@ public sealed partial class HumanoidProfileEditor
         foreach (var department in departments)
         {
             var departmentName = Loc.GetString(department.Name);
+            var isAfghanDepartment = AfghanistanJobs.IsAfghanDepartment(department.ID);
 
             if (!_jobCategories.TryGetValue(department.ID, out var category))
             {
@@ -151,9 +155,12 @@ public sealed partial class HumanoidProfileEditor
                         ("departmentName", departmentName))
                 };
 
-                if (firstCategory)
+                if (isAfghanDepartment ? firstAfghanCategory : firstCategory)
                 {
-                    firstCategory = false;
+                    if (isAfghanDepartment)
+                        firstAfghanCategory = false;
+                    else
+                        firstCategory = false;
                 }
                 else
                 {
@@ -178,7 +185,7 @@ public sealed partial class HumanoidProfileEditor
                 });
 
                 _jobCategories[department.ID] = category;
-                JobList.AddChild(category);
+                (isAfghanDepartment ? AfghanJobList : JobList).AddChild(category);
             }
 
             var jobs = department.Roles.Select(jobId => _prototypeManager.Index(jobId))
@@ -234,6 +241,10 @@ public sealed partial class HumanoidProfileEditor
                         }
 
                         if (selectedJobPrio != JobPriority.High || (JobPriority)other.Selected != JobPriority.High)
+                            continue;
+
+                        // Only one high priority job per tab (Afghanistan jobs / all other jobs).
+                        if (AfghanistanJobs.IsAfghanJob(jobId) != AfghanistanJobs.IsAfghanJob(job.ID))
                             continue;
 
                         // Lower any other high priorities to medium.

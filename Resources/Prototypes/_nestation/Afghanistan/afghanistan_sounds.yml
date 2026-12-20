@@ -1,0 +1,112 @@
+# Nestation New City CC BY-NC 3.0
+# Content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: soundCollection
+  id: Boombox
+  files:
+    - /Audio/_Nestation/Afghanistan/Music/fire.ogg
+    - /Audio/_Nestation/Afghanistan/Music/is.ogg
+    - /Audio/_Nestation/Afghanistan/Music/sad.ogg
+    - /Audio/_Nestation/Afghanistan/Music/sad2.ogg
+
+- type: soundCollection
+  id: Chops
+  files:
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/chop.ogg
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/chop2.ogg
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/chop3.ogg
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/chop4.ogg
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/chop5.ogg
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/chop6.ogg
+
+- type: soundCollection
+  id: ClawsStrike
+  files:
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/claw_strike1.ogg
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/claw_strike2.ogg
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/claw_strike3.ogg
+
+- type: soundCollection
+  id: FootstepAfganMetall
+  files:
+  - /Audio/_Nestation/Afghanistan/Footsteps/plating1.ogg
+  - /Audio/_Nestation/Afghanistan/Footsteps/plating2.ogg
+  - /Audio/_Nestation/Afghanistan/Footsteps/plating3.ogg
+  - /Audio/_Nestation/Afghanistan/Footsteps/plating4.ogg
+
+- type: soundCollection
+  id: FootstepAfganSand
+  files:
+  - /Audio/_Nestation/Afghanistan/Footsteps/grass1.ogg
+  - /Audio/_Nestation/Afghanistan/Footsteps/grass2.ogg
+  - /Audio/_Nestation/Afghanistan/Footsteps/grass3.ogg
+  - /Audio/_Nestation/Afghanistan/Footsteps/grass4.ogg
+
+- type: soundCollection
+  id: Gorn
+  files:
+    - /Audio/_Nestation/Afghanistan/Gorn/gorn.ogg
+
+- type: soundCollection
+  id: MaleAgony
+  files:
+    - /Audio/_Nestation/Afghanistan/Misc/nscream/death_scream_male1.ogg
+    - /Audio/_Nestation/Afghanistan/Misc/nscream/death_scream_male2.ogg
+    - /Audio/_Nestation/Afghanistan/Misc/nscream/death_scream_male3.ogg
+    - /Audio/_Nestation/Afghanistan/Misc/nscream/death_scream_male4.ogg
+
+- type: soundCollection
+  id: MaleMoan
+  files:
+    - /Audio/_Nestation/Afghanistan/Mobs/Ebat_osla/gachi1.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Ebat_osla/gachi2.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Ebat_osla/gachi3.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Ebat_osla/gachi4.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Ebat_osla/gachi5.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Ebat_osla/gachi6.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Ebat_osla/gachi7.ogg
+
+- type: soundCollection
+  id: PlantCross
+  files:
+    - /Audio/_Nestation/Afghanistan/Structues/plantcross1.ogg
+    - /Audio/_Nestation/Afghanistan/Structues/plantcross2.ogg
+    - /Audio/_Nestation/Afghanistan/Structues/plantcross3.ogg
+    - /Audio/_Nestation/Afghanistan/Structues/plantcross4.ogg
+
+- type: soundCollection
+  id: PunchPower
+  files:
+    - /Audio/_Nestation/Afghanistan/Attack/punch1.ogg
+    - /Audio/_Nestation/Afghanistan/Attack/punch2.ogg
+    - /Audio/_Nestation/Afghanistan/Attack/punch3.ogg
+    - /Audio/_Nestation/Afghanistan/Attack/punch4.ogg
+
+- type: soundCollection
+  id: Shiza
+  files:
+    - /Audio/_Nestation/Afghanistan/Shiza/death.ogg
+    - /Audio/_Nestation/Afghanistan/Shiza/go_kill.ogg
+    - /Audio/_Nestation/Afghanistan/Shiza/kill.ogg
+    - /Audio/_Nestation/Afghanistan/Shiza/none_of_this_is_real.ogg
+    - /Audio/_Nestation/Afghanistan/Shiza/you_need_to_wake_up.ogg
+    - /Audio/_Nestation/Afghanistan/Shiza/youve_been_dead_for_years.ogg
+    - /Audio/_Nestation/Afghanistan/Shiza/KILL_HER_NOW.ogg
+
+- type: soundCollection
+  id: Slang
+  files:
+    - /Audio/_Nestation/Afghanistan/Mobs/Charges/charge_nig1.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Charges/charge_nig2.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Charges/charge_nig3.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Charges/charge_nig4.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Charges/charge_nig5.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Charges/charge_nig6.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Charges/charge_nig7.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Charges/charge_nig8.ogg
+    - /Audio/_Nestation/Afghanistan/Mobs/Charges/charge_nig9.ogg
+
+- type: soundCollection
+  id: Thanded
+  files:
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/thanded1.ogg
+    - /Audio/_Nestation/Afghanistan/Wearpons/Melee/thanded2.ogg

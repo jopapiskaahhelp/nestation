@@ -1,0 +1,1068 @@
+# Nestation New City CC BY-NC 3.0
+# Content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: construction
+  name: Куртка
+  id: AfganCoat
+  graph: CoatGraph
+  startNode: start
+  targetNode: coat
+  category: construction-category-afgan
+  description: real coat.
+  objectType: Item
+
+- type: construction
+  name: clockwork grille
+  id: ClockGrille
+  graph: ClockGrille
+  startNode: start
+  targetNode: clockGrille
+  category: construction-category-structures
+  description: A flimsy framework of iron rods assembled in traditional ratvarian fashion.
+  conditions:
+    - !type:TileNotBlocked
+      failIfSpace: false
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+
+- type: construction
+  name: ПП "Люти"
+  id: LutyGun
+  graph: LutyGraph
+  startNode: start
+  targetNode: luty
+  category: construction-category-afgan
+  description: real devil
+  objectType: Item
+
+- type: construction
+  name: МП9 "Evil Gun"
+  id: MP9EvilGun
+  graph: MP9Graph
+  startNode: start
+  targetNode: mp9
+  category: construction-category-afgan
+  description: real evil
+  objectType: Item
+
+- type: construction
+  name: Матрас
+  id: Mattress
+  graph: MattressGraph
+  startNode: start
+  targetNode: mattress
+  category: construction-category-afgan
+  description: real mattress.
+  objectType: Structure
+
+- type: construction
+  name: Самодельный дробовик из трубы
+  id: PipeGun
+  graph: PipeGraph
+  startNode: start
+  targetNode: pipe
+  category: construction-category-afgan
+  description: real pipe
+  objectType: Item
+
+- type: construction
+  name: Алтын
+  id: SamodeAltin
+  graph: AltinGraph
+  startNode: start
+  targetNode: altin
+  category: construction-category-afgan
+  description: real altin
+  objectType: Item
+
+- type: construction
+  name: Самодельный АК-74
+  id: SamodelAK
+  graph: AKGraph
+  startNode: start
+  targetNode: ak
+  category: construction-category-afgan
+  description: real ak
+  objectType: Item
+
+- type: construction
+  name: Самодельная Алебарда
+  id: SamodelAlebard
+  graph: AlebardGraph
+  startNode: start
+  targetNode: alebard
+  category: construction-category-afgan
+  description: real alebard. Robust wearpon.
+  objectType: Item
+
+- type: construction
+  name: Самодельная стальная броня
+  id: SamodelArmor
+  graph: ArmorGraph
+  startNode: start
+  targetNode: armor
+  category: construction-category-afgan
+  description: real armor
+  objectType: Item
+
+- type: construction
+  name: Бронеберцы
+  id: SamodelBerci
+  graph: BerciGraph
+  startNode: start
+  targetNode: berci
+  category: construction-category-afgan
+  description: real berci.
+  objectType: Item
+
+- type: construction
+  name: Самодельная Болтовка из водонапорных труб
+  id: SamodelBolt
+  graph: BoltGraph
+  startNode: start
+  targetNode: bolt
+  category: construction-category-afgan
+  description: real boltovka.
+  objectType: Item
+
+- type: construction
+  name: Самодельная Булава
+  id: SamodelMace
+  graph: MaceGraph
+  startNode: start
+  targetNode: mace
+  category: construction-category-afgan
+  description: real mace. Robust wearpon.
+  objectType: Item
+
+- type: construction
+  name: Самодельная баллистическая маска
+  id: SamodelMask
+  graph: MaskGraph
+  startNode: start
+  targetNode: mask
+  category: construction-category-afgan
+  description: real mask
+  objectType: Item
+
+- type: construction
+  name: Броня из плазмы
+  id: SamodelPlasma
+  graph: PlasmaGraph
+  startNode: start
+  targetNode: plasma
+  category: construction-category-afgan
+  description: real plasma.
+  objectType: Item
+
+- type: construction
+  name: Самодельная СКС
+  id: SamodelSks
+  graph: SksGraph
+  startNode: start
+  targetNode: sks
+  category: construction-category-afgan
+  description: real sks.
+  objectType: Item
+
+- type: construction
+  name: Самодельный Меч
+  id: SamodelSword
+  graph: SwordGraph
+  startNode: start
+  targetNode: sword
+  category: construction-category-afgan
+  description: real sword. Robust wearpon.
+  objectType: Item
+
+- type: construction
+  name: ТАРАШНИКОВ
+  id: SamodelTarash
+  graph: TarashGraph
+  startNode: start
+  targetNode: tarash
+  category: construction-category-afgan
+  description: real Tarashnikov.
+  objectType: Item
+
+- type: construction
+  name: Верстак
+  id: WorkStation
+  graph: WorkGraph
+  startNode: start
+  targetNode: work
+  category: construction-category-afgan
+  description: real workstation.
+  objectType: Structure
+
+- type: constructionGraph
+  id: AKGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: ak
+          steps:
+            - tag: AKpart2
+              icon:
+                sprite: _nestation/Afghanistan/Objects/AK-parts/ak74-1part.rsi
+                state: icon
+              name: корпус ак74
+            - tag: AKpart1
+              icon:
+                sprite: _nestation/Afghanistan/Objects/AK-parts/ak74-2part.rsi
+                state: icon
+              name: самодельный газблок и ствол
+            - tag: AKpart3
+              icon:
+                sprite: _nestation/Afghanistan/Objects/AK-parts/ak74-3part.rsi
+                state: icon
+              name: детали калаша
+            - material: WoodPlank
+              amount: 25
+              doAfter: 10
+    - node: ak
+      entity: WeaponRifleAKSamodel
+
+- type: constructionGraph
+  id: AlebardGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: alebard
+          steps:
+            - material: Steel
+              amount: 5
+            - material: WoodPlank
+              amount: 2
+              doAfter: 8
+    - node: alebard
+      entity: AfganAlebard
+
+- type: constructionGraph
+  id: AltinGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: altin
+      steps:
+      - tag: BlackHemelet
+        icon:
+          sprite: _nestation/Afghanistan/Clothing/Head/bhemelet.rsi
+          state: icon
+        name: любой обычный шлем
+      - tag: WeldingMask
+        icon:
+          sprite: Clothing/Head/Welding/welding.rsi
+          state: icon
+        name: сварочная маска
+        doAfter: 5
+  - node: altin
+    entity: ClothingHeadHelmetAltin
+
+- type: constructionGraph
+  id: ArmorGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: armor
+      steps:
+      - tag: Izolenta
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Trash/trash5.rsi
+          state: icon
+        name: изолента
+      - tag: Jelezaka
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Trash/trash4.rsi
+          state: icon
+        name: Кусок металла
+        doAfter: 5
+  - node: armor
+    entity: ClothingOuterVestStal
+
+- type: constructionGraph
+  id: BerciGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: berci
+          steps:
+            - tag: SteelBoots
+              icon:
+                sprite: _nestation/Afghanistan/Clothing/Boots/steel.rsi
+                state: icon
+              name: стальные поножи
+            - tag: Plastina
+              icon:
+                sprite: _nestation/Afghanistan/Objects/kevlar.rsi
+                state: icon
+              name: кевларовая пластина
+            - material: Steel
+              amount: 5
+              doAfter: 5
+    - node: berci
+      entity: ClothingShoesBootsSteelUpgrade
+
+- type: constructionGraph
+  id: BoltGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: bolt
+          steps:
+            - tag: PipeV
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash1.rsi
+                state: icon
+              name: Водонапорная труба
+            - tag: PipeV
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash1.rsi
+                state: icon
+              name: Водонапорная труба
+            - tag: Pricel
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Components/pricel.rsi
+                state: icon
+              name: оптика
+            - tag: ModularReceiver
+              icon:
+                sprite: Objects/Misc/modular_receiver.rsi
+                state: icon
+              name: модульный ресивер
+            - material: Plastic
+              amount: 10
+              doAfter: 10
+    - node: bolt
+      entity: AfganWeaponPipeSniper
+
+- type: constructionGraph
+  id: ClockGrille
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: clockGrille
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 1
+
+    - node: clockGrille
+      entity: ClockworkGrille
+      edges:
+        - to: start
+          completed:
+            - !type:AdminLog # Needs a log for start of attempt in addition to the completion log
+              message: "A grille was cut"
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 2
+            - !type:DeleteEntity
+          steps:
+            - tool: Cutting
+              doAfter: 0.25
+
+    - node: clockGrilleBroken
+      entity: ClockworkGrilleBroken
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 1
+            - !type:DeleteEntity
+          steps:
+            - tool: Cutting
+        - to: clockGrille
+          steps:
+            - material: MetalRod
+              amount: 1
+              doAfter: 0.5
+
+- type: constructionGraph
+  id: CoatGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: coat
+          steps:
+            - material: Cloth
+              amount: 10
+              doAfter: 5
+    - node: coat
+      entity: ClothingOuterAfganCoat
+
+- type: constructionGraph
+  id: LutyGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: luty
+      steps:
+      - tag: RukoiatLuty
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Components/luty2.rsi
+          state: icon
+        name: рукоять МП9
+      - tag: DetaliMP9Evil
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Components/detali.rsi
+          state: icon
+        name: детали для ПП
+      - tag: KropusLuty
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Components/luty1.rsi
+          state: icon
+        name: корпус МП9
+        doAfter: 5
+  - node: luty
+    entity: WeaponSubMachineGunLuty
+
+- type: constructionGraph
+  id: MP9Graph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: mp9
+      steps:
+      - tag: RukoiatMP9Evil
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Components/mp2.rsi
+          state: icon
+        name: рукоять МП9
+      - tag: DetaliMP9Evil
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Components/detali.rsi
+          state: icon
+        name: детали для ПП
+      - tag: KropusMP9Evil
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Components/mp1.rsi
+          state: icon
+        name: корпус МП9
+        doAfter: 5
+  - node: mp9
+    entity: WeaponSubMachineGunPM9
+
+- type: constructionGraph
+  id: MaceGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: mace
+          steps:
+            - material: Steel
+              amount: 5
+            - material: WoodPlank
+              amount: 2
+              doAfter: 6
+    - node: mace
+      entity: AfganMace
+
+- type: constructionGraph
+  id: MaskGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: mask
+          steps:
+            - tag: Izolenta
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash5.rsi
+                state: icon
+              name: изолента
+            - material: Steel
+              amount: 10
+              doAfter: 8
+    - node: mask
+      entity: ClothingMaskBalistic
+
+- type: constructionGraph
+  id: MattressGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: mattress
+          steps:
+            - material: WoodPlank
+              amount: 10
+              doAfter: 10
+    - node: mattress
+      entity: Mattress
+
+- type: constructionGraph
+  id: PipeGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: pipe
+      steps:
+      - tag: Izolenta
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Trash/trash5.rsi
+          state: icon
+        name: изолента
+      - tag: Gayki
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Trash/trash3.rsi
+          state: icon
+        name: гайки
+      - tag: PipeV
+        icon:
+          sprite: _nestation/Afghanistan/Objects/Trash/trash1.rsi
+          state: icon
+        name: водонапорная труба
+        doAfter: 5
+  - node: pipe
+    entity: AfganPipegun
+
+- type: constructionGraph
+  id: PlasmaGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: plasma
+          steps:
+            - tag: Plastina
+              icon:
+                sprite: _nestation/Afghanistan/Objects/kevlar.rsi
+                state: icon
+              name: кевларовая пластина
+            - tag: Bronik
+              icon:
+                sprite: Clothing/OuterClothing/Vests/webvest.rsi
+                state: icon
+              name: Кевларовый бронежилет
+            - material: Plasma
+              amount: 20
+              doAfter: 10
+    - node: plasma
+      entity: ClothingOuterVestPlasma
+
+- type: constructionGraph
+  id: SksGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: sks
+          steps:
+            - tag: ModularReceiver
+              icon:
+                sprite: Objects/Misc/modular_receiver.rsi
+                state: icon
+              name: модульный ресивер
+            - tag: PipeV
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash1.rsi
+                state: icon
+              name: водонапорная труба
+            - tag: Gayki
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash3.rsi
+                state: icon
+              name: гайки
+            - tag: Izolenta
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash5.rsi
+                state: icon
+              name: изолента
+            - material: WoodPlank
+              amount: 15
+              doAfter: 10
+    - node: sks
+      entity: AfganWeaponSKS
+
+- type: constructionGraph
+  id: SwordGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: sword
+          steps:
+            - material: Steel
+              amount: 5
+            - material: WoodPlank
+              amount: 2
+              doAfter: 8
+    - node: sword
+      entity: AfganSword
+
+- type: constructionGraph
+  id: TarashGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: tarash
+          steps:
+            - tag: ModularReceiver
+              icon:
+                sprite: Objects/Misc/modular_receiver.rsi
+                state: icon
+              name: модульный ресивер
+            - tag: PipeV
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash1.rsi
+                state: icon
+              name: водонапорная труба
+            - tag: Gayki
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash3.rsi
+                state: icon
+              name: гайки
+            - tag: PrikladSH
+              icon:
+                sprite: _nestation/Afghanistan/Objects/AK-parts/tarashnikov-part.rsi
+                state: icon
+              name: приклад из лопаты
+            - material: Plastic
+              amount: 5
+              doAfter: 10
+    - node: tarash
+      entity: WeaponRifleTarashnikov
+
+- type: constructionGraph
+  id: WorkGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: work
+          steps:
+            - material: WoodPlank
+              amount: 20
+            - material: Steel
+              amount: 20
+              doAfter: 10
+    - node: work
+      entity: WorkBench
+
+- type: latheCategory
+  id: Armor
+  name: lathe-category-armor
+
+- type: latheRecipe
+  id: .50BMG
+  categories:
+  - Ammo
+  result: Cartridge50BMG
+  completetime: 1
+  materials:
+    Steel: 800
+    Plastic: 300
+
+- type: latheRecipe
+  id: AK1
+  categories:
+  - Parts
+  result: WearponComponentAK1
+  completetime: 10
+  materials:
+    Steel: 2000
+
+- type: latheRecipe
+  id: AK2
+  categories:
+  - Parts
+  result: WearponComponentAK2
+  completetime: 10
+  materials:
+    Steel: 3000
+
+- type: latheRecipe
+  id: AK3
+  categories:
+  - Parts
+  result: WearponComponentAK3
+  completetime: 10
+  materials:
+    Steel: 1500
+
+- type: latheRecipe
+  id: AKmagaz
+  categories:
+  - Ammo
+  result: MagazineLightRifleAK
+  completetime: 3
+  materials:
+    Steel: 1000
+
+- type: latheRecipe
+  id: AKmagaz60
+  categories:
+  - Ammo
+  result: MagazineLightRifleAK60
+  completetime: 5
+  materials:
+    Steel: 2300
+
+- type: latheRecipe
+  id: Binocle
+  result: AfganBinocle
+  categories:
+  - Tools
+  completetime: 1
+  materials:
+    Plastic: 100
+    Steel: 500
+
+- type: latheRecipe
+  id: BlackHemelet
+  categories:
+  - Armor
+  result: ClothingHeadHelmetBlack
+  completetime: 5
+  materials:
+    Steel: 1000
+
+- type: latheRecipe
+  id: Boots
+  categories:
+  - Armor
+  result: ClothingShoesBootsSteel
+  completetime: 5
+  materials:
+    Steel: 1000
+
+- type: latheRecipe
+  id: BucketAfgan
+  result: BucketAfgan
+  completetime: 2
+  categories:
+  - Tools
+  materials:
+    Wood: 1000
+
+- type: latheRecipe
+  id: Crowbar
+  result: Crowbar
+  categories:
+  - Tools
+  completetime: 2
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  id: Gayki
+  categories:
+  - Parts
+  result: Trash3
+  completetime: 2
+  materials:
+    Steel: 500
+
+- type: latheRecipe
+  id: Gloves
+  categories:
+  - Armor
+  result: ClothingHandsGlovesStal
+  completetime: 5
+  materials:
+    Steel: 1000
+
+- type: latheRecipe
+  id: Gorjet
+  categories:
+  - Armor
+  result: ClothingNeckGorjet
+  completetime: 5
+  materials:
+    Steel: 900
+
+- type: latheRecipe
+  id: HatWelding
+  categories:
+  - Armor
+  result: ClothingHeadHatWelding
+  completetime: 5
+  materials:
+    Steel: 1000
+
+- type: latheRecipe
+  id: Hauberk
+  categories:
+  - Armor
+  result: ClothingUniformJumpsuitHauberk
+  completetime: 8
+  materials:
+    Steel: 3000
+
+- type: latheRecipe
+  id: Izolenta
+  categories:
+  - Parts
+  result: Trash5
+  completetime: 1
+  materials:
+    Plastic: 100
+
+- type: latheRecipe
+  id: Jelezaka
+  categories:
+  - Parts
+  result: Trash4
+  completetime: 3
+  materials:
+    Steel: 800
+
+- type: latheRecipe
+  id: Lutypart1
+  categories:
+  - Parts
+  result: WearponComponentKropusLuty
+  completetime: 4
+  materials:
+    Steel: 2000
+
+- type: latheRecipe
+  id: Lutypart2
+  categories:
+  - Parts
+  result: WearponComponentRukoiatLuty
+  completetime: 2
+  materials:
+    Steel: 700
+
+- type: latheRecipe
+  id: MP9part1
+  categories:
+  - Parts
+  result: WearponComponentRukoiatMP9Evil
+  completetime: 2
+  materials:
+    Steel: 600
+
+- type: latheRecipe
+  id: MP9part2
+  categories:
+  - Parts
+  result: WearponComponentDetaliMP9Evil
+  completetime: 3
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  id: MP9part3
+  categories:
+  - Parts
+  result: WearponComponentKropusMP9Evil
+  completetime: 4
+  materials:
+    Steel: 1200
+
+- type: latheRecipe
+  id: Magaz1
+  categories:
+  - Ammo
+  result: BaseMagazineMP9evil
+  completetime: 1
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  id: Magaz2
+  categories:
+  - Ammo
+  result: BaseMagazineLuty20
+  completetime: 1
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  id: Naplechniki
+  categories:
+  - Armor
+  result: ClothingNeckNaplechniki
+  completetime: 3
+  materials:
+    Steel: 500
+
+- type: latheRecipe
+  id: PNVpart
+  categories:
+  - Parts
+  result: WearponComponentCarcasPNV
+  completetime: 8
+  materials:
+    Steel: 3000
+    Plastic: 3000
+
+- type: latheRecipe
+  id: Pipe
+  categories:
+  - Parts
+  result: Trash1
+  completetime: 3
+  materials:
+    Steel: 1000
+
+- type: latheRecipe
+  id: Plastic
+  categories:
+  - Parts
+  result: SheetPlastic1
+  completetime: 1
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  id: Plastic10
+  categories:
+  - Parts
+  result: SheetPlastic10
+  completetime: 3
+  materials:
+    Steel: 2000
+
+- type: latheRecipe
+  id: Plastina
+  categories:
+  - Armor
+  result: PlastinaKevlar
+  completetime: 5
+  materials:
+    Steel: 2500
+
+- type: latheRecipe
+  id: Pricel
+  categories:
+  - Parts
+  result: WearponComponentPricel
+  completetime: 8
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  id: SKSmagaz
+  categories:
+  - Ammo
+  result: MagazineSKS
+  completetime: 3
+  materials:
+    Steel: 700
+
+- type: latheRecipe
+  id: ShallImproved
+  categories:
+  - Ammo
+  result: ShellShotgunImprovised
+  completetime: 1
+  materials:
+    Steel: 100
+
+- type: latheRecipe
+  id: ShellShotgun
+  categories:
+  - Ammo
+  result: ShellShotgun
+  completetime: 1
+  materials:
+    Plastic: 500
+
+- type: latheRecipe
+  id: SyringeWS
+  categories:
+  - Tools
+  result: Syringe
+  completetime: 1
+  materials:
+    Plastic: 100
+
+- type: latheRecipe
+  id: hipocomponent2AFGAN 
+  result: hipocomponent2AFGAN 
+  completetime: 3
+  categories:
+  - Parts
+  materials:
+    Steel: 500
+    Plastic: 1000
+
+- type: latheRecipe
+  id: hipocomponentAFGAN 
+  result: hipocomponentAFGAN 
+  completetime: 3
+  categories:
+  - Parts
+  materials:
+    Steel: 1000
+    Plastic: 1000
+
+- type: latheRecipe
+  id: prikladSH
+  categories:
+  - Parts
+  result: WearponComponentSH
+  completetime: 5
+  materials:
+    Plastic: 200
+
+- type: latheRecipePack
+  id: AfghanPackWorkBench
+  recipes:
+  - MP9part1
+  - MP9part2
+  - MP9part3
+  - Magaz1
+  - Magaz2
+  - Lutypart1
+  - Lutypart2
+  - Izolenta
+  - Pipe
+  - Jelezaka
+  - Gayki
+  - ShallImproved
+  - BlackHemelet
+  - Plastic
+  - Plastic10
+  - AK1
+  - AK2
+  - AK3
+  - AKmagaz
+  - AKmagaz60
+  - HatWelding
+  - Gloves
+  - Boots
+  - Naplechniki
+  - Gorjet
+  - Plastina
+  - ModularReceiver
+  - Pricel
+  - .50BMG
+  - PNVpart
+  - Hauberk
+  - prikladSH
+  - ShellShotgun
+  - Wrench
+  - Pickaxe
+  - SKSmagaz
+  - SyringeWS
+  - Binocle
+  - BucketAfgan
+  - Wirecutter
+  - Screwdriver
+  - Welder
+  - Crowbar
+  - hipocomponent2AFGAN
+  - hipocomponentAFGAN

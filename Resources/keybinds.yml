@@ -85,6 +85,9 @@ binds:
 - function: ResetZoom
   type: State
   key: NumpadNum5
+- function: LookUp
+  type: State
+  key: N
 # Misc
 - function: ShowEscapeMenu
   type: State

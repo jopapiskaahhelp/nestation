@@ -1,0 +1,303 @@
+# Nestation New City CC BY-NC 3.0
+# Content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesVision
+  name: ПНВ
+  description: Прибор ночного видения, который пригодился бы в тёмных землях.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Eyes/PNV.rsi
+    state: icon
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Eyes/PNV.rsi
+    quickEquip: true
+    slots: [ eyes ]
+  - type: NightVision
+    relayOverlay: true
+    action: ActionToggleNightVision
+    lightingColor: "#7DFF7D30"
+    overlayColor: "#00FF0020"
+    noiseAmount: 0.3
+    noiseMultiplier: 1
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesVisionEng
+  name: инженерный монокль
+  description: Поможет исследовать тёмные помещения.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Eyes/PNVKaratel.rsi
+    state: icon
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Clothing/Eyes/PNVKaratel.rsi
+    quickEquip: true
+    slots: [ eyes ]
+  - type: NightVision
+    relayOverlay: true
+    action: ActionToggleNightVision
+    lightingColor: "#FFD50030"
+    overlayColor: "#FFD50020"
+    noiseAmount: 0.3
+    noiseMultiplier: 1
+
+- type: entity
+  parent: GrenadeShrapnel
+  id: AfganGrenade
+  name: граната
+  description: граната?
+  suffix: Афганистан
+
+- type: entity
+  parent: LaserHitscanBase
+  id: SaintLaser
+  name: луч света
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Heat: 50
+        Structural: 50
+  - type: HitscanBasicVisuals
+    muzzleFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: muzzle_beam_heavy2
+    travelFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: beam_heavy2
+    impactFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: impact_beam_heavy2
+
+- type: entity
+  name: посох Света
+  parent: WeaponWandBase
+  id: WeaponStaffSaint
+  description: Излучает мощнейшие лучи света, разрывая пространство.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Weapons/Ortodoxian/staves.rsi
+    layers:
+    - state: staff
+    - state: saint-effect
+      shader: unshaded
+      map: ["effect"]
+  - type: Item
+    heldPrefix: staff
+    size: Huge
+    sprite: _nestation/Afghanistan/Weapons/Ortodoxian/staves.rsi
+  - type: Gun
+    fireRate: 0.35
+    soundGunshot:
+      path: /Audio/_Nestation/Afghanistan/Wearpons/magic.ogg
+  - type: BatteryAmmoProvider
+    proto: SaintLaser
+    fireCost: 100
+  - type: Battery
+    maxCharge: 500
+    startingCharge: 500
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 10
+
+- type: reagent
+  id: AfganBombin
+  name: reagent-name-bombin
+  group: Toxins
+  desc: reagent-desc-bombin
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: shocking
+  color: "#20B2AA"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:Electrocute
+        probability: 0.7
+
+- type: reagent
+  id: AfganFlamer
+  name: reagent-name-flamer
+  group: Toxins
+  desc: reagent-desc-flamer
+  physicalDesc: reagent-physical-desc-strong-materit
+  color: "#DC143C"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: 6
+      - !type:Vomit
+        probability: 0.3
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganFlamer
+          min: 6
+
+- type: reagent
+  id: AfganGovnoToxin
+  name: reagent-name-govno-toxin
+  group: Toxins
+  desc: reagent-desc-govno-toxin
+  physicalDesc: reagent-physical-desc-strong-smelling
+  color: "#573b03"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Asphyxiation: 1
+      - !type:Vomit
+        probability: 0.8
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganGovnoToxin
+          min: 3
+
+- type: reagent
+  id: AfganLariy
+  name: reagent-name-lariy
+  group: Medicine
+  desc: reagent-desc-lariy
+  physicalDesc: reagent-physical-desc-lariy
+  flavor: medicine
+  color: "#FF8C00"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          groups:
+            Brute: -3
+            Burn: -3
+            Toxin: -2
+          types:
+            Bloodloss: -1
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganLariy
+          min: 16
+        damage:
+          types:
+            Poison: 4
+      - !type:Jitter
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganLariy
+          min: 16
+      - !type:PopupMessage
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganLariy
+          min: 16
+        type: Local
+        visualType: Medium
+        messages: ["generic-reagent-effect-lariy", "generic-reagent-effect-lariy-head"]
+        probability: 0.5
+      - !type:Vomit
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganLariy
+          min: 20
+        probability: 0.02
+
+- type: reagent
+  id: AfganOpium
+  name: reagent-name-opium
+  group: Narcotics
+  desc: reagent-desc-opium
+  physicalDesc: reagent-physical-desc-opium
+  flavor: bitter
+  color: "#FFF8D2"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:MovementSpeedModifier
+        walkSpeedModifier: 2.55
+        sprintSpeedModifier: 2.0
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganOpium
+          min: 10.5
+        damage:
+          types:
+            Poison: 5
+            Heat: 2
+      - !type:HealthChange
+        damage:
+          groups:
+            Brute: -2
+      - !type:Jitter
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectStunned
+        time: 30
+        type: Remove
+      - !type:ModifyKnockdown
+        time: 30
+        type: Remove
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
+        time: 5
+        type: Add
+      - !type:Drunk
+        boozePower: 8
+      - !type:PopupMessage
+        visualType: Large
+        messages: ["opium-effect-ebat", "opium-effect-pain", "opium-effect-stop"]
+        type: Local
+        probability: 0.7
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganOpium
+          max: 10
+      - !type:Emote
+        emote: Laugh
+        showInChat: true
+        probability: 0.5
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganOpium
+          max: 10
+      - !type:Emote
+        emote: Scream
+        showInChat: true
+        probability: 0.3
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganOpium
+          max: 10
+      - !type:PopupMessage
+        visualType: LargeCaution
+        type: Local
+        messages:
+        - opium-effect-pizda
+        - opium-effect-more
+        - opium-effect-nohuman
+        - opium-effect-killme
+        probability: 1
+        conditions:
+        - !type:ReagentCondition
+          reagent: AfganOpium
+          min: 10.5
+
+- type: reagent
+  id: AfganReliver
+  name: reagent-name-reliver
+  group: Toxins
+  desc: reagent-desc-reliver
+  physicalDesc: reagent-physical-desc-reliver
+  flavor: funny
+  color: "#00FF7F"
+  worksOnTheDead: true
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:Jitter

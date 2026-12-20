@@ -1,0 +1,529 @@
+# Nestation New City CC BY-NC 3.0
+# Content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: entity
+  parent: BaseItem
+  id: AfganBabyGoat
+  name: baby G.O.A.T.
+  description: Greatest Of All Time.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Mobs/baby_goat.rsi
+    layers:
+    - state: icon
+    - state: eyes
+      shader: unshaded
+    scale: 0.8, 0.8
+  - type: Item
+    sprite: _nestation/Afghanistan/Mobs/baby_goat.rsi
+    size: Ginormous
+  - type: EmitSoundOnUse
+    sound:
+      path: /Audio/_Nestation/Afghanistan/Mobs/god_voice.ogg
+  - type: EmitSoundOnTrigger
+    sound:
+      path: /Audio/_Nestation/Afghanistan/Mobs/god_voice.ogg
+  - type: UseDelay
+    delay: 100.0
+  - type: MultiHandedItem
+  - type: Speech
+    speechSounds: GoatGOD
+    speechVerb: Halber
+
+- type: entity
+  name: кишка Халиаба
+  description: Пустая кишка Халиаба. Её стоит забить парочкой материей крови...
+  id: AfganHalyabGuts
+  parent: BaseItem
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/guts.rsi
+    layers:
+      - state: icon
+  - type: Tag
+    tags:
+      - HalyabGuts
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitSvin
+  name: шкура свинолюда
+  description: чистейший плотный жир.
+  suffix: Афганистан НЕ СПАВНИТЬ!!11!1!
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Jumpsuit/puzo.rsi
+    state: icon
+  - type: Armor
+    modifiers:
+      coefficients:
+        Piercing: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.45
+    sprintModifier: 0.45
+  - type: Reflect
+    reflectProb: 0.005
+  - type: Unremoveable
+
+- type: entity
+  name: Goat Timed Spawner
+  id: GoatTimedSpawner
+  parent: MarkerBase
+  suffix: Афганистан
+  components:
+    - type: Sprite
+      layers:
+      - state: blue
+      - sprite: Mobs/Animals/goat.rsi
+        state: goat
+      - state: ai
+    - type: TimedSpawner
+      prototypes:
+      - MobGoat
+      chance: 0.15
+      intervalSeconds: 150
+      minimumEntitiesSpawned: 1
+      maximumEntitiesSpawned: 2
+
+- type: entity
+  name: Juk Timed Spawner
+  id: JukTimedSpawner
+  parent: MarkerBase
+  suffix: Афганистан
+  components:
+    - type: Sprite
+      layers:
+      - state: blue
+      - sprite: _nestation/Afghanistan/Mobs/juk.rsi
+        state: juk
+      - state: ai
+    - type: TimedSpawner
+      prototypes:
+      - MobJuk
+      chance: 0.20
+      intervalSeconds: 100
+      minimumEntitiesSpawned: 1
+      maximumEntitiesSpawned: 2
+
+- type: entity
+  name: Kamenuga Timed Spawner
+  id: KamenugaTimedSpawner
+  parent: MarkerBase
+  suffix: Афганистан
+  components:
+    - type: Sprite
+      layers:
+      - state: blue
+      - sprite: _nestation/Afghanistan/Mobs/kamenuga.rsi
+        state: juk
+      - state: ai
+    - type: TimedSpawner
+      prototypes:
+      - MobKamenuga
+      chance: 0.20
+      intervalSeconds: 100
+      minimumEntitiesSpawned: 1
+      maximumEntitiesSpawned: 2
+
+- type: entity
+  name: BIG CHUNGUS
+  id: MobChungus
+  parent: MobJuk
+  description: BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS
+  suffix: Афганистан, shitspawn
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  - type: Sprite
+    scale: 1.5, 1.5
+    drawdepth: Mobs
+    sprite: _nestation/Afghanistan/Mobs/chungus.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: tvar
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      1000: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      500: 0.5
+  - type: Bloodstream
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    soundHit:
+     path: /Audio/_Nestation/Afghanistan/vomit.ogg
+    animation: WeaponArcBite
+    damage:
+      groups:
+        Brute: 30
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: tvar
+      Critical:
+        Base: crit
+      Dead:
+        Base: dead
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 1000
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+          - !type:PlaySoundBehavior
+            sound:
+              path: /Audio/_Nestation/Afghanistan/fataldeath.ogg
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              Bib:
+                min: 30
+                max: 50
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 2
+    baseWalkSpeed: 1
+  - type: Speech
+    speechSounds: Oblezliy
+    speechVerb: Oblezliy
+  - type: GhostRole
+    prob: 1
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: BIG CHUNGUS
+    description: BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS
+    rules: BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS BIG CHUNGUS
+  - type: GhostTakeoverAvailable
+  - type: NightVision
+  - type: AmbientSound
+    volume: 1
+    range: 20
+    sound:
+      path: /Audio/_Nestation/Afghanistan/Mobs/Chungus/chungus.ogg
+
+- type: entity
+  name: тканежук
+  id: MobJuk
+  parent: SimpleSpaceMobBase
+  description: Быстрая гнида, но пугливая. Срёт тканью. Буквально.
+  suffix: Афганистан
+  components:
+  - type: CombatMode
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: Prying
+    pryPowered: true
+    force: true
+    speedModifier: 1.5
+    useSound:
+      path: /Audio/Items/crowbar.ogg
+  - type: Reactive
+    groups:
+      Flammable: [Touch]
+      Extinguish: [Touch]
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: Hands
+  - type: ComplexInteraction
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _nestation/Afghanistan/Mobs/juk.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: juk
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.25
+        density: 1000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      25: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      25: 0.5
+  - type: Stamina
+  - type: Bloodstream
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    soundHit:
+     collection: AlienClaw
+    animation: WeaponArcBite
+    damage:
+      groups:
+        Brute: 2
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: juk
+      Critical:
+        Base: crit
+      Dead:
+        Base: dead
+  - type: Puller
+  - type: Butcherable
+    spawned:
+    - id: MaterialCloth10
+  - type: Temperature
+  - type: Tag
+    tags:
+      - CannotSuicide
+      - DoorBumpOpener
+      - FootstepSound
+  - type: Perishable
+    molsPerSecondPerUnitMass: 0.0005
+  - type: Speech
+    speechVerb: LargeMob
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 35
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+          - !type:PlaySoundBehavior
+            sound:
+              path: /Audio/Effects/gib1.ogg
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              MaterialCloth10:
+                min: 1
+                max: 12
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 15
+    baseWalkSpeed: 10
+
+- type: entity
+  name: каменюга
+  id: MobKamenuga
+  parent: MobJuk
+  description: эту хуйню в народе прозвали каменюгой. По сути это оживший кусок гороной породы.
+  suffix: Афганистан
+  components:
+  - type: NpcFactionMember
+    factions:
+    - PrirodaAfgana
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _nestation/Afghanistan/Mobs/kamenuga.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: juk
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      50: 0.5
+  - type: Bloodstream
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    soundHit:
+     path: /Audio/_Nestation/Afghanistan/shit.ogg
+    animation: WeaponArcSmash
+    damage:
+      groups:
+        Brute: 5
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: juk
+      Critical:
+        Base: crit
+      Dead:
+        Base: dead
+  - type: Butcherable
+    spawned:
+    - id: SheetSteel
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 115
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+          - !type:PlaySoundBehavior
+            sound:
+              path: /Audio/Effects/gib1.ogg
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              SheetSteel:
+                min: 5
+                max: 15
+              Bib:
+                min: 0
+                max: 1
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 2
+    baseWalkSpeed: 1
+
+- type: entity
+  name: ТВАРЬ
+  id: MobTvar
+  parent: MobJuk
+  description: БЕГИ БЕГИ БЕГИ
+  suffix: Афганистан
+  components:
+  - type: NpcFactionMember
+    factions:
+    - PrirodaAfgana
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _nestation/Afghanistan/Mobs/tvar.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: tvar
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      320: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      200: 0.5
+  - type: Bloodstream
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    soundHit:
+     collection: Chops
+    animation: WeaponArcBite
+    damage:
+      groups:
+        Brute: 30
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: tvar
+      Critical:
+        Base: crit
+      Dead:
+        Base: dead
+  - type: Butcherable
+    spawned:
+    - id: SheetPlasma
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 350
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+          - !type:PlaySoundBehavior
+            sound:
+              path: /Audio/_Nestation/Afghanistan/fataldeath.ogg
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              SheetPlasma:
+                min: 30
+                max: 30
+              Bib:
+                min: 5
+                max: 15
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 12
+    baseWalkSpeed: 8
+  - type: Speech
+    speechSounds: Oblezliy
+    speechVerb: Oblezliy
+  - type: GhostRole
+    prob: 1
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ТВАРЬ
+    description: УБИВАЙ. ЭТИ СУКИ ПРИЛЕТЕЛИ НА ТВОЮ ПЛАНЕТУ, ТЫ ТУТ ЦАРЬ. ОНИ ВСЕ УМРУТ.
+    rules: УБИВАЙ
+  - type: GhostTakeoverAvailable
+  - type: NightVision
+  - type: Stamina
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/_Nestation/Afghanistan/Misc/spawn.ogg
+
+- type: entity
+  id: RandomHumanoidSpawnerRab
+  name: раб
+  suffix: Афганистан
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Jumpsuit/rab.rsi
+      state: icon
+    - type: RandomMetadata
+      nameSegments:
+        - names_rab
+        - names_rab_title
+    - type: RandomHumanoidSpawner
+      settings: Rab
+    - type: RandomHumanoidAppearance
+      randomizeName: false
+
+- type: entity
+  name: Juk Spawner
+  suffix: Афганистан
+  id: SpawnMobJuk
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: juk
+      sprite: _nestation/Afghanistan/Mobs/juk.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobJuk
+
+- type: entity
+  name: Kamenuga Spawner
+  suffix: Афганистан
+  id: SpawnMobKamenuga
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: juk
+      sprite: _nestation/Afghanistan/Mobs/kamenuga.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobKamenuga
+
+- type: entity
+  name: Tvar Spawner
+  suffix: Афганистан
+  id: SpawnMobTvar
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tvar
+      sprite: _nestation/Afghanistan/Mobs/tvar.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobTvar

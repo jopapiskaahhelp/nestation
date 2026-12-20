@@ -1,0 +1,1132 @@
+# Nestation New City CC BY-NC 3.0
+# Content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: entity
+  name: яйцо свинолюда
+  description: Свинолюди размножаются путем откладывания яиц, но иногда они хранят в них странную хуйню.
+  id: AfganSvinoEgg
+  parent: [PresentBase, BaseItem]
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/egg.rsi
+    layers:
+      - state: icon
+  - type: SpawnItemsOnUse
+    items:
+      - id: AfganSvinoEggTrash
+      # no rare
+      - id: Bib
+        orGroup: GiftPool
+      - id: FoodKakashka
+        orGroup: GiftPool
+      - id: FoodGribHeal
+        orGroup: GiftPool
+      - id: WoodenBuckler
+        orGroup: GiftPool
+      - id: BaseMagazinePP30
+        orGroup: GiftPool
+      - id: ClothingOuterMedik
+        orGroup: GiftPool
+      - id: AfganGorn
+        orGroup: GiftPool
+      - id: ClothingBeltRope
+        orGroup: GiftPool
+      - id: ClothingUniformJumpsuitPawn
+        orGroup: GiftPool
+      - id: AfganRadio
+        orGroup: GiftPool
+      - id: ClothingOuterGreatcCoat
+        orGroup: GiftPool
+      - id: ClothingUniformJumpsuitGanger
+        orGroup: GiftPool
+      - id: ClothingHeadHatVeteran
+        orGroup: GiftPool
+      - id: SyringeLariy
+        orGroup: GiftPool
+      - id: ClothingUniformJumpsuitBrave
+        orGroup: GiftPool
+      - id: ClothingNeckSkin
+        orGroup: GiftPool
+      - id: AfganBinocle
+        orGroup: GiftPool
+      - id: BucketAfgan
+        orGroup: GiftPool
+      - id: AfganPipegun
+        orGroup: GiftPool
+      - id: ClothingHeadHatDirector
+        orGroup: GiftPool
+      - id: Wrench
+        orGroup: GiftPool
+      - id: AfganBoombox
+        orGroup: GiftPool
+      - id: ClothingHeadHatWildboy
+        orGroup: GiftPool
+      # rary
+      - id: KukriKnife
+        prob: .7
+        orGroup: GiftPool
+      - id: ClothingHeadHelmetHundskull
+        prob: .7
+        orGroup: GiftPool
+      - id: ClothingHandsGlovesClaws
+        prob: .7
+        orGroup: GiftPool
+      - id: ClothingOuterVestDirector
+        prob: .7
+        orGroup: GiftPool
+      - id: Sralna
+        prob: .7
+        orGroup: GiftPool
+      - id: Mattress
+        prob: .7
+        orGroup: GiftPool
+      - id: Bib10
+        prob: .7
+        orGroup: GiftPool
+      - id: KitchenReagentGrinder
+        prob: .5
+        orGroup: GiftPool
+      - id: WeaponRailgun
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHelmetBigman
+        prob: .5
+        orGroup: GiftPool
+      - id: ChemMaster
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHelmetKaratel
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingMaskDirector
+        prob: .7
+        orGroup: GiftPool
+      - id: WeaponSubMachineGunPmRak
+        prob: .7
+        orGroup: GiftPool
+      - id: Bib10
+        prob: .6
+        orGroup: GiftPool
+      - id: Bib10
+        prob: .5
+        orGroup: GiftPool
+      # rare
+      - id: Bib30
+        prob: .3
+        orGroup: GiftPool
+      - id: AfganThanded
+        prob: .3
+        orGroup: GiftPool
+      - id: AfganSwordGold
+        prob: .4
+        orGroup: GiftPool
+      - id: ClothingOuterVestKaratel
+        prob: .2
+        orGroup: GiftPool
+      - id: AfganHolyStamp
+        prob: .15
+        orGroup: GiftPool
+      - id: AfganChaosFragment
+        prob: .2
+        orGroup: GiftPool
+      - id: LandMineExplosiveAfgan
+        prob: .2
+        orGroup: GiftPool
+      - id: MobTvar
+        prob: .2
+        orGroup: GiftPool
+      - id: ABagOfTeethFromGrandomotherUhbek
+        prob: .01
+        orGroup: GiftPool
+      - id: ClothingOuterVestHrumka
+        prob: .01
+        orGroup: GiftPool
+      - id: ClothingHeadHelmetCrown
+        prob: .01
+        orGroup: GiftPool
+      - id: MobChungus
+        prob: .01
+        orGroup: GiftPool
+      - id: AfganHalbermenshEgg
+        prob: .01
+        orGroup: GiftPool
+    sound:
+      path: /Audio/_Nestation/Afghanistan/Misc/eat.ogg
+
+- type: entity
+  id: AfganSvinoEggTrash
+  parent: BaseItem
+  name: скорлупа от яйца
+  description: мусор. Когда то было яйцом свинолюда.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/egg.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: MarkerBase
+  id: BasePacifiedZone
+  name: pacified zone
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/shit.rsi
+    layers:
+      - sprite: Markers/cross.rsi
+        state: pink
+      - state: icon
+  - type: PacifiedZoneGenerator
+    radius: 10
+    immuneRoles:
+      - Bailiff
+      - Brigmedic
+
+- type: entity
+  parent: BasePacifiedZone
+  id: BasePacifiedZonePanicBunker
+  abstract: true
+  components:
+  - type: PacifiedZoneGenerator
+    immunePlaytime: 36000 # 10h
+
+- type: entity
+  parent: Bible
+  name: Коран
+  description: "читай Коран еби баран"
+  suffix: Афганистан
+  id: BibleKoran
+  components:
+  - type: Bible
+    damage:
+      groups:
+        Brute: -15
+        Burn: -15
+    damageOnFail:
+      groups:
+        Brute: 15
+        Airloss: 15
+    damageOnUntrainedUse:
+      groups:
+        Burn: 999999
+    failChance: 0
+    healSound: "/Audio/_Nestation/Afghanistan/Mobs/Charges/charge_ar6.ogg"
+  - type: Summonable
+    respawnTime: 300
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/koran.rsi
+  - type: Item
+    sprite: _nestation/Afghanistan/Objects/koran.rsi
+  - type: Spellbook
+    spellActions:
+      ActionBlink: -1
+  - type: UseDelay
+    delay: 5.0
+
+- type: entity
+  parent: BaseItem
+  id: BucketAfgan
+  name: ведро
+  description: Сделано предположительно из кактусового дерева.
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/bucket.rsi
+    layers:
+    - state: icon
+    - map: ["enum.SolutionContainerLayers.Fill"]
+      state: fill-1
+      visible: false
+  - type: Item
+    size: Normal
+  - type: Clothing
+    sprite: _nestation/Afghanistan/Objects/bucket.rsi
+    slots:
+    - HEAD
+    quickEquip: false
+  - type: Edible
+    solution: bucket
+  - type: Solution
+    solution:
+      maxVol: 250
+  - type: MixableSolution
+    solution: bucket
+  - type: SolutionTransfer
+    transferAmount: 100
+    maxTransferAmount: 100
+    minTransferAmount: 10
+    canChangeTransferAmount: true
+  - type: UserInterface
+    interfaces:
+      enum.TransferAmountUiKey.Key:
+        type: TransferAmountBoundUserInterface
+  - type: MeleeWeapon
+    soundNoDamage:
+      path: "/Audio/Effects/Fluids/splat.ogg"
+    damage:
+      types:
+        Blunt: 0
+  - type: Spillable
+    solution: bucket
+  - type: SpillWhenWorn
+    solution: bucket
+  - type: DrawableSolution
+    solution: bucket
+  - type: RefillableSolution
+    solution: bucket
+  - type: DrainableSolution
+    solution: bucket
+  - type: SolutionItemStatus
+    solution: bucket
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 3
+    fillBaseName: fill-
+  - type: ExaminableSolution
+    solution: bucket
+  - type: Tag
+    tags:
+      - Bucket
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 50
+
+- type: entity
+  id: ClothingBeltQuiverFilled
+  parent: ClothingBeltQuiver
+  suffix: Афганистан HalfFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: ArrowRegular
+    - id: ArrowRegular
+    - id: ArrowRegular
+    - id: ArrowRegular
+    - id: ArrowRegular
+    - id: ArrowRegular
+    - id: ArrowRegular
+    - id: ArrowRegular
+
+- type: entity
+  parent: EpaulBase
+  id: EpaulAdmiral
+  name: погоны адмирала
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Epaul/admiral.rsi
+      state: icon
+    - type: PresetIdCard
+      name: АДМИРАЛ
+    - type: Clothing
+      sprite: _nestation/Afghanistan/Clothing/Epaul/admiral.rsi
+
+- type: entity
+  parent: Clothing
+  id: EpaulBase
+  name: погоны воина
+  description: Ношу их с честью!
+  abstract: false
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Clothing/Epaul/warrior.rsi
+    state: icon
+  - type: Icon
+    sprite: _nestation/Afghanistan/Clothing/Epaul/warrior.rsi
+    state: icon
+  - type: Clothing
+    slots:
+    - idcard
+    sprite: _nestation/Afghanistan/Clothing/Epaul/warrior.rsi
+  - type: Item
+    size: Small
+    heldPrefix: default
+    storedRotation: -90
+  - type: Access
+  - type: IdCard
+  - type: PresetIdCard
+    job: Warden
+    name: Воин
+
+- type: entity
+  parent: EpaulBase
+  id: EpaulEng
+  name: погоны инженера
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Epaul/eng.rsi
+      state: icon
+    - type: PresetIdCard
+      name: Инженер
+    - type: Clothing
+      sprite: _nestation/Afghanistan/Clothing/Epaul/eng.rsi
+
+- type: entity
+  parent: EpaulBase
+  id: EpaulInquisitor
+  name: погоны инквизитора
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Epaul/inquisitor.rsi
+      state: icon
+    - type: PresetIdCard
+      name: Инквизитор
+    - type: Clothing
+      sprite: _nestation/Afghanistan/Clothing/Epaul/inquisitor.rsi
+
+- type: entity
+  parent: EpaulBase
+  id: EpaulJager
+  name: погоны джаггернаута
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Epaul/jager.rsi
+      state: icon
+    - type: PresetIdCard
+      name: Джаггернаут
+    - type: Clothing
+      sprite: _nestation/Afghanistan/Clothing/Epaul/jager.rsi
+
+- type: entity
+  parent: EpaulBase
+  id: EpaulMedik
+  name: погоны медика
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Epaul/medik.rsi
+      state: icon
+    - type: PresetIdCard
+      name: Медик
+    - type: Clothing
+      sprite: _nestation/Afghanistan/Clothing/Epaul/medik.rsi
+
+- type: entity
+  parent: BaseRock
+  id: FloraRockSolid01
+  components:
+  - type: Sprite
+    state: rocksolid01
+
+- type: entity
+  parent: BaseRock
+  id: FloraRockSolid02
+  components:
+  - type: Sprite
+    state: rocksolid02
+
+- type: entity
+  parent: BaseRock
+  id: FloraRockSolid03
+  components:
+  - type: Sprite
+    state: rocksolid03
+
+- type: entity
+  name: гранат
+  parent: FoodProduceBase
+  id: FoodAfganGranat
+  description: Вкусный, но не очень сытный фрукт.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/Mushrooms/granat.rsi
+    state: object
+  - type: FlavorProfile
+    flavors:
+      - sour
+  - type: Solution
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 2
+      - ReagentId: Vitamin
+        Quantity: 3
+  - type: Tag
+    tags:
+    - GranatTag
+
+- type: entity
+  name: гриб
+  parent: FoodProduceBase
+  id: FoodGribBlevun
+  description: попробуешь на вкус?
+  suffix: Афганистан
+  components:
+  - type: Produce
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/Mushrooms/blevun.rsi
+    state: object
+  - type: FlavorProfile
+    flavors:
+      - spaceshroom
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: AfganReliver
+        Quantity: 5
+  - type: Solution
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: AfganGovnoToxin
+        Quantity: 10
+  - type: StaticPrice
+    price: 20
+  - type: Tag
+    tags:
+    - Mushroom
+
+- type: entity
+  name: гриб
+  parent: FoodProduceBase
+  id: FoodGribHeal
+  description: попробуешь на вкус?
+  suffix: Афганистан
+  components:
+  - type: Produce
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/Mushrooms/heal.rsi
+    state: object
+  - type: FlavorProfile
+    flavors:
+      - spaceshroom
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: AfganBombin
+        Quantity: 15
+  - type: Solution
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: AfganLariy
+        Quantity: 15
+  - type: StaticPrice
+    price: 20
+  - type: Tag
+    tags:
+    - Mushroom
+
+- type: entity
+  name: гриб
+  parent: FoodProduceBase
+  id: FoodGribNarco
+  description: попробуешь на вкус?
+  suffix: Афганистан
+  components:
+  - type: Produce
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/Mushrooms/narco.rsi
+    state: object
+  - type: FlavorProfile
+    flavors:
+      - spaceshroom
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: AfganFlamer
+        Quantity: 10
+  - type: Solution
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: AfganOpium
+        Quantity: 15
+  - type: StaticPrice
+    price: 20
+  - type: Tag
+    tags:
+    - Mushroom
+
+- type: entity
+  name: meat kebab
+  parent: FoodSkewerBase
+  id: FoodMeatKebab
+  description: Delicious meat, on a stick.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Consumable/Food/skewer.rsi
+    layers:
+      - state: skewer
+      - state: skewer-meat1
+      - state: skewer-meat2
+      - state: skewer-meat3
+      - state: skewer-meat4
+  - type: Tag
+    tags:
+    - Meat
+
+- type: entity
+  name: double rat kebab
+  parent: FoodMeatKebab
+  id: FoodMeatRatdoubleKebab
+  description: A double serving of not so delicious rat meat, on a stick.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Consumable/Food/skewer.rsi
+    layers:
+      - state: skewer
+      - state: skewer-rat1
+      - state: skewer-rat2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 12
+      - ReagentId: Vitamin
+        Quantity: 6
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSkewerBase
+  abstract: true
+  components:
+  - type: Edible
+    trash:
+    - FoodKebabSkewer
+  - type: Sprite
+    sprite: Objects/Consumable/Food/skewer.rsi
+  - type: Solution
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 8
+  - type: Item
+    size: Small
+    storedRotation: -90
+
+- type: entity
+  parent: FoodTinBase
+  id: FoodTinStew
+  name: тушенка
+  description: Производится в каком то секторе, где засели ITOBE. Оттуда её перепродают нам, зачастую уже слегка просроченную.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/stew.rsi
+  - type: FlavorProfile
+    flavors:
+    - salty
+    - cheap
+    - meaty
+  - type: Edible
+    trash:
+    - FoodTinStewTrash
+
+- type: entity
+  parent: FoodTinBaseTrash
+  id: FoodTinStewTrash
+  name: банка из-под тушенки
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/stew.rsi
+
+- type: entity
+  parent: BasePacifiedZone
+  id: PacifiedZone10
+  description: Players will not be able to attack living things within a 10 block radius of this point.
+  suffix: 10
+
+- type: entity
+  parent: BasePacifiedZone
+  id: PacifiedZone100
+  description: Players will not be able to attack living things within a 100 block radius of this point.
+  suffix: 100
+  components:
+  - type: PacifiedZoneGenerator
+    radius: 100
+
+- type: entity
+  parent: BasePacifiedZone
+  id: PacifiedZone20
+  description: Players will not be able to attack living things within a 20 block radius of this point.
+  suffix: 20
+  components:
+  - type: PacifiedZoneGenerator
+    radius: 20
+
+- type: entity
+  parent: BasePacifiedZone
+  id: PacifiedZone50
+  description: Players will not be able to attack living things within a 50 block radius of this point.
+  suffix: 50
+  components:
+  - type: PacifiedZoneGenerator
+    radius: 50
+
+- type: entity
+  parent: BasePacifiedZonePanicBunker
+  id: PacifiedZonePanicBunker10
+  description: New players will not be able to attack living things within a 10 block radius of this point.
+  suffix: Panic Bunker, 10
+
+- type: entity
+  parent: BasePacifiedZonePanicBunker
+  id: PacifiedZonePanicBunker100
+  description: New players will not be able to attack living things within a 100 block radius of this point.
+  suffix: Panic Bunker, 100
+  components:
+  - type: PacifiedZoneGenerator
+    radius: 100
+
+- type: entity
+  parent: BasePacifiedZonePanicBunker
+  id: PacifiedZonePanicBunker20
+  description: New players will not be able to attack living things within a 20 block radius of this point.
+  suffix: Panic Bunker, 20
+  components:
+  - type: PacifiedZoneGenerator
+    radius: 20
+
+- type: entity
+  parent: BasePacifiedZonePanicBunker
+  id: PacifiedZonePanicBunker50
+  description: New players will not be able to attack living things within a 50 block radius of this point.
+  suffix: Panic Bunker, 50
+  components:
+  - type: PacifiedZoneGenerator
+    radius: 50
+
+- type: entity
+  id: PlastinaKevlar
+  parent: BaseItem
+  name: кевларовая пластина
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/kevlar.rsi
+    state: icon
+  - type: Item
+    size: Large
+  - type: Tag
+    tags:
+      - Plastina
+
+- type: entity
+  name: рация
+  description: Обычная рация без излишков.
+  parent: RadioHandheld
+  id: RadioHandheldCommon
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+  - type: Item
+    sprite: Objects/Devices/communication.rsi
+    heldPrefix: walkietalkie
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+
+- type: entity
+  parent: SeedBase
+  name: семена говняных грибов
+  suffix: Афганистан
+  id: SeedsgovnoMushroom
+  components:
+    - type: Seed
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Objects/seeds.rsi
+
+- type: entity
+  parent: SeedBase
+  name: семена лечащих грибов
+  suffix: Афганистан
+  id: SeedshilMushroom
+  components:
+    - type: Seed
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Objects/seeds.rsi
+
+- type: entity
+  parent: SeedBase
+  name: семена наркотических грибов
+  suffix: Афганистан
+  id: SeedsnarcoMushroom
+  components:
+    - type: Seed
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Objects/seeds.rsi
+
+- type: entity
+  name: шприц лария
+  parent: PrefilledSyringe
+  id: SyringeLariy
+  suffix: Афганистан
+  description: моё спасение...
+  components:
+  - type: Solution
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: AfganLariy
+        Quantity: 15
+
+- type: entity
+  name: шприц опиума
+  parent: PrefilledSyringe
+  id: SyringeOpium
+  suffix: Афганистан
+  description: смотри не ебанись с этой штукой...
+  components:
+  - type: Solution
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: AfganOpium
+        Quantity: 15
+
+- type: entity
+  id: Trash1
+  parent: BaseItem
+  name: водопроводная труба
+  description: мусор, используемый для создания оружия кустарного производства.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash1.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+      - PipeV
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 10
+        Structural: 3
+    soundHit:
+      collection: MetalThud
+
+- type: entity
+  id: Trash11
+  parent: BaseItem
+  name: гнилое бревно
+  description: мусор.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash11.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+
+- type: entity
+  id: Trash3
+  parent: BaseItem
+  name: гайки
+  description: мусор, используемый для создания оружия кустарного производства.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash3.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+      - Gayki
+
+- type: entity
+  id: Trash4
+  parent: BaseItem
+  name: ржавый кусок металлолома
+  description: мусор, используемый для создания оружия кустарного производства.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash4.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+      - Jelezaka
+
+- type: entity
+  id: Trash5
+  parent: BaseItem
+  name: изолента
+  description: мусор, используемый для создания оружия кустарного производства.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash5.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+      - Izolenta
+
+- type: entity
+  id: Trash6
+  parent: BaseItem
+  name: обломки древесины
+  description: мусор.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash6.rsi
+    state: icon
+  - type: Item
+    size: Normal
+
+- type: entity
+  id: Trash7
+  parent: BaseItem
+  name: побитая каска
+  description: мусор.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash7.rsi
+    state: icon
+  - type: Item
+    size: Normal
+
+- type: entity
+  id: Trash8
+  parent: BaseItem
+  name: чья-то нога
+  description: мусор.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash8.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Currency
+    price:
+      Organic: 1
+
+- type: entity
+  id: Trash9
+  parent: BaseItem
+  name: чей-то палец
+  description: мусор.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash9.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: Currency
+    price:
+      Organic: 1
+
+- type: entity
+  id: WearponComponentAK1
+  parent: BaseItem
+  name: самодельный ствол и газблок АК74
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/AK-parts/ak74-2part.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+      - AKpart1
+
+- type: entity
+  id: WearponComponentAK2
+  parent: BaseItem
+  name: корпус АК74
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/AK-parts/ak74-1part.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+      - AKpart2
+
+- type: entity
+  id: WearponComponentAK3
+  parent: BaseItem
+  name: детали калаша
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/AK-parts/ak74-3part.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+      - AKpart3
+
+- type: entity
+  id: WearponComponentCarcasPNV
+  parent: BaseItem
+  name: каркас ПНВ
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Components/carcas-pnv.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+      - PNVcarcas
+
+- type: entity
+  id: WearponComponentDetaliMP9Evil
+  parent: BaseItem
+  name: Самодельные детали для ПП
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Components/detali.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+      - DetaliMP9Evil
+
+- type: entity
+  id: WearponComponentKropusLuty
+  parent: BaseItem
+  name: Корпус от ПП Luty
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Components/luty1.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+      - KropusLuty
+
+- type: entity
+  id: WearponComponentKropusMP9Evil
+  parent: BaseItem
+  name: Корпус от мп9 evil gun
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Components/mp1.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+      - KropusMP9Evil
+
+- type: entity
+  id: WearponComponentPricel
+  parent: BaseItem
+  name: оптика
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Components/pricel.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+      - Pricel
+
+- type: entity
+  id: WearponComponentRukoiatLuty
+  parent: BaseItem
+  name: Самодельная рукоять от ПП Luty
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Components/luty2.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+      - RukoiatLuty
+
+- type: entity
+  id: WearponComponentRukoiatMP9Evil
+  parent: BaseItem
+  name: Самодельная рукоять от мп9 evil gun
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Components/mp2.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+      - RukoiatMP9Evil
+
+- type: entity
+  id: WearponComponentSH
+  parent: BaseItem
+  name: приклад из лопаты
+  description: самоделка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/AK-parts/tarashnikov-part.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+      - PrikladSH
+
+- type: entity
+  parent: BaseItem
+  id: hipocomponent2AFGAN
+  suffix: Афганистан
+  name: балон сжатого воздуха.
+  description: Сжатый воздух используеться в создании расних штук.
+  components:
+    - type: Tag
+      tags:
+        - hypocomponenttag2
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Objects/hipoAFGAN.rsi
+      state: icon2
+    - type: Item
+      size: Tiny
+
+- type: entity
+  parent: BaseItem
+  id: hipocomponentAFGAN
+  name: каркас кустарного впрыскиватель
+  suffix: Афганистан
+  description: Каркас впрыскивателя используеться что бы создать впрыскиватель.
+  components:
+    - type: Tag
+      tags:
+        - hypocomponenttag
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Objects/hipoAFGAN.rsi
+      state: icon
+    - type: Item
+      size: Tiny

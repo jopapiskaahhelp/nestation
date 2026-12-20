@@ -1,0 +1,39 @@
+# Nestation New City CC BY-NC 3.0
+# Afghanistan game mode: content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: gameMap
+  id: Afghanistan
+  mapName: Афганистан
+  mapPath: /Maps/Afghanistan.yml
+  minPlayers: 0
+  stations:
+    Afghanistan:
+      stationProto: StandardStationArena
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: Афганистан
+      - type: StationJobs
+        availableJobs:
+          AfghanLightWarrior: [ -1, -1 ]
+          AfghanLightEnginer: [ 3, 3 ]
+          AfghanLightMedic: [ 3, 3 ]
+          AfghanLightJager: [ 3, 3 ]
+          AfghanLightAdmiral: [ 1, 1 ]
+          AfghanLightInquisitor: [ 2, 2 ]
+          AfghanVoldemar: [ 1, 1 ]
+          AfghanVoldox: [ 4, 4 ]
+          AfghanDalWarlock: [ 1, 1 ]
+          AfghanDalHead: [ 1, 1 ]
+          AfghanDal: [ -1, -1 ]
+          AfghanAshHeadLastAlchem: [ 1, 1 ]
+          AfghanAshHeadPawner: [ 1, 1 ]
+          AfghanAshHeadDon: [ 1, 1 ]
+          AfghanAshHeadSheriff: [ 1, 1 ]
+          AfghanAshDirtColdlander: [ -1, -1 ]
+          AfghanAshDirtDancer: [ 3, 3 ]
+          AfghanAshDirtHodok: [ 3, 3 ]
+          AfghanAshDirtGanger: [ -1, -1 ]
+          AfghanAshDirtMerc: [ 4, 4 ]
+          AfghanAshDirtBigman: [ 2, 2 ]
+          AfghanAshDirtLastInqusitor: [ 1, 1 ]
+          AfghanAshDirtLastProrok: [ 1, 1 ]
+          AfghanAshDirtKnight: [ 2, 2 ]

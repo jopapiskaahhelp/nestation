@@ -1,13 +1,16 @@
 using System.Numerics;
 using Content.Shared._Nestation.PitBike;
+using Content.Shared.Body;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Maths;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Client._Nestation.PitBike;
 
@@ -17,6 +20,8 @@ public sealed partial class PitBikeRiderAnimationSystem : EntitySystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private BodySystem _body = default!;
+    [Dependency] private MarkingManager _marking = default!;
 
     private const float MountTime = 0.55f;
     private const float DismountTime = 0.45f;
@@ -40,7 +45,7 @@ public sealed partial class PitBikeRiderAnimationSystem : EntitySystem
     private const float BodyFwdSpeed = 0.05f;
     private const float BodyDrop = 0.02f;
     private const float HeadFwd = 0.07f;
-    private const float HeadFwdSpeed = 0.06f;
+    private const float HeadFwdSpeed = 0.04f;
     private const float HeadDrop = 0.03f;
     private const float HeadTilt = 0.30f;
     private const float Crouch = 0.05f;
@@ -64,7 +69,7 @@ public sealed partial class PitBikeRiderAnimationSystem : EntitySystem
 
     private enum Group : byte { Head, Arms, Hands, Legs, Feet }
 
-    private readonly record struct Spec(HumanoidVisualLayers? EnumKey, string? StrKey, Group Group, int Limb);
+    private readonly record struct Spec(object Key, Group Group, int Limb);
 
     private static readonly Spec[] Specs = BuildSpecs();
 
@@ -76,10 +81,10 @@ public sealed partial class PitBikeRiderAnimationSystem : EntitySystem
 
     private static readonly Role[] Roles =
     {
-        new(0.04f, 0f, 0.05f, 0.30f, 0.55f, 0.42f, 0.12f, 0.30f, 0f, 0.75f, 0.07f, 0.03f, 0.30f),
-        new(0.02f, 0f, 0.04f, 0.28f, 0.50f, 0.40f, 0.12f, 0.20f, -0.02f, 0.55f, 0.05f, 0.02f, 0.22f),
-        new(0.02f, 0.09f, 0f, 0.10f, 0.22f, 0.30f, 0.08f, 0.20f, -0.07f, 0.60f, 0.03f, 0f, 0.12f),
-        new(0.05f, 0.05f, 0.03f, 0.35f, 0.45f, 0.38f, 0.10f, 0.20f, -0.05f, 0.55f, 0.08f, 0.04f, 0.28f),
+        new(0.04f, 0f, 0.05f, 0.30f, 0.55f, 0.42f, 0.12f, 0.30f, 0f, 0.75f, 0.05f, 0.03f, 0.30f),
+        new(0.02f, 0f, 0.04f, 0.28f, 0.50f, 0.40f, 0.12f, 0.20f, -0.02f, 0.55f, 0.04f, 0.02f, 0.22f),
+        new(0.02f, 0.09f, 0f, 0.10f, 0.22f, 0.30f, 0.08f, 0.20f, -0.07f, 0.60f, 0.025f, 0f, 0.12f),
+        new(0.05f, 0.05f, 0.03f, 0.35f, 0.45f, 0.38f, 0.10f, 0.20f, -0.05f, 0.55f, 0.06f, 0.04f, 0.28f),
     };
 
     private static readonly Vector2[,] Shoulders =
@@ -118,7 +123,9 @@ public sealed partial class PitBikeRiderAnimationSystem : EntitySystem
         public Vector2 LastLocal;
         public bool HasLocal;
         public (Vector2 Offset, Vector2 Scale, Angle Rotation)? Base;
-        public Dictionary<int, (Vector2 Offset, Angle Rotation, Vector2 Scale)> LayerBase = new();
+        public Dictionary<object, (Vector2 Offset, Angle Rotation, Vector2 Scale)> LayerBase = new();
+        public List<Spec> Extra = new();
+        public TimeSpan NextExtra;
     }
 
     private readonly Dictionary<EntityUid, Rider> _riders = new();
@@ -131,8 +138,8 @@ public sealed partial class PitBikeRiderAnimationSystem : EntitySystem
     {
         var list = new List<Spec>();
 
-        void E(HumanoidVisualLayers k, Group g, int limb = 0) => list.Add(new Spec(k, null, g, limb));
-        void S(string k, Group g) => list.Add(new Spec(null, k, g, 0));
+        void E(HumanoidVisualLayers k, Group g, int limb = 0) => list.Add(new Spec(k, g, limb));
+        void S(string k, Group g) => list.Add(new Spec(k, g, 0));
 
         E(HumanoidVisualLayers.Head, Group.Head);
         E(HumanoidVisualLayers.Hair, Group.Head);
@@ -255,12 +262,107 @@ public sealed partial class PitBikeRiderAnimationSystem : EntitySystem
         return (-_eye.CurrentEye.Rotation).RotateVec(FwdByFacing[facing]);
     }
 
-    private bool TryIndex(EntityUid uid, SpriteComponent sprite, Spec spec, out int index)
+    private bool TryIndex(EntityUid uid, SpriteComponent sprite, object key, out int index)
     {
-        if (spec.EnumKey is { } key)
-            return _sprite.LayerMapTryGet((uid, sprite), key, out index, false);
+        return TryLayerIndex((uid, sprite), key, out index);
+    }
 
-        return _sprite.LayerMapTryGet((uid, sprite), spec.StrKey!, out index, false);
+    private bool TryLayerIndex(Entity<SpriteComponent?> ent, object key, out int index)
+    {
+        if (key is Enum enumKey)
+            return _sprite.LayerMapTryGet(ent, enumKey, out index, false);
+
+        if (key is string stringKey)
+            return _sprite.LayerMapTryGet(ent, stringKey, out index, false);
+
+        index = -1;
+        return false;
+    }
+
+    private static bool TryGroupOf(HumanoidVisualLayers part, out Group group, out int limb)
+    {
+        limb = 0;
+
+        switch (part)
+        {
+            case HumanoidVisualLayers.Hair:
+            case HumanoidVisualLayers.FacialHair:
+            case HumanoidVisualLayers.Head:
+            case HumanoidVisualLayers.Snout:
+            case HumanoidVisualLayers.SnoutCover:
+            case HumanoidVisualLayers.HeadSide:
+            case HumanoidVisualLayers.HeadTop:
+            case HumanoidVisualLayers.Eyes:
+            case HumanoidVisualLayers.Special:
+                group = Group.Head;
+                return true;
+
+            case HumanoidVisualLayers.LArm:
+                group = Group.Arms;
+                return true;
+
+            case HumanoidVisualLayers.RArm:
+                group = Group.Arms;
+                limb = 1;
+                return true;
+
+            case HumanoidVisualLayers.LHand:
+                group = Group.Hands;
+                return true;
+
+            case HumanoidVisualLayers.RHand:
+                group = Group.Hands;
+                limb = 1;
+                return true;
+
+            case HumanoidVisualLayers.LLeg:
+                group = Group.Legs;
+                return true;
+
+            case HumanoidVisualLayers.RLeg:
+                group = Group.Legs;
+                limb = 1;
+                return true;
+
+            case HumanoidVisualLayers.LFoot:
+                group = Group.Feet;
+                return true;
+
+            case HumanoidVisualLayers.RFoot:
+                group = Group.Feet;
+                limb = 1;
+                return true;
+        }
+
+        group = default;
+        return false;
+    }
+
+    private void RefreshExtra(Rider rider, TimeSpan now)
+    {
+        if (now < rider.NextExtra)
+            return;
+
+        rider.NextExtra = now + TimeSpan.FromSeconds(0.5);
+        rider.Extra.Clear();
+
+        foreach (var organ in _body.EnumerateOrgans<VisualOrganMarkingsComponent>(rider.Uid))
+        {
+            foreach (var markings in organ.Comp2.Markings.Values)
+            {
+                foreach (var marking in markings)
+                {
+                    if (!_marking.TryGetMarking(marking, out var proto) || !TryGroupOf(proto.BodyPart, out var group, out var limb))
+                        continue;
+
+                    foreach (var layer in proto.Sprites)
+                    {
+                        if (layer is SpriteSpecifier.Rsi rsi)
+                            rider.Extra.Add(new Spec($"{proto.ID}-{rsi.RsiState}", group, limb));
+                    }
+                }
+            }
+        }
     }
 
     public override void FrameUpdate(float frameTime)
@@ -432,10 +534,13 @@ public sealed partial class PitBikeRiderAnimationSystem : EntitySystem
             _sprite.SetRotation(ent, b.Rotation);
         }
 
-        foreach (var (index, lb) in rider.LayerBase)
+        foreach (var (key, lb) in rider.LayerBase)
         {
-            if (!_sprite.TryGetLayer(ent, index, out _, false))
+            if (!TryLayerIndex(ent, key, out var index)
+                || !_sprite.TryGetLayer(ent, index, out _, false))
+            {
                 continue;
+            }
 
             _sprite.LayerSetOffset(ent, index, lb.Offset);
             _sprite.LayerSetRotation(ent, index, lb.Rotation);
@@ -536,21 +641,23 @@ public sealed partial class PitBikeRiderAnimationSystem : EntitySystem
         var legBase = PhiFromAim(legAim);
         var spread = (front ? role.SpreadFront : role.SpreadSide) * w;
 
-        for (var s = 0; s < Specs.Length; s++)
+        RefreshExtra(rider, now);
+
+        for (var s = 0; s < Specs.Length + rider.Extra.Count; s++)
         {
-            var spec = Specs[s];
-            if (!TryIndex(rider.Uid, sprite, spec, out var index))
+            var spec = s < Specs.Length ? Specs[s] : rider.Extra[s - Specs.Length];
+            if (!TryIndex(rider.Uid, sprite, spec.Key, out var index))
                 continue;
 
-            if (!rider.LayerBase.ContainsKey(index))
+            if (!rider.LayerBase.ContainsKey(spec.Key))
             {
                 if (!_sprite.TryGetLayer(ent, index, out var layer, false))
                     continue;
 
-                rider.LayerBase[index] = (layer.Offset, layer.Rotation, layer.Scale);
+                rider.LayerBase[spec.Key] = (layer.Offset, layer.Rotation, layer.Scale);
             }
 
-            var lb = rider.LayerBase[index];
+            var lb = rider.LayerBase[spec.Key];
             var offset = Vector2.Zero;
             var rotation = 0f;
             var scale = 1f;

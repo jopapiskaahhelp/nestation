@@ -1,0 +1,370 @@
+# Nestation New City CC BY-NC 3.0
+# Content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: dataset
+  id: names_rab
+  values:
+  - Ничтожный
+  - Ебливый
+  - Вонючий
+  - Тупорылый
+  - Свинский
+  - Безмозглый
+  - Беспомощный
+  - Безполезный
+  - Мерзкий
+
+- type: dataset
+  id: names_rab_title
+  values:
+  - Свин
+  - Уёбок
+  - Говноед
+  - Пидорас
+  - Беттер
+  - Унтерменш
+  - Сброд
+  - Скот
+
+- type: emote
+  id: Agony
+  name: chat-emote-name-agony
+  category: Vocal
+  icon: Interface/Actions/scream.png
+  whitelist:
+    components:
+    - Vocal
+  chatMessages: ["chat-emote-msg-agony"]
+  chatTriggers:
+    - кричит в агонии
+    - кричит в агонии!
+    - кричит в агонии.
+
+- type: emote
+  id: Moan
+  name: Стонать
+  category: Vocal
+  icon: Interface/Emotes/sigh.png
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: ["стонет"]
+  chatTriggers:
+    - стонет
+    - стонет.
+    - стонет!
+
+- type: emote
+  id: Shiza
+  name: chat-emote-name-shiza
+  category: Vocal
+  icon: Interface/Actions/scream.png
+  chatMessages: ["chat-emote-msg-shiza"]
+
+- type: emote
+  id: Slang
+  name: chat-emote-name-slang
+  category: Vocal
+  icon: Interface/Actions/scream.png
+  whitelist:
+    components:
+    - Vocal
+  chatMessages: ["chat-emote-msg-slang"]
+  chatTriggers:
+    - сленгует
+    - сленгует!
+    - сленгует.
+
+- type: emoteSounds
+  id: Halbermensh
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      path: /Audio/_Nestation/Afghanistan/Mobs/Halbermensh/scream.ogg
+    Laugh:
+      path: /Audio/Animals/lizard_happy.ogg
+    Whistle:
+      collection: Whistles
+    Crying:
+      collection: MaleCry
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: DeathGasp
+    Moan:
+      collection: MaleMoan
+    Sigh:
+      collection: MaleSigh
+    Shiza:
+      collection: Shiza
+    Agony:
+      collection: MaleAgony
+
+- type: emoteSounds
+  id: Oblezliy
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      path:  /Audio/_Nestation/Afghanistan/Mobs/Oblezliy/scream.ogg
+    Laugh:
+      path: /Audio/Animals/lizard_happy.ogg
+    Whistle:
+      collection: Whistles
+    Crying:
+      collection: MaleCry
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: DeathGasp
+    Moan:
+      collection: MaleMoan
+    Sigh:
+      collection: MaleSigh
+    Shiza:
+      collection: Shiza
+    Salute:
+      collection: Salutes
+    Slang:
+      collection: Slang
+    Agony:
+      collection: MaleAgony
+
+- type: flavor
+  id: shit
+  flavorType: Complex
+  description: flavor-complex-shit
+
+- type: inventoryTemplate
+  id: halbermensh
+  slots:
+  - name: back
+    slotTexture: back
+    slotFlags: BACK
+    slotGroup: SecondHotbar
+    stripTime: 10
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,0
+    displayName: Back
+  - name: belt
+    slotTexture: belt
+    fullTextureName: template_small
+    slotFlags: BELT
+    slotGroup: SecondHotbar
+    stripTime: 6
+    uiWindowPos: 1,1
+    strippingWindowPos: 0,1
+    displayName: Belt
+
+- type: inventoryTemplate
+  id: svin
+  slots:
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    uiWindowPos: 1,2
+    strippingWindowPos: 0,0
+    displayName: Head
+  - name: ears
+    slotTexture: ears
+    slotFlags: EARS
+    stripTime: 3
+    uiWindowPos: 0,2
+    strippingWindowPos: 1,2
+    displayName: Ears
+  - name: mask
+    slotTexture: mask
+    slotFlags: MASK
+    uiWindowPos: 0,1
+    strippingWindowPos: 1,1
+    displayName: Mask
+  - name: back
+    slotTexture: back
+    slotFlags: BACK
+    slotGroup: SecondHotbar
+    stripTime: 6
+    uiWindowPos: 2,1
+    strippingWindowPos: 2,4
+    displayName: Back
+  - name: belt
+    slotTexture: belt
+    fullTextureName: template_small
+    slotFlags: BELT
+    slotGroup: SecondHotbar
+    stripTime: 6
+    uiWindowPos: 3,1
+    strippingWindowPos: 1,5
+    displayName: Belt
+  - name: neck
+    slotTexture: neck
+    slotFlags: NECK
+    uiWindowPos: 0,2
+    strippingWindowPos: 0,1
+    displayName: Neck
+  - name: shoes
+    slotTexture: shoes
+    slotFlags: FEET
+    stripTime: 3
+    uiWindowPos: 1,0
+    strippingWindowPos: 1,3
+    displayName: Shoes
+  - name: jumpsuit
+    slotTexture: uniform
+    slotFlags: INNERCLOTHING
+    stripTime: 6
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,2
+    displayName: Jumpsuit
+
+- type: localizedDataset
+  id: GoatShitpool
+  values:
+    prefix: advertisement-goat-
+    count: 45
+
+- type: npcFaction
+  id: Oblez
+  hostile:
+  - NanoTrasen
+  - SimpleNeutral
+  - SimpleHostile
+  - Syndicate
+  - Passive
+  - PetsNT
+  - Revolutionary
+  - Xeno
+  - Svin
+  - Dragon
+  - Zombie
+
+- type: npcFaction
+  id: PrirodaAfgana
+  hostile:
+  - NanoTrasen
+  - SimpleNeutral
+  - SimpleHostile
+  - Syndicate
+  - Passive
+  - PetsNT
+  - Revolutionary
+  - Xeno
+  - Dragon
+  - Zombie
+
+- type: npcFaction
+  id: Svin
+  hostile:
+  - NanoTrasen
+  - SimpleNeutral
+  - SimpleHostile
+  - Syndicate
+  - Passive
+  - PetsNT
+  - Revolutionary
+  - Xeno
+  - Zombie
+  - Oblez
+
+- type: randomHumanoidSettings
+  id: Rab
+  parent: EventHumanoid
+  randomizeName: false
+  speciesBlacklist: ['Diona']
+  components:
+    - type: GhostRole
+      name: раб
+      description: выкопайте себе свободу
+      rules: подчиняйтесь рабовладельцу. Осуществлять попытки побега можно (даже нужно)
+    - type: Loadout
+      prototypes: [ RabGear ]
+    - type: RandomMetadata
+      nameSegments:
+        - names_rab
+        - names_rab_title
+
+- type: speechSounds
+  id: GoatGOD
+  saySound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/god_voice.ogg
+  askSound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/Halbermensh/ask.ogg
+  exclaimSound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/paingoat.ogg
+
+- type: speechSounds
+  id: Halber
+  saySound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/Halbermensh/halber.ogg
+  askSound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/Halbermensh/ask.ogg
+  exclaimSound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/Halbermensh/scream.ogg
+
+- type: speechSounds
+  id: Oblezliy
+  saySound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/Oblezliy/talk.ogg
+  askSound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/Oblezliy/ask.ogg
+  exclaimSound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/Oblezliy/scream.ogg
+
+- type: speechSounds
+  id: PigWar
+  saySound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/Svin/talk.ogg
+  askSound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/Svin/ask.ogg
+  exclaimSound:
+    path: /Audio/_Nestation/Afghanistan/Mobs/Svin/scream.ogg
+
+- type: speechVerb
+  id: Halber
+  name: chat-speech-verb-name-halber
+  speechVerbStrings:
+  - chat-speech-verb-halber
+
+- type: speechVerb
+  id: Oblezliy
+  name: chat-speech-verb-name-oblezliy
+  speechVerbStrings:
+  - chat-speech-verb-oblezliy-strong
+
+- type: speechVerb
+  id: PigWar
+  name: chat-speech-verb-name-pigwar
+  speechVerbStrings:
+  - chat-speech-verb-pigwar-strong
+
+- type: statusEffect
+  id: ForcedSleep #I.e., they will not wake on damage or similar
+
+- type: statusEffect
+  id: KnockedDown
+  alert: Stun
+
+- type: statusEffect
+  id: SeeingRainbows
+
+- type: statusEffect
+  id: StaminaModifier
+
+- type: statusEffect
+  id: TemporaryBlindness
+
+- type: statusIcon
+  id: JobIcon
+  abstract: true
+  priority: 1
+  locationPreference: Left # Corvax-TypingIndicator
+  isShaded: true
+
+- type: statusIcon
+  parent: JobIcon
+  id: JobIconMedicalDoctor
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: MedicalDoctor

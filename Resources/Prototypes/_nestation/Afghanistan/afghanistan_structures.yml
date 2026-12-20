@@ -1,0 +1,860 @@
+# Nestation New City CC BY-NC 3.0
+# Content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: entity
+  parent: BaseItem
+  id: AfganBinocle
+  name: бинокль
+  description: Смотри - не засмотрись. Смотреть в бинокль - ПКМ.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/binocle.rsi
+    state: icon
+    scale: 0.45, 0.45
+  - type: Item
+    size: Small
+  - type: Telescope
+    divisor: 0.08
+
+- type: entity
+  parent: BaseItem
+  id: AfganBoombox
+  name: бумбокс
+  description: Такого ниггерского дерьма вы еще не слышали!
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/boombox.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/Afghanistan/Objects/boombox.rsi
+    size: Ginormous
+  - type: EmitSoundOnUse
+    sound:
+      collection: Boombox
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: Boombox
+  - type: UseDelay
+    delay: 220.0
+  - type: MultiHandedItem
+
+- type: entity
+  parent: BaseTree
+  id: AfganBush
+  name: куст
+  description: Небольшой непримечательный кустик.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/bush.rsi
+    state: bush
+    offset: 0,0
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        collection: PlantCross
+        params:
+          variation: 0.05
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: PlantCross
+          params:
+            volume: 5
+            variation: 0.05
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialCloth:
+            min: 5
+            max: 10
+          Log:
+            min: 0
+            max: 1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.45,0.3,0.15"
+        density: 2000
+        layer:
+        - WallLayer
+
+- type: entity
+  parent: BaseItem
+  id: AfganGorn
+  name: горн
+  description: Горн, который используют перед боем.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/gorn.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/Afghanistan/Objects/gorn.rsi
+    size: Small
+  - type: EmitSoundOnUse
+    sound:
+      collection: Gorn
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: Gorn
+  - type: UseDelay
+    delay: 12.0
+  - type: Whistle
+    distance: 15
+
+- type: entity
+  parent: BaseItem
+  id: AfganMateria
+  name: материя
+  description: Неизвестная хрень.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Alchemestry/materia.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/Afghanistan/Objects/Alchemestry/materia.rsi
+    size: Normal
+  - type: Tag
+    tags:
+      - Materia
+  - type: PointLight
+    radius: 1.5
+    energy: 2
+    color: "#AFEEEE"
+  - type: Currency
+    price:
+      Faith: 1
+
+- type: entity
+  parent: BaseItem
+  id: AfganMateriaBlood
+  name: материя крови
+  description: Неизвестная хрень.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Alchemestry/materiablood.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/Afghanistan/Objects/Alchemestry/materiablood.rsi
+    size: Normal
+  - type: Tag
+    tags:
+      - MateriaB
+  - type: PointLight
+    radius: 1.5
+    energy: 2
+    color: "#FF0000"
+  - type: Currency
+    price:
+      Faith: 1
+
+- type: entity
+  parent: BaseItem
+  id: AfganMateriaGold
+  name: материя золота
+  description: Неизвестная хрень.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Alchemestry/materiagold.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/Afghanistan/Objects/Alchemestry/materiagold.rsi
+    size: Normal
+  - type: Tag
+    tags:
+      - MateriaG
+  - type: PointLight
+    radius: 1.5
+    energy: 2
+    color: "#FFA500"
+  - type: Currency
+    price:
+      Faith: 1
+
+- type: entity
+  parent: BaseStructure
+  id: AfganMuzMat
+  name: музломат
+  description: Чувак, эта вечеринка отстой. Я, бля, ненавижу этих людей.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/muzlomat.rsi
+    state: mat
+    noRot: true
+  - type: PointLight
+    radius: 6
+    energy: 4
+  - type: RgbLightController
+    layers: [ 0 ]
+  - type: AmbientSound
+    volume: 1
+    range: 16
+    sound:
+      path: /Audio/_Nestation/Afghanistan/Music/muzon.ogg
+
+- type: entity
+  parent: BaseItem
+  id: AfganRadio
+  name: старое радио
+  description: на нём записаны песени гражданской обороны.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/radio.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/Afghanistan/Objects/radio.rsi
+    size: Ginormous
+  #- type: EmitSoundOnUse
+  #  sound:
+  #    collection: Radio
+  #- type: EmitSoundOnTrigger
+  #  sound:
+  #    collection: Radio
+  #- type: UseDelay
+  #  delay: 250.0
+  - type: MultiHandedItem
+  - type: Jukebox
+    onState: on
+    offState: off
+    selectState: select
+  - type: ActivatableUI
+    key: enum.JukeboxUiKey.Key
+  - type: UserInterface
+    interfaces:
+        enum.JukeboxUiKey.Key:
+          type: JukeboxBoundUserInterface
+
+- type: entity
+  parent: BaseWall
+  id: AfganWallStone
+  name: каменная стена
+  description: выглядит зловеще...
+  suffix: Афганистан
+  components:
+  - type: Tag
+    tags:
+      - Wall
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/Walls/stone_wall.rsi
+  - type: Icon
+    sprite: _nestation/Afghanistan/Structures/Walls/stone_wall.rsi
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 8
+    fx: EffectRCDDeconstruct8
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: bricks
+    base: brick
+
+- type: entity
+  parent: BaseWall
+  id: AfganWallStoneBrick
+  name: таинственная стена
+  description: выглядит зловеще...
+  suffix: Афганистан
+  components:
+  - type: Tag
+    tags:
+      - Wall
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/Walls/stone_brick.rsi
+  - type: Icon
+    sprite: _nestation/Afghanistan/Structures/Walls/stone_brick.rsi
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 8
+    fx: EffectRCDDeconstruct8
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 450
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: bricks
+    base: brick
+
+- type: entity
+  id: ClockworkGrille
+  parent: Grille
+  name: clockwork grille
+  description: a flimsy framework of iron rods assembled in traditional Ratvarian fashion.
+  components:
+    - type: Sprite
+      drawdepth: Walls
+      sprite: Structures/Walls/clockwork_grille.rsi
+      state: ratvargrille
+      layers:
+        - state: ratvargrille
+    - type: Icon
+      sprite: Structures/Walls/clockwork_grille.rsi
+      state: ratvargrille
+    - type: Construction
+      graph: ClockGrille
+      node: clockGrille
+      deconstructionTarget: null
+
+- type: entity
+  id: ClockworkGrilleBroken
+  parent: GrilleBroken
+  name: clockwork grille
+  description: A flimsy framework of iron rods assembled in traditional Ratvarian fashion. It has seen better days.
+  components:
+    - type: Sprite
+      drawdepth: Walls
+      sprite: Structures/Walls/clockwork_grille.rsi
+      state: brokenratvargrille
+    - type: Icon
+      sprite: Structures/Walls/clockwork_grille.rsi
+      state: brokenratvargrille
+    - type: Construction
+      graph: ClockGrille
+      node: clockGrilleBroken
+
+- type: entity
+  id: ClosetRottenAfgan
+  name: ржавый стальной шкаф
+  parent: ClosetSteelBase
+  description: старый ржавый шкаф.
+  suffix: Афганистан
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: rotten
+    stateDoorOpen: rotten_open
+    stateDoorClosed: rotten_door
+
+- type: entity
+  id: ClosetWoodenAfgan
+  name: деревянный шкаф
+  parent: ClosetSteelBase
+  description: старый деревянный шкаф.
+  suffix: Афганистан
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: wooden
+    stateDoorOpen: wooden_open
+    stateDoorClosed: wooden_door
+
+- type: entity
+  id: DebugAPC
+  parent: BaseAPC
+  suffix: DEBUG
+  components:
+  - type: Tag
+    tags:
+      - Debug
+
+- type: entity
+  id: DebugSMES
+  parent: BaseSMES
+  suffix: DEBUG
+  components:
+  - type: Tag
+    tags:
+      - Debug
+
+- type: entity
+  id: DebugSubstation
+  parent: BaseSubstation
+  suffix: DEBUG
+  components:
+  - type: Tag
+    tags:
+      - Debug
+
+- type: entity
+  parent: PosterBase
+  id: FlagAfgan
+  name: флаг Афгана
+  description: священный флаг.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/Decoration/flag.rsi
+    state: afgan
+
+- type: entity
+  parent: PosterBase
+  id: FlagPovstans
+  name: флаг Повстанцев
+  description: флаг повстанческого движения.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/Decoration/flagpov.rsi
+    state: base
+
+- type: entity
+  name: дерьмо
+  parent: FoodMeatBase
+  id: FoodKakashka
+  description: чьё-то дерьмо.
+  suffix: Афганистан
+  components:
+  - type: FlavorProfile
+    flavors:
+      - shit
+  - type: Tag
+    tags:
+    - Raw
+    - Meat
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/shit.rsi
+    state: icon
+    scale: 0.8, 0.8
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: AfganGovnoToxin
+        Quantity: 10
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: AfganGovnoToxin
+        Quantity: 20
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Nestation/Afghanistan/shit.ogg
+      params:
+        volume: 2
+  - type: CreamPie
+
+- type: entity
+  id: GateLightNation
+  parent: BlastDoor
+  name: врата
+  description: ОНИ НЕ ПРОЙДУТ!!
+  suffix: Афганистан
+  components:
+    - type: AutoLinkReceiver
+      channel: GatesLight
+
+- type: entity
+  parent: BaseTree
+  id: Kaktus
+  name: почка
+  description: набитая древесиной почка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/kaktus.rsi
+    state: kaktus
+    offset: 0,0
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        path: /Audio/Effects/chopstickbreak.ogg
+        params:
+          variation: 0.05
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/tree_fell.ogg
+          params:
+            volume: 5
+            variation: 0.05
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Log:
+            min: 4
+            max: 6
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.18,-0.45,0.18,0.35"
+        density: 2000
+        layer:
+        - WallLayer
+
+- type: entity
+  parent: Kaktus
+  id: Kaktus2
+  name: почка
+  description: набитая древесиной почка.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/kaktus.rsi
+    state: kaktus2
+    offset: 0,0
+
+- type: entity
+  id: MetalDoor
+  name: metal door
+  parent: BaseMaterialDoorNavMap
+  suffix: Афганистан resprite
+  components:
+
+- type: entity
+  id: MiningWindow
+  name: mining window
+  parent: WindowRCDResistant
+  components:
+  - type: Sprite
+    drawdepth: WallTops
+    sprite: Structures/Windows/mining.rsi
+  - type: Icon
+    sprite: Structures/Windows/mining.rsi
+  - type: Repairable
+    fuelCost: 15
+    doAfterDelay: 3
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: RGlass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassReinforced:
+            min: 1
+            max: 2
+          PartRodMetal:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    base: mwindow
+  - type: Appearance
+  - type: DamageVisuals
+    thresholds: [4, 8, 12]
+    damageDivisor: 6
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks.rsi
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  id: PaperAlchem
+  name: записка
+  description: оставленная кем-то бумажка.
+  suffix: Афганистан. алхимики 1
+  parent: Paper
+  components:
+  - type: Paper
+    content: book-text-alchem-one
+
+- type: entity
+  id: PaperAlchem2
+  name: записка
+  description: оставленная кем-то бумажка.
+  suffix: Афганистан. алхимики 2
+  parent: Paper
+  components:
+  - type: Paper
+    content: book-text-alchem-two
+
+- type: entity
+  id: PaperAlchem3
+  name: записка
+  description: оставленная кем-то бумажка.
+  suffix: Афганистан. алхимики 3
+  parent: Paper
+  components:
+  - type: Paper
+    content: book-text-alchem-three
+
+- type: entity
+  id: PaperAlchem4
+  name: записка
+  description: оставленная кем-то бумажка.
+  suffix: Афганистан. алхимики 4
+  parent: Paper
+  components:
+  - type: Paper
+    content: book-text-alchem-four
+
+- type: entity
+  id: PaperMedic
+  name: пособие по лечению
+  description: оставленная кем-то бумажка.
+  suffix: Афганистан. пособие
+  parent: Paper
+  components:
+  - type: Paper
+    content: book-text-medic
+
+- type: entity
+  id: PaperPovstans
+  name: записка
+  description: оставленная кем-то бумажка.
+  suffix: Афганистан. повстанцы
+  parent: Paper
+  components:
+  - type: Paper
+    content: book-text-povstans
+
+- type: entity
+  id: PoweredLightStolb
+  name: фонарный столб
+  description: старинный фонарный столб
+  suffix: Афганистан
+  parent: PoweredLightPostSmallEmpty
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/lightpost.rsi
+    state: base
+    offset: 0.3, 0.2
+  - type: PointLight
+    enabled: true
+    radius: 15
+    energy: 1
+    softness: 0.9
+    color: "#FFD700"
+  - type: PoweredLight
+    hasLampOnSpawn: LightTube
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.18,-0.35,0.18,0.35"
+        density: 2000
+        layer:
+        - WallLayer
+  - type: StaticPrice
+    price: 25
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    enabled: false
+    volume: -4
+    range: 7
+    sound:
+      path: /Audio/_Nestation/Afghanistan/Misc/lamp.ogg
+
+- type: entity
+  id: SignalButtonLightGates
+  parent: SignalButton
+  name: кнопка открытия врат
+  description: открывать только в экстренной ситуации или по приказу адмирала!
+  suffix: Афганистан
+  components:
+    - type: AutoLinkTransmitter
+      channel: GatesLight
+
+- type: entity
+  name: сральня
+  description: обдристанная вонючая сральня.
+  id: Sralna
+  parent: BaseStructure
+  suffix: Афганистан
+  components:
+  - type: Anchorable
+  - type: Transform
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: PlaceableSurface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - None
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/Toilet/sralna.rsi
+    state: sralna
+    scale: 0.8, 0.8
+    snapCardinals: true
+  - type: Icon
+    sprite: _nestation/Afghanistan/Structures/Toilet/sralna.rsi
+    state: sralna
+  - type: Clickable
+  - type: Strap
+    whitelist:
+      components:
+      - HumanoidAppearance
+  - type: DrainableSolution
+    solution: tank
+  - type: ReagentTank
+  - type: DumpableSolution
+  - type: SecretStash
+  - type: PlungerUse
+
+- type: entity
+  parent: PosterBase
+  id: Trup
+  name: труп повстанца
+  description: гнилой труп подвешенного повстанца
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/trup.rsi
+    state: trup
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Weapons/Xeno/alien_claw_flesh2.ogg
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodMeat:
+            min: 1
+            max: 4
+        offset: 0
+
+- type: entity
+  parent: BaseWall
+  id: WallStal
+  name: ржавая стена
+  description: страрая, дряхлая, ржавая, стальная стенка.
+  suffix: Афганистан
+  components:
+  - type: Tag
+    tags:
+      - Wall
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/Walls/shit_wall.rsi
+  - type: Icon
+    sprite: _nestation/Afghanistan/Structures/Walls/shit_wall.rsi
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 8
+    fx: EffectRCDDeconstruct8
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Girder:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: bricks
+    base: brick
+
+- type: entity
+  name: Верстак
+  description: Какие вещи здесь можно сделать для военных преступлений?
+  id: WorkBench
+  parent: BaseStructure
+  suffix: Афганистан
+  components:
+  - type: Anchorable
+  - type: Transform
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: PlaceableSurface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.65,-0.45,0.55,0.55"
+        density: 55
+        mask: #mouse can pass under, but I think this is can understandable by logic
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Structures/workstation.rsi
+    state: workstation
+    snapCardinals: true
+  - type: Icon
+    sprite: _nestation/Afghanistan/Structures/workstation.rsi
+    state: workstation
+  - type: Climbable
+  - type: Clickable
+  - type: ActivatableUI
+    key: enum.LatheUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.LatheUiKey.Key:
+        type: LatheBoundUserInterface
+      enum.ResearchClientUiKey.Key:
+        type: ResearchClientBoundUserInterface
+  - type: Construction
+    graph: WorkGraph
+    node: work
+  - type: MaterialStorage
+    whitelist:
+      tags:
+        - Sheet
+        - Metal
+        - RawMaterial
+        - Ingot
+        - Wooden
+  - type: Lathe
+    staticPacks:
+    - AfghanPackWorkBench
