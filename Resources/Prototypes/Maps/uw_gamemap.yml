@@ -5,7 +5,7 @@
   mapPath: /Maps/UndergroundWars.yml
   minPlayers: 0
   stations:
-    UndergroundWars:
+    Empty:
       stationProto: StandardNanotrasenStation
       components:
       - type: StationNameSetup
