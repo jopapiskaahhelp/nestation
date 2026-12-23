@@ -7,7 +7,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._Nestation.UndergroundWars;
 
-public sealed class UwFlagVisualsSystem : EntitySystem
+public sealed partial class UwFlagVisualsSystem : EntitySystem
 {
     private const float MinScaleY = 0.14f;
     private const float MinScaleX = 0.55f;
@@ -45,8 +45,8 @@ public sealed class UwFlagVisualsSystem : EntitySystem
             {
                 UwFlagState.Down => UwColors.Neutral,
                 UwFlagState.Raising => Color.InterpolateBetween(UwColors.Neutral, UwColors.Of(flag.Actor), t),
-                UwFlagState.Raised => UwColors.Of(flag.Owner),
-                _ => Color.InterpolateBetween(UwColors.Of(flag.Owner), UwColors.Neutral, t),
+                UwFlagState.Raised => UwColors.Of(flag.OwnerTeam),
+                _ => Color.InterpolateBetween(UwColors.Of(flag.OwnerTeam), UwColors.Neutral, t),
             };
 
             _sprite.LayerSetScale((uid, sprite), UwFlagLayers.Cloth, new Vector2(scaleX, scaleY));

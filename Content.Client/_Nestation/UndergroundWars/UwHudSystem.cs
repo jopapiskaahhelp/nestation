@@ -4,7 +4,7 @@ using Robust.Client.Graphics;
 
 namespace Content.Client._Nestation.UndergroundWars;
 
-public sealed class UwHudSystem : EntitySystem
+public sealed partial class UwHudSystem : EntitySystem
 {
     [Dependency] private IOverlayManager _overlays = default!;
 

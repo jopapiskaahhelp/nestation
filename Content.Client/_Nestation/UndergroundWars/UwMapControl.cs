@@ -9,7 +9,7 @@ using Robust.Shared.Maths;
 
 namespace Content.Client._Nestation.UndergroundWars;
 
-public sealed class UwMapControl : Control
+public sealed partial class UwMapControl : Control
 {
     private static readonly Color Background = Color.FromHex("#1d1f24");
     private static readonly Color SpaceColor = Color.FromHex("#2b2e35");

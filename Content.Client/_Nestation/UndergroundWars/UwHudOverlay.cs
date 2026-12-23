@@ -11,7 +11,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._Nestation.UndergroundWars;
 
-public sealed class UwHudOverlay : Overlay
+public sealed partial class UwHudOverlay : Overlay
 {
     private const float PanelHalf = 300f;
     private const float PanelHeight = 78f;
