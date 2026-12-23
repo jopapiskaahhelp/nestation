@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Nestation.UndergroundWars;
 
-public sealed class UwReloadGunSystem : EntitySystem
+public sealed partial class UwReloadGunSystem : EntitySystem
 {
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private SharedPopupSystem _popup = default!;

@@ -9,7 +9,7 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._Nestation.UndergroundWars;
 
-public sealed class UwBoundSystem : EntitySystem
+public sealed partial class UwBoundSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -47,7 +47,7 @@ public sealed class UwBoundSystem : EntitySystem
 
     private void OnInsert(EntityUid uid, UwBoundComponent comp, ContainerGettingInsertedAttemptEvent args)
     {
-        if (comp.Owner is not { } owner)
+        if (comp.BoundTo is not { } owner)
             return;
 
         var holder = args.Container.Owner;
@@ -56,7 +56,7 @@ public sealed class UwBoundSystem : EntitySystem
 
         if (HasComp<UwBackpackComponent>(holder)
             && TryComp<UwBoundComponent>(holder, out var bag)
-            && bag.Owner == owner
+            && bag.BoundTo == owner
             && IsOnBack(holder, owner))
         {
             return;
@@ -90,7 +90,7 @@ public sealed class UwBoundSystem : EntitySystem
     public void Bind(EntityUid item, EntityUid owner)
     {
         var comp = EnsureComp<UwBoundComponent>(item);
-        comp.Owner = owner;
+        comp.BoundTo = owner;
         Dirty(item, comp);
 
         if (!_container.TryGetContainer(item, StorageComponent.ContainerId, out var container))

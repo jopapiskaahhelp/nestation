@@ -11,8 +11,8 @@ public sealed partial class UwFlagComponent : Component
     [DataField, AutoNetworkedField]
     public string Point = "A";
 
-    [DataField, AutoNetworkedField]
-    public UwTeam Owner;
+    [DataField("owner"), AutoNetworkedField]
+    public UwTeam OwnerTeam;
 
     [DataField, AutoNetworkedField]
     public UwTeam Actor;

@@ -7,7 +7,7 @@ namespace Content.Shared._Nestation.UndergroundWars;
 public sealed partial class UwBoundComponent : Component
 {
     [DataField, AutoNetworkedField]
-    public EntityUid? Owner;
+    public EntityUid? BoundTo;
 }
 
 [RegisterComponent, NetworkedComponent]
