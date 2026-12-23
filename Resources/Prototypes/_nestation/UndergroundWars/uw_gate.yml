@@ -1,0 +1,58 @@
+# Nestation New City CC BY-NC 3.0
+- type: entity
+  id: UwGateBase
+  abstract: true
+  name: врата
+  description: Огромные врата. От их защиты зависит исход боя.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.5,-1.5,1.5,1.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        density: 1000
+  - type: Airtight
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 4000
+    intensitySlope: 5
+    maxIntensity: 60
+    canCreateVacuum: false
+  - type: UwGate
+
+- type: entity
+  parent: UwGateBase
+  id: UwGateDeep
+  name: врата глубинных
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/gate.rsi
+    state: deep
+    drawdepth: Walls
+  - type: UwGate
+    team: Deep
+
+- type: entity
+  parent: UwGateBase
+  id: UwGateSurface
+  name: врата поверхностных
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/gate.rsi
+    state: surface
+    drawdepth: Walls
+  - type: UwGate
+    team: Surface

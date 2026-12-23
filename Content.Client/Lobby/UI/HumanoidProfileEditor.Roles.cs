@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Lobby.UI.Loadouts;
 using Content.Client.Lobby.UI.Roles;
+using Content.Shared._Nestation;
 using Content.Shared._Nestation.Afghanistan;
 using Content.Shared.Clothing;
 using Content.Shared.Preferences;
@@ -115,10 +116,12 @@ public sealed partial class HumanoidProfileEditor
     {
         JobList.RemoveAllChildren();
         AfghanJobList.RemoveAllChildren();
+        UwJobList.RemoveAllChildren();
         _jobCategories.Clear();
         _jobPriorities.Clear();
         var firstCategory = true;
         var firstAfghanCategory = true;
+        var firstUwCategory = true;
 
         // Get all displayed departments
         var departments = new List<DepartmentPrototype>();
@@ -143,7 +146,7 @@ public sealed partial class HumanoidProfileEditor
         foreach (var department in departments)
         {
             var departmentName = Loc.GetString(department.Name);
-            var isAfghanDepartment = AfghanistanJobs.IsAfghanDepartment(department.ID);
+            var departmentGroup = NestationJobGroups.OfDepartment(department.ID);
 
             if (!_jobCategories.TryGetValue(department.ID, out var category))
             {
@@ -155,12 +158,27 @@ public sealed partial class HumanoidProfileEditor
                         ("departmentName", departmentName))
                 };
 
-                if (isAfghanDepartment ? firstAfghanCategory : firstCategory)
+                var isFirstCategory = departmentGroup switch
                 {
-                    if (isAfghanDepartment)
-                        firstAfghanCategory = false;
-                    else
-                        firstCategory = false;
+                    NestationJobGroup.Afghanistan => firstAfghanCategory,
+                    NestationJobGroup.UndergroundWars => firstUwCategory,
+                    _ => firstCategory,
+                };
+
+                if (isFirstCategory)
+                {
+                    switch (departmentGroup)
+                    {
+                        case NestationJobGroup.Afghanistan:
+                            firstAfghanCategory = false;
+                            break;
+                        case NestationJobGroup.UndergroundWars:
+                            firstUwCategory = false;
+                            break;
+                        default:
+                            firstCategory = false;
+                            break;
+                    }
                 }
                 else
                 {
@@ -185,7 +203,12 @@ public sealed partial class HumanoidProfileEditor
                 });
 
                 _jobCategories[department.ID] = category;
-                (isAfghanDepartment ? AfghanJobList : JobList).AddChild(category);
+                (departmentGroup switch
+                {
+                    NestationJobGroup.Afghanistan => AfghanJobList,
+                    NestationJobGroup.UndergroundWars => UwJobList,
+                    _ => JobList,
+                }).AddChild(category);
             }
 
             var jobs = department.Roles.Select(jobId => _prototypeManager.Index(jobId))
@@ -243,8 +266,8 @@ public sealed partial class HumanoidProfileEditor
                         if (selectedJobPrio != JobPriority.High || (JobPriority)other.Selected != JobPriority.High)
                             continue;
 
-                        // Only one high priority job per tab (Afghanistan jobs / all other jobs).
-                        if (AfghanistanJobs.IsAfghanJob(jobId) != AfghanistanJobs.IsAfghanJob(job.ID))
+                        // Only one high priority job per tab (Afghanistan jobs / Underground Wars jobs / all other jobs).
+                        if (NestationJobGroups.OfJob(jobId) != NestationJobGroups.OfJob(job.ID))
                             continue;
 
                         // Lower any other high priorities to medium.

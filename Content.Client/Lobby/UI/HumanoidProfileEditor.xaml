@@ -140,6 +140,12 @@
                         <BoxContainer Name="AfghanJobList" Orientation="Vertical" />
                     </ScrollContainer>
                 </BoxContainer>
+                <BoxContainer Orientation="Vertical">
+                    <!-- Underground Wars jobs -->
+                    <ScrollContainer VerticalExpand="True">
+                        <BoxContainer Name="UwJobList" Orientation="Vertical" />
+                    </ScrollContainer>
+                </BoxContainer>
                 <BoxContainer Orientation="Vertical" Margin="10">
                     <!-- Antags -->
                     <ScrollContainer VerticalExpand="True">

@@ -1,0 +1,149 @@
+# Nestation New City CC BY-NC 3.0
+# Afghanistan game mode: content adapted from Afgan14 (taken from Afgan14; original license applies)
+- type: startingGear
+  id: AfghanBartenderGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitShtany
+    back: ClothingBackpackSatchelLeather
+    belt: AfganSwordGold
+    shoes: ClothingShoesBootsSteel
+    neck: ClothingNeckNaplechniki
+    head: ClothingHeadHelmetAltin
+    gloves: ClothingHandsGlovesStal
+    outerClothing: ClothingOuterVestPravitel
+    suitstorage: WeaponRifleAKSamodel
+    id: CentcomIDCard
+    pocket1: RadioHandheld
+    pocket2: Torch
+  storage:
+    back:
+    - MagazineLightRifleAK
+    - MagazineLightRifleAK
+    - MagazineLightRifleAK
+    - FlippoEngravedLighter
+
+- type: startingGear
+  id: AfghanRabovladAfganec
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitShtany
+    back: ClothingBackpackSatchelLeather
+    shoes: ClothingShoesBootsCombatFilled
+    mask: ClothingMaskBalistic
+    gloves: ClothingHandsGlovesCombat
+    outerClothing: ClothingOuterVestWebMerc
+    suitstorage: WeaponSubMachineGunLuty
+    id: SalvageIDCard
+    pocket1: RadioHandheld
+    pocket2: Torch
+  storage:
+    back:
+    - BaseMagazineLuty20
+    - BaseMagazineLuty20
+    - BaseMagazineLuty20
+    - FlippoEngravedLighter
+
+- type: startingGear
+  id: AfghanChaplainAfganec
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitShtany
+    back: ClothingBackpackSatchelMedical
+    belt: BibleKoran
+    shoes: ClothingShoesBootsCombatFilled
+    head: ClothingHeadHelmetCherep
+    gloves: ClothingHandsGlovesCombat
+    id: SalvageIDCard
+    pocket1: RadioHandheld
+    pocket2: Torch
+  storage:
+    back:
+    - PaperMedic
+    - Hemostat
+    - Cautery
+    - Scalpel
+    - Saw
+    - Retractor
+    - SyringeOpium
+    - SyringeOpium
+    - SyringeOpium
+
+- type: startingGear
+  id: AfghanAfganec
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitShtany
+    belt: ClothingBeltRPC
+    shoes: ClothingShoesBootsCombatFilled
+    gloves: ClothingHandsGlovesFingerless
+    outerClothing: ClothingOuterVestWeb
+    suitstorage: WeaponSubMachineGunPM9
+    id: SalvageIDCard
+    pocket1: RadioHandheld
+    pocket2: Torch
+  storage:
+    belt:
+    - BaseMagazineMP9evil
+    - BaseMagazineMP9evil
+    - BaseMagazineMP9evil
+    - SyringeOpium
+
+- type: startingGear
+  id: AfghanAtmosphericTechnicianGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitShtany
+    belt: ClothingBeltQuiverFilled
+    back: BowImprovised
+    pocket1: SurvivalKnife
+    pocket2: Torch
+
+- type: startingGear
+  id: AfghanHeadPovstanec
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPovstan
+    back: WeaponSubMachineGunPmRak
+    eyes: ClothingEyesVision
+    shoes: ClothingShoesBootsMercFilled
+    mask: ClothingMaskBalistic
+    gloves: ClothingHandsMercGlovesCombat
+    outerClothing: ClothingOuterMantiaOrtodox
+    belt: ClothingBeltRope
+    pocket1: RadioHandheldSecurity
+    pocket2: Torch
+  storage:
+    rope:
+    - BaseMagazineLuty20
+    - BaseMagazineLuty20
+    - BaseMagazineLuty20
+    - BaseMagazineLuty20
+    - BaseMagazineLuty20
+    - PipeBomb
+    - FireBomb
+    - SyringeOpium
+    - SyringeOpium
+    - AfganGorn
+
+- type: startingGear
+  id: AfghanPovstanec
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitOrtodox
+    back: ClothingBackpackSatchelLeather
+    outerClothing: ClothingOuterOrtodoxian
+    shoes: ClothingShoesBootsSalvage
+    head: ClothingHeadHelmetPovstanec
+    gloves: ClothingHandsGlovesCombat
+    pocket1: RadioHandheldSecurity
+    pocket2: CombatKnife
+  storage:
+    back:
+    - CheapLighter
+    - Torch
+    - SyringeOpium
+
+- type: startingGear
+  id: AfghanAlchemest
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitAlchem
+    shoes: ClothingShoesBootsSandal
+    gloves: ClothingHandsGlovesFingerless
+    pocket1: Torch
+    pocket2: RadioHandheldAlchem
+    outerClothing: ClothingOuterMantia
+    back: ClothingBackpackSatchelLeather

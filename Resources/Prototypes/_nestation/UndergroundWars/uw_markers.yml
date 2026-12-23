@@ -1,0 +1,58 @@
+# Nestation New City CC BY-NC 3.0
+- type: entity
+  id: UwSpawnMarkerBase
+  abstract: true
+  placement:
+    mode: AlignTileAny
+  components:
+  - type: Transform
+    anchored: true
+  - type: Marker
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/markers.rsi
+    drawdepth: Overlays
+  - type: UwSpawnMarker
+
+- type: entity
+  parent: UwSpawnMarkerBase
+  id: UwSpawnDeep
+  name: спавн глубинных
+  description: Старт раунда и возрождение глубинных.
+  components:
+  - type: Sprite
+    state: deep
+  - type: UwSpawnMarker
+    kind: DeepStart
+
+- type: entity
+  parent: UwSpawnMarkerBase
+  id: UwSpawnSurface
+  name: спавн поверхностных
+  description: Старт раунда и возрождение поверхностных.
+  components:
+  - type: Sprite
+    state: surface
+  - type: UwSpawnMarker
+    kind: SurfaceStart
+
+- type: entity
+  parent: UwSpawnMarkerBase
+  id: UwSpawnCapturedA
+  name: спавн захватчиков (A)
+  description: Возрождение фракции, закрепившей точки. Один маркер на точке A.
+  components:
+  - type: Sprite
+    state: captured_a
+  - type: UwSpawnMarker
+    kind: Captured
+
+- type: entity
+  parent: UwSpawnMarkerBase
+  id: UwSpawnCapturedB
+  name: спавн захватчиков (B)
+  description: Возрождение фракции, закрепившей точки. Один маркер на точке B.
+  components:
+  - type: Sprite
+    state: captured_b
+  - type: UwSpawnMarker
+    kind: Captured

@@ -1,6 +1,15 @@
 # Nestation New City CC BY-NC 3.0
 # Content adapted from Afgan14 (taken from Afgan14; original license applies)
 - type: soundCollection
+  id: AfganCombatMusic
+  files:
+    - /Audio/_Nestation/Afghanistan/Misc/CombatMode/combat.ogg
+    - /Audio/_Nestation/Afghanistan/Misc/CombatMode/hotplates.ogg
+    - /Audio/_Nestation/Afghanistan/Misc/CombatMode/battle.ogg
+    - /Audio/_Nestation/Afghanistan/Misc/CombatMode/boiny.ogg
+    - /Audio/_Nestation/Afghanistan/Misc/CombatMode/utroba.ogg
+
+- type: soundCollection
   id: Boombox
   files:
     - /Audio/_Nestation/Afghanistan/Music/fire.ogg
@@ -45,6 +54,12 @@
   id: Gorn
   files:
     - /Audio/_Nestation/Afghanistan/Gorn/gorn.ogg
+
+- type: soundCollection
+  id: GornOld
+  files:
+    - /Audio/_Nestation/Afghanistan/Gorn/allah_pidoras.ogg
+    - /Audio/_Nestation/Afghanistan/Gorn/allaha_pidorasa.ogg
 
 - type: soundCollection
   id: MaleAgony

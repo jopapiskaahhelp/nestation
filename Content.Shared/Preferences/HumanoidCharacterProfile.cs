@@ -1,4 +1,5 @@
 using Content.Shared._Nestation.Afghanistan;
+using Content.Shared._Nestation.UndergroundWars;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -172,12 +173,22 @@ namespace Content.Shared.Preferences
             // Nestation: one high priority job per group (Afghanistan jobs and all other jobs)
             var hasHighPrority = false;
             var hasHighProrityAfghan = false;
+            var hasHighProrityUw = false;
             foreach (var (key, value) in _jobPriorities)
             {
                 if (value == JobPriority.Never)
                     _jobPriorities.Remove(key);
                 else if (value != JobPriority.High)
                     continue;
+
+                if (UwJobs.IsUwJob(key.Id))
+                {
+                    if (hasHighProrityUw)
+                        _jobPriorities[key] = JobPriority.Medium;
+
+                    hasHighProrityUw = true;
+                    continue;
+                }
 
                 if (AfghanistanJobs.IsAfghanJob(key.Id))
                 {
@@ -482,6 +493,7 @@ namespace Content.Shared.Preferences
             // Nestation: one high priority job per group (Afghanistan jobs and all other jobs)
             var hasHighPrority = false;
             var hasHighProrityAfghan = false;
+            var hasHighProrityUw = false;
 
             foreach (var (key, value) in dictionary)
             {
@@ -489,6 +501,15 @@ namespace Content.Shared.Preferences
                     dictionary.Remove(key);
                 else if (value != JobPriority.High)
                     continue;
+
+                if (UwJobs.IsUwJob(key.Id))
+                {
+                    if (hasHighProrityUw)
+                        dictionary[key] = JobPriority.Medium;
+
+                    hasHighProrityUw = true;
+                    continue;
+                }
 
                 if (AfghanistanJobs.IsAfghanJob(key.Id))
                 {
@@ -545,11 +566,11 @@ namespace Content.Shared.Preferences
             }
             else if (priority == JobPriority.High)
             {
-                // There can only ever be one high priority job (per group: Afghanistan jobs / all other jobs).
-                var afghan = AfghanistanJobs.IsAfghanJob(jobId.Id);
+                // There can only ever be one high priority job (per group: Afghanistan jobs / Underground Wars jobs / all other jobs).
+                var group = Content.Shared._Nestation.NestationJobGroups.OfJob(jobId.Id);
                 foreach (var (job, value) in dictionary)
                 {
-                    if (value == JobPriority.High && AfghanistanJobs.IsAfghanJob(job.Id) == afghan)
+                    if (value == JobPriority.High && Content.Shared._Nestation.NestationJobGroups.OfJob(job.Id) == group)
                         dictionary[job] = JobPriority.Medium;
                 }
 

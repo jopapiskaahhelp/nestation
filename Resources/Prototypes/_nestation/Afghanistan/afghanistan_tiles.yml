@@ -76,6 +76,48 @@
   indestructible: true
 
 - type: tile
+  id: FloorAfganDirt
+  name: грязище
+  sprite: /Textures/_nestation/Afghanistan/Tiles/dirt.png
+  variants: 1
+  placementVariants:
+  - 0.75
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepAfganSand
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: FloorAfganGrass
+  name: травка
+  sprite: /Textures/_nestation/Afghanistan/Tiles/grass.png
+  variants: 1
+  placementVariants:
+  - 0.75
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepAfganSand
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: FloorAfganMud
+  name: грязь
+  sprite: /Textures/_nestation/Afghanistan/Tiles/mud.png
+  variants: 1
+  placementVariants:
+  - 0.75
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepAfganSand
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
   id: FloorAfganRed
   name: кровавый песок
   sprite: /Textures/_nestation/Afghanistan/Tiles/red.png
@@ -109,6 +151,20 @@
   isSubfloor: true
   footstepSounds:
     collection: FootstepAfganMetall
+  heatCapacity: 10000
+  weather: false
+  indestructible: true
+
+- type: tile
+  id: FloorAfganStoner
+  name: каменный пол
+  sprite: /Textures/_nestation/Afghanistan/Tiles/stoner.png
+  variants: 1
+  placementVariants:
+  - 0.75
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
   heatCapacity: 10000
   weather: false
   indestructible: true

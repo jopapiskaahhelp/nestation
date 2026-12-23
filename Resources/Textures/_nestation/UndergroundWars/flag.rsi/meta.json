@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-3.0",
+  "copyright": "Nestation New City",
+  "size": {
+    "x": 96,
+    "y": 96
+  },
+  "states": [
+    {
+      "name": "pole"
+    },
+    {
+      "name": "cloth"
+    }
+  ]
+}

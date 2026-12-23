@@ -11,6 +11,16 @@
   objectType: Item
 
 - type: construction
+  name: Пластырь
+  id: ChemPatchCraft
+  graph: ChemPatchCraftGraph
+  startNode: start
+  targetNode: final
+  category: construction-category-afgan
+  objectType: Item
+  description: Пластырь.
+
+- type: construction
   name: clockwork grille
   id: ClockGrille
   graph: ClockGrille
@@ -24,6 +34,36 @@
   objectType: Structure
   placementMode: SnapgridCenter
   canRotate: false
+
+- type: construction
+  name: Самодельный бур
+  id: DrillHandmade
+  graph: DrillHandmadeGraph
+  startNode: start
+  targetNode: drillhandmade
+  category: construction-category-afgan
+  description: Грубый самодельный бур, собранный из металлолома. Медленный, но работает.
+  objectType: Structure
+
+- type: construction
+  name: Светило
+  id: Fireholder
+  graph: FireholderGraph
+  startNode: start
+  targetNode: fireholder
+  category: construction-category-afgan
+  description: real fireholder.
+  objectType: Structure
+
+- type: construction
+  name: Кустарный впрыскиватель
+  id: HypospraycraftAFGAN
+  graph: hypoGraph
+  startNode: start
+  targetNode: hypo
+  category: construction-category-afgan
+  description: Самодельный впрыскиватель
+  objectType: Item
 
 - type: construction
   name: ПП "Люти"
@@ -53,6 +93,16 @@
   targetNode: mattress
   category: construction-category-afgan
   description: real mattress.
+  objectType: Structure
+
+- type: construction
+  name: Печка
+  id: Pechka
+  graph: PechkaGraph
+  startNode: start
+  targetNode: pechka
+  category: construction-category-afgan
+  description: Самодельная печка для переработки руд. Работает без электричества.
   objectType: Structure
 
 - type: construction
@@ -183,6 +233,26 @@
   targetNode: tarash
   category: construction-category-afgan
   description: real Tarashnikov.
+  objectType: Item
+
+- type: construction
+  name: сюрикен из говна
+  id: ShitShurikenCraft
+  graph: ShitShurikenGraph
+  startNode: start
+  targetNode: shuriken
+  category: construction-category-afgan
+  description: Вонючие. Можно метать.
+  objectType: Item
+
+- type: construction
+  name: Шприцемёт
+  id: Syringe
+  graph: SyringeGraph
+  startNode: start
+  targetNode: syringe
+  category: construction-category-afgan
+  description: real syringegun.
   objectType: Item
 
 - type: construction
@@ -343,6 +413,19 @@
       entity: AfganWeaponPipeSniper
 
 - type: constructionGraph
+  id: ChemPatchCraftGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: final
+      steps:
+      - material: Cloth
+        amount: 5
+        doAfter: 10
+  - node: final
+
+- type: constructionGraph
   id: ClockGrille
   start: start
   graph:
@@ -402,6 +485,109 @@
               doAfter: 5
     - node: coat
       entity: ClothingOuterAfganCoat
+
+- type: constructionGraph
+  id: DrillHandmadeGraph
+  start: start
+  graph:
+    # ── Сборка ────────────────────────────────────────────────────────────
+    - node: start
+      edges:
+        - to: drillframe
+          steps:
+            - material: Steel
+              amount: 15
+              doAfter: 8
+
+    - node: drillframe
+      entity: DrillHandmadeFrame
+      edges:
+        - to: drillhandmade
+          steps:
+            - tool: Cutting
+              doAfter: 4
+            - material: WoodPlank
+              amount: 15
+              doAfter: 6
+            - tool: Anchoring
+              doAfter: 4
+            - material: WoodPlank
+              amount: 15
+              doAfter: 6
+            - tool: Anchoring
+              doAfter: 4
+            - material: Steel
+              amount: 15
+              doAfter: 6
+            - tool: Screwing
+              doAfter: 5
+
+    # ── Готовый бур ───────────────────────────────────────────────────────
+    - node: drillhandmade
+      edges:
+        # Отвёртка → каркас + 15 стали
+        - to: drillframe_dis1
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 15
+          steps:
+            - tool: Screwing
+              doAfter: 5
+
+    # ── Разборка шаг 1: каркас, лом → 15 дерева ──────────────────────────
+    - node: drillframe_dis1
+      entity: DrillHandmadeFrame
+      edges:
+        - to: drillframe_dis2
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 15
+          steps:
+            - tool: Prying
+              doAfter: 5
+
+    # ── Разборка шаг 2: каркас, лом → 15 дерева ──────────────────────────
+    - node: drillframe_dis2
+      entity: DrillHandmadeFrame
+      edges:
+        - to: drillframe_dis3
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 15
+          steps:
+            - tool: Prying
+              doAfter: 5
+
+    # ── Разборка шаг 3: каркас, ключ → 15 стали, удалить ─────────────────
+    - node: drillframe_dis3
+      entity: DrillHandmadeFrame
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 15
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Anchoring
+              doAfter: 5
+
+- type: constructionGraph
+  id: FireholderGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: fireholder
+          steps:
+            - material: WoodPlank
+              amount: 5
+              doAfter: 8
+    - node: fireholder
+      entity: AfganFireholder
 
 - type: constructionGraph
   id: LutyGraph
@@ -507,6 +693,75 @@
       entity: Mattress
 
 - type: constructionGraph
+  id: PechkaGraph
+  start: start
+  graph:
+    # ── Сборка ────────────────────────────────────────────────────────────
+    # Шаг 1: 30 стали → каркас печки
+    - node: start
+      edges:
+        - to: pechkaframe
+          steps:
+            - material: Steel
+              amount: 30
+              doAfter: 10
+
+    # Шаг 2: каркас + гаечный ключ + отвёртка + 15 дерева → печка
+    - node: pechkaframe
+      entity: PechkaFrame
+      edges:
+        - to: pechka
+          steps:
+            - tool: Anchoring
+              doAfter: 4
+            - tool: Screwing
+              doAfter: 4
+            - material: WoodPlank
+              amount: 15
+              doAfter: 6
+
+    # ── Готовая печка ─────────────────────────────────────────────────────
+    - node: pechka
+      entity: Pechka
+      edges:
+        # Отвёртка → каркас + 15 дерева
+        - to: pechka_dis1
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 15
+          steps:
+            - tool: Screwing
+              doAfter: 5
+
+    # ── Разборка шаг 1: каркас, гаечный ключ → каркас без дерева ─────────
+    - node: pechka_dis1
+      entity: PechkaFrame
+      edges:
+        - to: pechka_dis2
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 15
+          steps:
+            - tool: Anchoring
+              doAfter: 5
+
+    # ── Разборка шаг 2: каркас, гаечный ключ → ещё 15 стали, удалить ─────
+    - node: pechka_dis2
+      entity: PechkaFrame
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 15
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Anchoring
+              doAfter: 5
+
+- type: constructionGraph
   id: PipeGraph
   start: start
   graph:
@@ -556,6 +811,30 @@
               doAfter: 10
     - node: plasma
       entity: ClothingOuterVestPlasma
+
+- type: constructionGraph
+  id: ShitShurikenGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: shuriken
+          steps:
+            - tag: Raw
+              icon:
+                sprite: _nestation/Afghanistan/Objects/shit.rsi
+                state: icon
+              name: какашка
+
+            - tag: Raw
+              icon:
+                sprite: _nestation/Afghanistan/Objects/shit.rsi
+                state: icon
+              name: какашка
+              doAfter: 5
+
+    - node: shuriken
+      entity: ShitShuriken
 
 - type: constructionGraph
   id: SksGraph
@@ -608,6 +887,39 @@
       entity: AfganSword
 
 - type: constructionGraph
+  id: SyringeGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: syringe
+          steps:
+            - tag: Gayki
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash3.rsi
+                state: icon
+              name: гайки
+            - tag: ModularReceiver
+              icon:
+                sprite: Objects/Misc/modular_receiver.rsi
+                state: icon
+              name: модульный ресивер
+            - tag: DetaliMP9Evil
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Components/detali.rsi
+                state: icon
+              name: детали ПП
+            - tag: Izolenta
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash5.rsi
+                state: icon
+              name: изолента
+            - material: Steel
+              amount: 15
+              doAfter: 10
+    - node: syringe
+
+- type: constructionGraph
   id: TarashGraph
   start: start
   graph:
@@ -656,6 +968,63 @@
               doAfter: 10
     - node: work
       entity: WorkBench
+
+- type: constructionGraph
+  id: hypoGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: hypo
+          steps:
+            - tag: hypocomponenttag
+              icon:
+                sprite: _nestation/Afghanistan/Objects/hipoAFGAN.rsi
+                state: icon
+              name: Каркас гипоспрея
+            - tag: hypocomponenttag2
+              icon:
+                sprite: _nestation/Afghanistan/Objects/hipoAFGAN.rsi
+                state: icon2
+              name: Балон сжатого воздуха
+            - tag: Syringe
+              icon:
+                sprite: Objects/Specific/Chemistry/syringe.rsi
+                state: syringe_base0
+              name: шприц
+            - tag: Izolenta
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Trash/trash5.rsi
+                state: icon
+              name: изолента
+              doAfter: 10
+
+    - node: hypo
+      entity: HyposprayAFGAN
+
+- type: constructionGraph
+  id: hypoalcGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: hypoalc
+          steps:
+            - tag: Materia
+              icon:
+                sprite: _nestation/Afghanistan/Objects/Alchemestry/materia.rsi
+                state: icon
+              name: материя
+
+            - tag: HyposprayA
+              icon:
+                sprite: Objects/Specific/Medical/hypospray.rsi
+                state: hypo
+              name: впрыскиватель
+              doAfter: 10
+
+    - node: hypoalc
+      entity: HyposprayalcAFGAN
 
 - type: latheCategory
   id: Armor
@@ -1017,6 +1386,20 @@
   completetime: 5
   materials:
     Plastic: 200
+
+- type: latheRecipePack
+  id: AfghanPackPechka
+  recipes:
+  - SheetSteel30
+  - SheetGlass30
+  - SheetRGlass30
+  - SheetPlasma30
+  - SheetPGlass30
+  - SheetRPGlass30
+  - SheetUranium30
+  - IngotGold30
+  - IngotSilver30
+  - MaterialBananium10
 
 - type: latheRecipePack
   id: AfghanPackWorkBench

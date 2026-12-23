@@ -1,0 +1,38 @@
+# Nestation New City CC BY-NC 3.0
+- type: entity
+  id: UwFlag
+  name: флаг
+  description: Нажмите E рядом с флагом, чтобы поднять или спустить его.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/flag.rsi
+    drawdepth: Mobs
+    offset: 0,1
+    layers:
+    - state: pole
+      map: [ "enum.UwFlagLayers.Pole" ]
+    - state: cloth
+      map: [ "enum.UwFlagLayers.Cloth" ]
+  - type: UwFlag
+
+- type: entity
+  parent: UwFlag
+  id: UwFlagA
+  name: флаг А
+  components:
+  - type: UwFlag
+    point: A
+
+- type: entity
+  parent: UwFlag
+  id: UwFlagB
+  name: флаг B
+  components:
+  - type: UwFlag
+    point: B

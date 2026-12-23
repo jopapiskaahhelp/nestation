@@ -1,0 +1,22 @@
+# Nestation New City CC BY-NC 3.0
+- type: gameMap
+  id: UndergroundWars
+  mapName: Underground Wars
+  mapPath: /Maps/UndergroundWars.yml
+  minPlayers: 0
+  stations:
+    UndergroundWars:
+      stationProto: StandardNanotrasenStation
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: Underground Wars
+      - type: StationJobs
+        availableJobs:
+          UwDeepEngineer: [ -1, -1 ]
+          UwDeepMiner: [ -1, -1 ]
+          UwDeepMedic: [ -1, -1 ]
+          UwDeepLegionnaire: [ -1, -1 ]
+          UwSurfaceEngineer: [ -1, -1 ]
+          UwSurfaceMiner: [ -1, -1 ]
+          UwSurfaceMedic: [ -1, -1 ]
+          UwSurfaceLegionnaire: [ -1, -1 ]

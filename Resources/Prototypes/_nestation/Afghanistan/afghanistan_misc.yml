@@ -1,6 +1,46 @@
 # Nestation New City CC BY-NC 3.0
 # Content adapted from Afgan14 (taken from Afgan14; original license applies)
 - type: entity
+  name: гранат
+  parent: BaseStructure
+  id: AfganGranat
+  suffix: Афганистан
+  description: Ростущий из земли плод фрукта.
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Structures/Mushrooms/granat.rsi
+      state: structure
+    - type: Transform
+      anchored: true
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: 0.2
+    - type: InteractionOutline
+    - type: Gatherable
+      toolWhitelist:
+        components:
+          - Hands
+      loot:
+        All: !type:GroupSelector
+          children:
+          - id: FoodAfganGranat
+    - type: Damageable
+      damageContainer: Inorganic
+      damageModifierSet: Wood
+    - type: Destructible
+      thresholds:
+        - trigger:
+            !type:DamageTrigger
+            damage: 150
+          behaviors:
+            - !type:DoActsBehavior
+
+- type: entity
   name: яйцо свинолюда
   description: Свинолюди размножаются путем откладывания яиц, но иногда они хранят в них странную хуйню.
   id: AfganSvinoEgg
@@ -310,6 +350,36 @@
     - id: ArrowRegular
 
 - type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyAfgan
+  name: афганская ключ
+  description: Для прослушки афганской частоты.
+  components:
+    - type: EncryptionKey
+      channels:
+        - AfganChat
+      defaultChannel: AfganChat
+    - type: Sprite
+      layers:
+        - state: crypt_rusted
+        - state: pirate_label
+
+- type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyOrtodox
+  name: ортодоксальный ключ
+  description: Для прослушки ортодоксальной частоты.
+  components:
+    - type: EncryptionKey
+      channels:
+        - OrtodoxChat
+      defaultChannel: OrtodoxChat
+    - type: Sprite
+      layers:
+        - state: crypt_rusted
+        - state: pirate_label
+
+- type: entity
   parent: EpaulBase
   id: EpaulAdmiral
   name: погоны адмирала
@@ -422,6 +492,62 @@
   components:
   - type: Sprite
     state: rocksolid03
+
+- type: entity
+  parent: BaseTree
+  id: FloraTree01
+  name: tree
+  components:
+  - type: Sprite
+    state: tree01
+
+- type: entity
+  parent: BaseTree
+  id: FloraTree02
+  name: tree
+  components:
+  - type: Sprite
+    state: tree02
+
+- type: entity
+  parent: BaseTree
+  id: FloraTree05
+  name: tree
+  components:
+  - type: Sprite
+    state: tree05
+
+- type: entity
+  parent: BaseTree
+  id: FloraTree06
+  name: tree
+  components:
+  - type: Sprite
+    state: tree06
+
+- type: entity
+  parent: BaseTreeLarge
+  id: FloraTreeLarge01
+  name: large tree
+  components:
+  - type: Sprite
+    state: treelarge01
+
+- type: entity
+  parent: BaseTreeLarge
+  id: FloraTreeLarge02
+  name: large tree
+  components:
+  - type: Sprite
+    state: treelarge02
+
+- type: entity
+  parent: BaseTreeLarge
+  id: FloraTreeLarge06
+  name: large tree
+  components:
+  - type: Sprite
+    state: treelarge06
 
 - type: entity
   name: гранат
@@ -542,13 +668,45 @@
     - Mushroom
 
 - type: entity
+  name: Hawaiian kebab
+  parent: FoodSkewerBase
+  id: FoodMeatHawaiianKebab
+  description: A delicious kebab made of pineapple, ham and green peppers.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Imported/Objects/Consumable/Food/skewer.rsi
+    layers:
+      - state: skewer
+      - state: skewer-meat-alpha1
+        color: yellow
+      - state: skewer-meat-alpha2
+        color: brown
+      - state: skewer-meat-alpha3
+        color: green
+      - state: skewer-meat-alpha4
+        color: brown
+  - type: Tag
+    tags:
+    - Meat
+    - Fruit
+
+- type: entity
+  name: human kebab
+  parent: FoodMeatKebab
+  id: FoodMeatHumanKebab
+  description: Human meat. On a stick!
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Imported/Objects/Consumable/Food/skewer.rsi
+
+- type: entity
   name: meat kebab
   parent: FoodSkewerBase
   id: FoodMeatKebab
   description: Delicious meat, on a stick.
   components:
   - type: Sprite
-    sprite: _nestation/Afghanistan/Objects/Consumable/Food/skewer.rsi
+    sprite: _nestation/Afghanistan/Imported/Objects/Consumable/Food/skewer.rsi
     layers:
       - state: skewer
       - state: skewer-meat1
@@ -560,13 +718,44 @@
     - Meat
 
 - type: entity
+  name: lizard-tail kebab
+  parent: FoodMeatKebab
+  id: FoodMeatLizardtailKebab
+  description: Severed lizard tail on a stick.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Imported/Objects/Consumable/Food/skewer.rsi
+    layers:
+      - state: skewer
+      - state: skewer-tail1
+
+- type: entity
+  name: rat kebab
+  parent: FoodMeatKebab
+  id: FoodMeatRatKebab
+  description: Not so delicious rat meat, on a stick.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Imported/Objects/Consumable/Food/skewer.rsi
+    layers:
+      - state: skewer
+      - state: skewer-rat1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: Vitamin
+        Quantity: 2
+
+- type: entity
   name: double rat kebab
   parent: FoodMeatKebab
   id: FoodMeatRatdoubleKebab
   description: A double serving of not so delicious rat meat, on a stick.
   components:
   - type: Sprite
-    sprite: _nestation/Afghanistan/Objects/Consumable/Food/skewer.rsi
+    sprite: _nestation/Afghanistan/Imported/Objects/Consumable/Food/skewer.rsi
     layers:
       - state: skewer
       - state: skewer-rat1
@@ -578,6 +767,24 @@
         Quantity: 12
       - ReagentId: Vitamin
         Quantity: 6
+
+- type: entity
+  name: snake kebab
+  parent: FoodSkewerBase
+  id: FoodMeatSnakeKebab
+  description: Snake meat on a stick. It's a little tough.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Imported/Objects/Consumable/Food/skewer.rsi
+    layers:
+      - state: skewer
+      - state: skewer-snake1
+      - state: skewer-snake2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 12
 
 - type: entity
   parent: FoodInjectableBase
@@ -623,6 +830,221 @@
   components:
   - type: Sprite
     sprite: _nestation/Afghanistan/Objects/stew.rsi
+
+- type: entity
+  name: лужа
+  id: Footstep
+  save: false
+  description: здесь что-то было
+  components:
+    - type: Clickable
+    - type: FootstepModifier
+      footstepSoundCollection:
+        collection: FootstepWater
+        params:
+          volume: 3
+    - type: Transform
+      noRot: false
+    - type: Sprite
+      drawdepth: FloorObjects
+      color: "#FFFFFF80"
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        slipFixture:
+          shape:
+            !type:PhysShapeAabb
+            bounds: "-0.4,-0.4,0.4,0.4"
+          mask:
+            - ItemMask
+          layer:
+            - SlipLayer
+          hard: false
+    - type: Puddle
+      solution: step
+    - type: Appearance
+
+- type: entity
+  name: гриб
+  parent: BaseStructure
+  id: GribBlevun
+  suffix: Афганистан, blebun
+  description: попробуешь на вкус?
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Structures/Mushrooms/blevun.rsi
+      state: structure
+    - type: Transform
+      anchored: true
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: 0.2
+    - type: InteractionOutline
+    - type: Gatherable
+      toolWhitelist:
+        components:
+          - Hands
+      loot:
+        All: !type:GroupSelector
+          children:
+          - id: FoodGribBlevun
+    - type: Damageable
+      damageContainer: Inorganic
+      damageModifierSet: Wood
+    - type: Destructible
+      thresholds:
+        - trigger:
+            !type:DamageTrigger
+            damage: 150
+          behaviors:
+            - !type:DoActsBehavior
+
+- type: entity
+  name: гриб
+  parent: BaseStructure
+  id: GribHeal
+  suffix: Афганистан, heal
+  description: попробуешь на вкус?
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Structures/Mushrooms/heal.rsi
+      state: structure
+    - type: Transform
+      anchored: true
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: 0.2
+    - type: InteractionOutline
+    - type: Gatherable
+      toolWhitelist:
+        components:
+          - Hands
+      loot:
+        All: !type:GroupSelector
+          children:
+          - id: FoodGribHeal
+    - type: Damageable
+      damageContainer: Inorganic
+      damageModifierSet: Wood
+    - type: Destructible
+      thresholds:
+        - trigger:
+            !type:DamageTrigger
+            damage: 150
+          behaviors:
+            - !type:DoActsBehavior
+
+- type: entity
+  name: гриб
+  parent: BaseStructure
+  id: GribNarco
+  suffix: Афганистан, narco
+  description: попробуешь на вкус?
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Structures/Mushrooms/narco.rsi
+      state: structure
+    - type: Transform
+      anchored: true
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: 0.2
+    - type: InteractionOutline
+    - type: Gatherable
+      toolWhitelist:
+        components:
+          - Hands
+      loot:
+        All: !type:GroupSelector
+          children:
+          - id: FoodGribNarco
+    - type: Damageable
+      damageContainer: Inorganic
+      damageModifierSet: Wood
+    - type: Destructible
+      thresholds:
+        - trigger:
+            !type:DamageTrigger
+            damage: 150
+          behaviors:
+            - !type:DoActsBehavior
+
+- type: entity
+  name: кустарный впрыскиватель
+  suffix: Афганистан
+  parent: BaseItem
+  description: Модифицированый шприц, использует для впрыска реагентов сжатый воздух.
+  id: HyposprayAFGAN
+  components:
+  - type: Tag
+    tags:
+      - HyposprayA
+  - type: Construction
+    graph: hypoGraph
+    node: hypo
+  - type: Sprite
+    sprite: Objects/Specific/Medical/hypospray.rsi
+    state: hypo
+  - type: Item
+    sprite: Objects/Specific/Medical/hypospray.rsi
+  - type: Solution
+    solution:
+      maxVol: 10
+  - type: RefillableSolution
+    solution: hypospray
+  - type: ExaminableSolution
+    solution: hypospray
+  - type: UseDelay
+    delay: 4
+  - type: StaticPrice
+    price: 750
+
+- type: entity
+  name: алхимический впрыскиватель
+  parent: BaseItem
+  suffix: Афганистан
+  description: В этом впрыскивателе сжатый воздух берется из материи.
+  id: HyposprayalcAFGAN
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Imported/Objects/Specific/Medical/hypospray.rsi
+    state: hypoalc
+  - type: Item
+    sprite: _nestation/Afghanistan/Imported/Objects/Specific/Medical/hypospray.rsi
+  - type: Solution
+    solution:
+      maxVol: 15
+  - type: RefillableSolution
+    solution: hypospray
+  - type: ExaminableSolution
+    solution: hypospray
+  - type: UseDelay
+    delay: 2
+  - type: StaticPrice
+    price: 750
+  - type: Construction
+    graph: hypoalcGraph
+    node: hypoalc
+  - type: PointLight
+    radius: 1.5
+    energy: 2
+    color: "#AFEEEE"
 
 - type: entity
   parent: BasePacifiedZone
@@ -707,6 +1129,37 @@
       - Plastina
 
 - type: entity
+  id: PuddleSemen
+  name: лужа
+  parent: PuddleTemporary
+  suffix: семя
+  components:
+  - type: Solution
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: Semen
+        Quantity: 5
+
+- type: entity
+  name: рация алхимика
+  description: Рация для торговых переговоров по всем каналам.
+  parent: RadioHandheld
+  id: RadioHandheldAlchem
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/alchemhandy.rsi
+  - type: Item
+    sprite: _nestation/Afghanistan/Objects/alchemhandy.rsi
+    heldPrefix: walkietalkie
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyOrtodox
+      - EncryptionKeyAfgan
+
+- type: entity
   name: рация
   description: Обычная рация без излишков.
   parent: RadioHandheld
@@ -721,6 +1174,17 @@
     containers:
       key_slots:
       - EncryptionKeyCommon
+
+- type: entity
+  id: RandomHumanoidSpawnerLightWarrior
+  name: спавнер солдат святой нации
+  suffix: Афганистан
+  components:
+    - type: Sprite
+      sprite: _nestation/Afghanistan/Clothing/Neck/light.rsi
+      state: icon
+    - type: RandomHumanoidSpawner
+      settings: LightWarrior
 
 - type: entity
   parent: SeedBase
@@ -751,6 +1215,30 @@
     - type: Seed
     - type: Sprite
       sprite: _nestation/Afghanistan/Objects/seeds.rsi
+
+- type: entity
+  parent: BaseItem
+  id: ShitShuriken
+  name: Сюрикен из говна
+  suffix: Афганистан
+  description: Оно воняет.
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/govnosuriken.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: CreamPie
+  - type: Tag
+    tags:
+    - Kakashka
+  - type: Construction
+    graph: ShitShurikenGraph
+    node: shuriken
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 1
 
 - type: entity
   name: шприц лария
@@ -805,6 +1293,24 @@
       collection: MetalThud
 
 - type: entity
+  id: Trash10
+  parent: BaseItem
+  name: камень
+  description: просто... камень...
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash10.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: LandAtCursor
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 9
+
+- type: entity
   id: Trash11
   parent: BaseItem
   name: гнилое бревно
@@ -816,6 +1322,19 @@
     state: icon
   - type: Item
     size: Tiny
+
+- type: entity
+  id: Trash2
+  parent: BaseItem
+  name: кусок древесины
+  description: мусор.
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/Trash/trash2.rsi
+    state: icon
+  - type: Item
+    size: Normal
 
 - type: entity
   id: Trash3

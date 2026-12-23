@@ -243,6 +243,31 @@
   - Zombie
   - Oblez
 
+- type: radioChannel
+  id: AfganChat
+  name: Афган
+  keycode: 'а' # афган
+  frequency: 1488
+  color: "#A52A2A"
+
+- type: radioChannel
+  id: OrtodoxChat
+  name: Орден Ортодоксов
+  keycode: 'в' # афган
+  frequency: 5252
+  color: "#DAA520"
+
+- type: randomHumanoidSettings
+  id: LightWarrior
+  parent: EventHumanoid
+  randomizeName: false
+  speciesBlacklist: ['Diona']
+  components:
+    - type: GhostRole
+      name: воин Святой Нации
+      description: ПО СВОИМ НЕ ХУЯРИТЬ
+      rules: ПО СВОИМ НЕ ХУЯРИТЬ
+
 - type: randomHumanoidSettings
   id: Rab
   parent: EventHumanoid
@@ -253,8 +278,6 @@
       name: раб
       description: выкопайте себе свободу
       rules: подчиняйтесь рабовладельцу. Осуществлять попытки побега можно (даже нужно)
-    - type: Loadout
-      prototypes: [ RabGear ]
 
 - type: speechSounds
   id: GoatGOD
@@ -309,33 +332,3 @@
   name: chat-speech-verb-name-pigwar
   speechVerbStrings:
   - chat-speech-verb-pigwar-strong
-
-- type: statusEffect
-  id: ForcedSleep #I.e., they will not wake on damage or similar
-
-- type: statusEffect
-  id: KnockedDown
-  alert: Stun
-
-- type: statusEffect
-  id: SeeingRainbows
-
-- type: statusEffect
-  id: StaminaModifier
-
-- type: statusEffect
-  id: TemporaryBlindness
-
-- type: statusIcon
-  id: JobIcon
-  abstract: true
-  priority: 1
-  locationPreference: Left # Corvax-TypingIndicator
-  isShaded: true
-
-- type: statusIcon
-  parent: JobIcon
-  id: JobIconMedicalDoctor
-  icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
-    state: MedicalDoctor

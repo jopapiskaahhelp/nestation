@@ -19,7 +19,7 @@
   id: Bronik
 
 - type: Tag
-  id: CarpetBlack
+  id: BronikUkrep
 
 - type: Tag
   id: Cartridge7_62
@@ -37,6 +37,9 @@
   id: DetaliMP9Evil
 
 - type: Tag
+  id: Essence
+
+- type: Tag
   id: Gayki
 
 - type: Tag
@@ -46,10 +49,19 @@
   id: HalyabGuts
 
 - type: Tag
+  id: HyposprayA
+
+- type: Tag
   id: Izolenta
 
 - type: Tag
   id: Jelezaka
+
+- type: Tag
+  id: Kakashka
+
+- type: Tag
+  id: Katana
 
 - type: Tag
   id: KropusLuty
@@ -76,7 +88,16 @@
   id: MateriaG
 
 - type: Tag
+  id: MateriaL
+
+- type: Tag
+  id: MateriaM
+
+- type: Tag
   id: Naplechniki
+
+- type: Tag
+  id: Needle
 
 - type: Tag
   id: PNVcarcas
@@ -107,6 +128,9 @@
 
 - type: Tag
   id: ShellBiboks
+
+- type: Tag
+  id: Shovel
 
 - type: Tag
   id: SteelBoots

@@ -88,5 +88,6 @@ reagent-physical-desc-opium = ЕБАНУТОЕ
 reagent-physical-desc-reliver = зомбефецирующе
 reagent-physical-desc-strong-materit = загадочное, светящееся
 store-currency-display-bib = БИБ
+store-currency-display-essence = эссенция
 store-currency-display-faith = вера
 store-currency-display-organic = органика

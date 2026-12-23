@@ -8,6 +8,13 @@
   canWithdraw: true
 
 - type: currency
+  id: Essence
+  displayName: store-currency-display-essence
+  cash:
+    1: Essence
+  canWithdraw: true
+
+- type: currency
   id: Faith
   displayName: store-currency-display-faith
   cash:
@@ -136,6 +143,165 @@
     Bib: 15
   categories:
   - TorgomatArmor
+
+- type: listing
+  id: FaithBlink
+  name: изучить заклинание
+  description: Рывок
+  productAction: ActionBlink
+  cost:
+    Faith: 8
+  categories:
+  - MonumentZaklinania
+
+- type: listing
+  id: FaithCharge
+  name: изучить заклинание
+  description: Перезарядка (Для посоха эссенции)
+  productAction: ActionChargeSpell
+  cost:
+    Faith: 2
+  categories:
+  - MonumentZaklinania
+
+- type: listing
+  id: FaithDress
+  name: святое одеяние
+  description: Освещенное лично Иисусом.
+  productEntity: ClothingOuterOrtodoxian
+  cost:
+    Faith: 3
+  categories:
+  - MonumentDress
+
+- type: listing
+  id: FaithDressOrtodox
+  name: святая роба
+  description: Освещенное лично Иисусом.
+  productEntity: ClothingOuterMantiaOrtodox
+  cost:
+    Faith: 8
+  categories:
+  - MonumentDress
+
+- type: listing
+  id: FaithEnergyBall
+  name: изучить заклинание
+  description: Шаровая эссенция
+  productAction: ActionEnergyBall
+  cost:
+    Faith: 12
+  categories:
+  - MonumentZaklinania
+
+- type: listing
+  id: FaithFireball
+  name: изучить заклинание
+  description: Фаерболл
+  productAction: ActionFireball
+  cost:
+    Faith: 20
+  categories:
+  - MonumentZaklinania
+
+- type: listing
+  id: FaithHolyStamp
+  name: священная печать
+  description: Усиливает оружие ближнего боя.
+  productEntity: AfganHolyStamp
+  cost:
+    Faith: 18
+  categories:
+  - MonumentZaklinania
+
+- type: listing
+  id: FaithKnock
+  name: изучить заклинание
+  description: Стук
+  productAction: ActionKnock
+  cost:
+    Faith: 6
+  categories:
+  - MonumentZaklinania
+
+- type: listing
+  id: FaithOblez
+  name: изучить заклинание
+  description: Призыв Облезлого
+  productAction: ActionSpawnOblezliy
+  cost:
+    Faith: 5
+  categories:
+  - MonumentZaklinania
+
+- type: listing
+  id: FaithTrap
+  name: изучить заклинание
+  description: Ловушка
+  productAction: ActionAfganTrap
+  cost:
+    Faith: 7
+  categories:
+  - MonumentZaklinania
+
+- type: listing
+  id: FaithWall
+  name: изучить заклинание
+  description: Стена
+  productAction: ActionForceWall
+  cost:
+    Faith: 10
+  categories:
+  - MonumentZaklinania
+
+- type: listing
+  id: FaithWeaponStaffEssence
+  name: Посох Эссенции
+  description: Извергает сгустки эссенции.
+  productEntity: WeaponStaffEssence
+  cost:
+    Faith: 9
+  categories:
+  - MonumentStaves
+
+- type: listing
+  id: FaithWeaponStaffFlame
+  name: Посох Пламени
+  description: Изжигает всё на своем пути.
+  productEntity: WeaponStaffFlame
+  cost:
+    Faith: 15
+  categories:
+  - MonumentStaves
+
+- type: listing
+  id: FaithWeaponStaffSaint
+  name: Посох Света
+  description: Излучает мощнейшие лучи света, разрывая пространство.
+  cost:
+    Faith: 8
+  categories:
+  - MonumentStaves
+
+- type: listing
+  id: FaithZwaihender
+  name: Цвайхендер
+  description: Священный двуручный меч.
+  productEntity: AfganZweihender
+  cost:
+    Faith: 5
+  categories:
+  - MonumentWeapons
+
+- type: listing
+  id: GeneratorEssence
+  name: получить эссенцию
+  description: Выжать эссенцию из органики.
+  productEntity: AfganEssence
+  cost:
+    Organic: 5
+  categories:
+  - EssenceTransaction
 
 - type: listing
   id: Torgomat9mm
@@ -364,6 +530,12 @@
   spawn: Bib
 
 - type: stack
+  id: Essence
+  name: эссенция
+  icon: { sprite: /Textures/Objects/Specific/Syndicate/telecrystal.rsi, state: telecrystal }
+  spawn: AfganEssence
+
+- type: stack
   id: Faith
   name: Вера
   icon: { sprite: /Textures/Objects/Specific/Syndicate/telecrystal.rsi, state: telecrystal }
@@ -374,6 +546,31 @@
   name: Органика
   icon: { sprite: /Textures/Objects/Specific/Syndicate/telecrystal.rsi, state: telecrystal }
   spawn: Bib1
+
+- type: storeCategory
+  id: EssenceTransaction
+  name: store-category-EssenceTransaction
+  priority: 0
+
+- type: storeCategory
+  id: MonumentDress
+  name: store-category-Dress
+  priority: 2
+
+- type: storeCategory
+  id: MonumentStaves
+  name: Посохи
+  priority: 1
+
+- type: storeCategory
+  id: MonumentWeapons
+  name: Святое оружие
+  priority: 3
+
+- type: storeCategory
+  id: MonumentZaklinania
+  name: store-category-Zaklinania
+  priority: 0
 
 - type: storeCategory
   id: TorgomatAmmo

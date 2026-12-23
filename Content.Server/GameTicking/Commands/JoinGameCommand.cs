@@ -73,6 +73,7 @@ namespace Content.Server.GameTicking.Commands
             var jobPrototype = _prototypeManager.Index<JobPrototype>(id);
             if (stationJobs.TryGetJobSlot(station, jobPrototype, out var slots) == false || slots == 0)
             {
+                _entManager.System<Content.Server._Nestation.UndergroundWars.UwSlotsSystem>().NotifyDenied(player, id);
                 shell.WriteLine($"{jobPrototype.LocalizedName} has no available slots.");
                 return;
             }

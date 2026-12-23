@@ -1,0 +1,38 @@
+# Nestation New City CC BY-NC 3.0
+- type: entity
+  id: UwKpdBase
+  abstract: true
+  name: КПК
+  description: Несъёмный КПК фракции.
+  components:
+  - type: UwKpd
+
+- type: entity
+  parent: UwKpdBase
+  id: UwKpdDeep
+  name: КПК глубинных
+  components:
+  - type: UwKpd
+    team: Deep
+
+- type: entity
+  parent: UwKpdBase
+  id: UwKpdSurface
+  name: КПК поверхностных
+  components:
+  - type: UwKpd
+    team: Surface
+
+- type: entity
+  id: ActionUwMap
+  name: Карта подземелья
+  description: Показывает стены, точки и вас.
+  components:
+  - type: Action
+    icon:
+      sprite: Objects/Misc/id_cards.rsi
+      state: default
+    itemIconStyle: NoItem
+    checkCanInteract: false
+  - type: InstantAction
+    event: !type:OpenUwMapEvent

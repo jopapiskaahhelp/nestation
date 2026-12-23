@@ -31,6 +31,26 @@
     speechVerb: Halber
 
 - type: entity
+  name: яйцо Хальберменша
+  description: Мерзкое яйцо, свёрнутое в процессе трансмутации кишки Халиаба и материи крови. С минуты на минуту из нее может выползти Хальберменш...
+  id: AfganHalbermenshEgg
+  parent: [PresentBase, BaseItem]
+  suffix: Афганистан
+  components:
+  - type: Sprite
+    sprite: _nestation/Afghanistan/Objects/egg_halber.rsi
+    layers:
+      - state: icon
+  - type: SpawnItemsOnUse
+    items:
+      - id: MobHalbermensh
+    sound:
+      path: /Audio/_Nestation/Afghanistan/Mobs/Halbermensh/scream.ogg
+  - type: Currency
+    price:
+      Faith: 500
+
+- type: entity
   name: кишка Халиаба
   description: Пустая кишка Халиаба. Её стоит забить парочкой материей крови...
   id: AfganHalyabGuts
@@ -205,6 +225,94 @@
     range: 20
     sound:
       path: /Audio/_Nestation/Afghanistan/Mobs/Chungus/chungus.ogg
+
+- type: entity
+  name: ХальберМенш
+  parent: MobSvin
+  id: MobHalbermensh
+  suffix: Афганистан
+  description: Гуманоид, похожий на исхудалую живую кишку или вывернутый пролапс.
+  components:
+  - type: AnnounceOnSpawn
+    message: Ублюдки, вы породили зло - вам с ним и справляться. Хальберменш был призван.
+    sender: АЛЛАХ
+    sound:
+      path: /Audio/_Nestation/Afghanistan/Misc/new_halbermensch.ogg
+    color: "#f1110e"
+  - type: Speech
+    speechSounds: Halber
+    speechVerb: Halber
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _nestation/Afghanistan/Mobs/halbermensh.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: bob
+    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded"]
+      state: eyes
+      shader: unshaded
+  - type: MeleeWeapon
+    soundHit:
+      collection: PunchPower
+    angle: 30
+    animation: WeaponArcBite
+    attackRate: 2
+    damage:
+      types:
+        Blunt: 30
+  - type: Inventory
+    templateId: halbermensh
+    speciesId: halbermensh
+  - type: MovementSpeedModifier
+    baseWalkSpeed : 8
+    baseSprintSpeed : 10
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      1500: Dead
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 1500
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+          - !type:PlaySoundBehavior
+            sound:
+              path: /Audio/_Nestation/Afghanistan/fataldeath.ogg
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              Bib:
+                min: 100
+                max: 1000
+              ClothingBeltHalber:
+                min: 1
+                max: 1
+  - type: NightVision
+  - type: NoSlip
+  - type: GhostRole
+    prob: 1
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ХальберМенш
+    description: ОНИ ВАС СОЗДАЛИ, ЧТОБЫ УМЕРЕТЬ
+    rules: УБЕЙ СУК УБЕЙ СУК УБЕЙ СУК УБЕЙ СУК УБЕЙ СУК УБЕЙ СУК УБЕЙ СУК УБЕЙ СУК УБЕЙ СУК УБЕЙ СУК УБЕЙ СУК УБЕЙ СУК
+  - type: Vocal
+  - type: Devourer
+    chemical: Ichor
+    healRate: 20.0
+    whitelist:
+      components:
+      - MobState
+      - Door
+      tags:
+      - Wall
+  - type: Stamina
 
 - type: entity
   name: тканежук
@@ -383,6 +491,145 @@
     baseWalkSpeed: 1
 
 - type: entity
+  name: облезлый
+  parent: MobSvin
+  id: MobOblezliy
+  suffix: Афганистан ПОЛИМОРФ АЛХИМИКА
+  description: Ранее он был человеком, который не сумел укрыться во время Великой Бури, за что и поплатился.
+  components:
+  - type: GhostRole
+    prob: 1
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: облезлый
+    description: Ранее он был человеком, который не сумел укрыться во время Великой Бури, за что и поплатился.
+    rules: выживайте. убивайте. мстите.
+  - type: Speech
+    speechSounds: Oblezliy
+    speechVerb: Oblezliy
+  - type: NpcFactionMember
+    factions:
+    - Oblez
+  - type: MobsterAccent
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: bob
+      sprite: _nestation/Afghanistan/Mobs/oblezliy.rsi
+  - type: MeleeWeapon
+    soundHit:
+      collection: PunchPower
+    angle: 30
+    animation: WeaponArcFist
+    attackRate: 2
+    damage:
+      types:
+        Blunt: 5
+  - type: Inventory
+    templateId: human
+    speciesId: human
+  - type: MovementSpeedModifier
+    baseWalkSpeed : 30
+    baseSprintSpeed : 35
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Critical
+      150: Dead
+  - type: NightVision
+  - type: Vocal
+
+- type: entity
+  name: облезлый
+  parent: MobOblezliy
+  id: MobOblezliyWild
+  suffix: Афганистан ДИКИЙ
+  description: Ранее он был человеком, который не сумел укрыться во время Великой Бури, за что и поплатился.
+  components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      70: Critical
+      110: Dead
+
+- type: entity
+  name: свинолюд
+  parent: MobMonkey
+  id: MobSvin
+  suffix: Афганистан
+  description: Природа Афгана создала это... но зачем? Это прирученная особь.
+  components:
+  - type: GhostRole
+    prob: 1
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: рабский свинолюд
+    description: вы - рабский свинолюд, подчиняйтесь рабовладельцу
+    rules: вы - рабский свинолюд, подчиняйтесь рабовладельцу
+  - type: GhostTakeoverAvailable
+  - type: Butcherable
+    spawned:
+    - id: OrganHumanHeart
+      amount: 1
+    - id: OrganHumanLungs
+      amount: 1
+    - id: OrganHumanEyes
+      amount: 1
+    - id: OrganHumanBrain
+      amount: 1
+    - id: OrganHumanStomach
+      amount: 1
+    - id: OrganHumanKidneys
+      amount: 1
+    - id: OrganHumanLiver
+      amount: 1
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - DoorBumpOpener
+  - type: Grammar
+    attributes:
+      proper: true
+      gender: male
+  - type: Speech
+    speechSounds: PigWar
+    speechVerb: PigWar
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: PirateAccent
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: svin
+      sprite: _nestation/Afghanistan/Mobs/svin.rsi
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/_Nestation/Afghanistan/Mobs/Svin/ask.ogg
+    angle: 30
+    animation: WeaponArcBite
+    damage:
+      types:
+        Blunt: 5
+        Piercing: 3
+  - type: Inventory
+    templateId: svin
+    speciesId: svin
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Critical
+      190: Dead
+  - type: NightVision
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/_Nestation/Afghanistan/Misc/spawn.ogg
+
+- type: entity
   name: ТВАРЬ
   id: MobTvar
   parent: MobJuk
@@ -467,6 +714,26 @@
       path: /Audio/_Nestation/Afghanistan/Misc/spawn.ogg
 
 - type: entity
+  name: Oblezliy Timed Spawner
+  id: OblezliyTimedSpawner
+  parent: MarkerBase
+  suffix: Афганистан
+  components:
+    - type: Sprite
+      layers:
+      - state: blue
+      - sprite: _nestation/Afghanistan/Mobs/oblezliy.rsi
+        state: bob
+      - state: ai
+    - type: TimedSpawner
+      prototypes:
+      - MobOblezliyWild
+      chance: 0.15
+      intervalSeconds: 100
+      minimumEntitiesSpawned: 1
+      maximumEntitiesSpawned: 1
+
+- type: entity
   id: RandomHumanoidSpawnerRab
   name: раб
   suffix: Афганистан
@@ -508,6 +775,36 @@
   - type: ConditionalSpawner
     prototypes:
     - MobKamenuga
+
+- type: entity
+  name: Oblezliy Spawner
+  suffix: Афганистан
+  id: SpawnMobOblezliy
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: bob
+      sprite: _nestation/Afghanistan/Mobs/oblezliy.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobOblezliyWild
+
+- type: entity
+  name: Svin Spawner
+  suffix: Афганистан
+  id: SpawnMobSvin
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: svin
+      sprite: _nestation/Afghanistan/Mobs/svin.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSvin
 
 - type: entity
   name: Tvar Spawner

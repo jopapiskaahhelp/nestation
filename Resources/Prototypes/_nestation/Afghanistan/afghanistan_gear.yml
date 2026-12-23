@@ -1,6 +1,177 @@
 # Nestation New City CC BY-NC 3.0
 # Content adapted from Afgan14 (taken from Afgan14; original license applies)
 - type: startingGear
+  id: AdventurerAfganPipegun
+  equipment:
+    back: AfganPipegun
+
+- type: startingGear
+  id: AdventurerAfganWeaponPipeSniper
+  equipment:
+    back: AfganWeaponPipeSniper
+
+- type: startingGear
+  id: AdventurerAlebard
+  equipment:
+    back: AfganAlebard
+
+- type: startingGear
+  id: AdventurerBuckler
+  equipment:
+    back: WoodenBuckler
+
+- type: startingGear
+  id: AdventurerCloakShura
+  equipment:
+    neck: ClothingNeckSkin
+
+- type: startingGear
+  id: AdventurerClothingHandsGlovesFingerless
+  equipment:
+    gloves: ClothingHandsGlovesFingerless
+
+- type: startingGear
+  id: AdventurerGear
+  equipment:
+    pocket1: CombatKnife
+    pocket2: RadioHandheldCommon
+
+- type: startingGear
+  id: AdventurerHeadFuraj
+  equipment:
+    head: ClothingHeadHatDirector
+
+- type: startingGear
+  id: AdventurerHeadVeteran
+  equipment:
+    head: ClothingHeadHatVeteran
+
+- type: startingGear
+  id: AdventurerHeadWeld
+  equipment:
+    head: ClothingHeadHatWelding
+
+- type: startingGear
+  id: AdventurerHeadWild
+  equipment:
+    head: ClothingHeadHatWildboy
+
+- type: startingGear
+  id: AdventurerJumpsuitBandit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitGangerCrime
+
+- type: startingGear
+  id: AdventurerJumpsuitDirt
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitOrtodox
+
+- type: startingGear
+  id: AdventurerJumpsuitLeather
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPovstanKurtka
+
+- type: startingGear
+  id: AdventurerJumpsuitShmot
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitGanger
+
+- type: startingGear
+  id: AdventurerJumpsuitShtany
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitShtany
+
+- type: startingGear
+  id: AdventurerJumpsuitSimple
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBrave
+
+- type: startingGear
+  id: AdventurerJumpsuitSport
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitGangerSport
+
+- type: startingGear
+  id: AdventurerMace
+  equipment:
+    belt: AfganMace
+
+- type: startingGear
+  id: AdventurerOuterClothing
+  equipment:
+    outerClothing: ClothingOuterAfganBomberOpened
+
+- type: startingGear
+  id: AdventurerOuterClothing2
+  equipment:
+    outerClothing: ClothingOuterPawnJacketOpened
+
+- type: startingGear
+  id: AdventurerOuterClothing3
+  equipment:
+    outerClothing: ClothingOuterVestStal
+
+- type: startingGear
+  id: AdventurerOuterClothing4
+  equipment:
+    outerClothing: ClothingOuterMedik
+
+- type: startingGear
+  id: AdventurerRevolver
+  equipment:
+    belt: WeaponRevolverBlade
+
+- type: startingGear
+  id: AdventurerRope
+  equipment:
+    belt: ClothingBeltRope
+
+- type: startingGear
+  id: AdventurerSatchel
+  equipment:
+    back: ClothingBackpackSatchelLeather
+
+- type: startingGear
+  id: AdventurerSatchelMedic
+  equipment:
+    back: ClothingBackpackSatchelMedical
+
+- type: startingGear
+  id: AdventurerShoesCombat
+  equipment:
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: AdventurerShoesCowboyBlack
+  equipment:
+    shoes: ClothingShoesBootsCowboyBlack
+
+- type: startingGear
+  id: AdventurerShoesCowboyBrown
+  equipment:
+    shoes: ClothingShoesBootsCowboyBrown
+
+- type: startingGear
+  id: AdventurerShoesGovno
+  equipment:
+    shoes: ClothingShoesBootsSalvage
+
+- type: startingGear
+  id: AdventurerShoesRich
+  equipment:
+    shoes: ClothingShoesBootsMerc
+
+- type: startingGear
+  id: AdventurerShoesSimple
+  equipment:
+    shoes: ClothingShoesBootsItobe
+
+- type: startingGear
+  id: AdventurerSword
+  equipment:
+    belt: AfganSword
+
+- type: startingGear
   id: AshDirtBigman
   equipment:
     head: ClothingHeadHelmetBigman
@@ -125,10 +296,46 @@
     belt: WeaponRevolverBlade
 
 - type: startingGear
+  id: BartenderDarkwood
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPawn
+    shoes: ClothingShoesBootsItobe
+    back: ClothingBackpackSatchelLeather
+    belt: AfganSwordGold
+    eyes: ClothingEyesGlassesSunglasses
+  storage:
+    back:
+    - Bib10
+
+- type: startingGear
   id: BeremenGear
   equipment:
     jumpsuit: ClothingUniformJumpsuitSvin
     belt: AfganSvinoEgg
+
+- type: startingGear
+  id: BodyGuardOfLordOfDarkwood
+  equipment:
+    head: ClothingHeadHelmetBigman
+    mask: ClothingMaskBalistic
+    neck: ClothingNeckNaplechnikiCrimson
+    jumpsuit: ClothingUniformJumpsuitHauberk
+    shoes: ClothingShoesBootsSteelUpgrade
+    gloves: ClothingHandsGlovesStal
+    outerClothing: ClothingOuterVestGiga
+    back: AfganThanded
+    belt: ClothingBeltRope
+    pocket1: RadioHandheldCommon
+  storage:
+    belt:
+    - Bib30
+    - Bib30
+
+- type: startingGear
+  id: CigPackBlack
+  storage:
+    back:
+    - CigPackBlack
 
 - type: startingGear
   id: Dal
@@ -186,6 +393,33 @@
   id: HalberGear
   equipment:
     belt: ClothingBeltHalber
+
+- type: startingGear
+  id: KuznecDarkwood
+  equipment:
+    head: ClothingHeadHatWelding
+    mask: ClothingMaskBalisticEvil
+    neck: ClothingNeckSkin
+    jumpsuit: ClothingUniformJumpsuitAlchem
+    shoes: ClothingShoesBootsSubboots
+    gloves: ClothingHandsGlovesHero
+    outerClothing: ClothingOuterVestStal
+    suitstorage: AfganWeaponSKS
+    back: ClothingBackpackMerc
+    belt: ClothingBeltRope
+    pocket1: RadioHandheldCommon
+  storage:
+    back:
+    - Bib10
+    - SheetSteel
+    - Wrench
+    belt:
+    - MagazineSKS
+    - MagazineSKS
+    - MagazineSKS
+    - MagazineSKS
+    - MagazineSKS
+    - MagazineSKS
 
 - type: startingGear
   id: LightAdmiral

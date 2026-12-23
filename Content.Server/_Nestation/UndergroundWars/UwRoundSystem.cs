@@ -1,0 +1,137 @@
+// Nestation New City CC BY-NC 3.0
+using Content.Server.Chat.Managers;
+using Content.Shared._Nestation.UndergroundWars;
+using Content.Shared.GameTicking;
+using Robust.Shared.Enums;
+using Robust.Shared.Player;
+using Robust.Shared.Timing;
+
+namespace Content.Server._Nestation.UndergroundWars;
+
+public sealed class UwRoundSystem : EntitySystem
+{
+    private static readonly TimeSpan HudInterval = TimeSpan.FromSeconds(0.25);
+    private static readonly TimeSpan EndDelay = TimeSpan.FromSeconds(3);
+
+    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ISharedPlayerManager _players = default!;
+    [Dependency] private UwCaptureSystem _capture = default!;
+    [Dependency] private UwTeamSystem _team = default!;
+
+    private TimeSpan _nextHud;
+
+    public UwPhase Phase { get; private set; }
+    public UwTeam Attacker { get; private set; }
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<UwPointsLockedEvent>(OnLocked);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => Reset());
+    }
+
+    private void Reset()
+    {
+        Phase = UwPhase.Capture;
+        Attacker = UwTeam.None;
+    }
+
+    private void OnLocked(ref UwPointsLockedEvent ev)
+    {
+        Phase = UwPhase.Assault;
+        Attacker = ev.Attacker;
+
+        _chat.DispatchServerAnnouncement(
+            Loc.GetString("uw-assault-start", ("team", TeamName(ev.Attacker)), ("score", UwCaptureSystem.WinScore)),
+            UwColors.Of(ev.Attacker));
+
+        SendHud();
+    }
+
+    public void AttackersWin()
+    {
+        if (Phase != UwPhase.Assault)
+            return;
+
+        Phase = UwPhase.Ended;
+        SendHud();
+
+        var text = Loc.GetString("uw-round-end-attackers", ("team", TeamName(Attacker)));
+        Timer.Spawn(EndDelay, () =>
+        {
+            if (_ticker.RunLevel == GameRunLevel.InRound)
+                _ticker.EndRound(text);
+        });
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var now = _timing.CurTime;
+        if (now < _nextHud)
+            return;
+
+        _nextHud = now + HudInterval;
+        SendHud();
+    }
+
+    private void SendHud()
+    {
+        var now = _timing.CurTime;
+        var flags = new List<UwHudFlag>();
+
+        var query = EntityQueryEnumerator<UwFlagComponent>();
+        while (query.MoveNext(out _, out var flag))
+        {
+            var progress = flag.State switch
+            {
+                UwFlagState.Raised => 1f,
+                UwFlagState.Down => 0f,
+                _ => Progress(flag, now),
+            };
+
+            flags.Add(new UwHudFlag(flag.Point, flag.Owner, flag.Actor, flag.State, progress));
+        }
+
+        if (flags.Count == 0)
+            return;
+
+        flags.Sort((a, b) => string.CompareOrdinal(a.Point, b.Point));
+
+        foreach (var session in _players.Sessions)
+        {
+            if (session.Status != SessionStatus.InGame)
+                continue;
+
+            var team = session.AttachedEntity is { } mob ? _team.GetTeam(mob) : UwTeam.None;
+            var ev = new UwHudStateEvent(
+                Phase,
+                team,
+                Attacker,
+                Math.Min(_capture.DeepScore, UwCaptureSystem.WinScore),
+                Math.Min(_capture.SurfaceScore, UwCaptureSystem.WinScore),
+                UwCaptureSystem.WinScore,
+                flags);
+
+            RaiseNetworkEvent(ev, session);
+        }
+    }
+
+    private static float Progress(UwFlagComponent flag, TimeSpan now)
+    {
+        var total = (flag.StateEnd - flag.StateStart).TotalSeconds;
+        if (total <= 0)
+            return 1f;
+
+        return (float) Math.Clamp((now - flag.StateStart).TotalSeconds / total, 0.0, 1.0);
+    }
+
+    private string TeamName(UwTeam team)
+    {
+        return Loc.GetString(team == UwTeam.Deep ? "uw-team-deep" : "uw-team-surface");
+    }
+}

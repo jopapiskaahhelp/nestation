@@ -1,0 +1,74 @@
+# Nestation New City CC BY-NC 3.0
+uw-team-deep = Глубинные
+uw-team-surface = Поверхностные
+
+uw-flag-locked = Флаги уже закреплены, их нельзя захватить.
+uw-flag-busy = С этим флагом уже кто-то работает.
+uw-flag-no-kpd = У вас нет КПК фракции.
+uw-flag-already-yours = Этот флаг уже ваш.
+uw-flag-start-raise = Вы начинаете поднимать флаг.
+uw-flag-start-lower = Вы начинаете спускать вражеский флаг.
+
+
+uw-map-window-title = Карта подземелья
+uw-map-no-grid = Вы не находитесь на гриде, карта недоступна.
+
+cmd-uw_givekpd-desc = Выдаёт КПК фракции подземных войн.
+cmd-uw_givekpd-help = uw_givekpd <deep|surface> [netEntity]
+uw-cmd-givekpd-usage = Использование: uw_givekpd <deep|surface> [netEntity]
+uw-cmd-givekpd-no-target = Нет цели для выдачи КПК.
+uw-cmd-givekpd-failed = Не удалось выдать КПК.
+
+uw-hud-attack = Взорвите вражеские врата
+uw-hud-defend = Обороняйте свои врата
+
+uw-assault-start = Фракция «{ $team }» набрала { $score } очков и переходит в нападение. Взорвите вражеские врата!
+uw-round-end-attackers = Победа фракции «{ $team }»: вражеские врата взорваны.
+
+uw-gate-not-ready = Врата нельзя взорвать, пока точки не закреплены.
+uw-gate-defender = Обороняющиеся не могут взрывать врата.
+uw-gate-own = Свои врата взрывать нельзя.
+uw-gate-busy = Бомба на этих вратах уже закладывается.
+uw-gate-start = Вы начинаете закладывать бомбу.
+uw-gate-bomb-planting = Фракция «{ $team }» закладывает бомбу на вражеские врата.
+uw-gate-bomb-stopped = Закладка бомбы прервана.
+
+department-UwDeep = Глубинные
+department-UwDeep-description = Фракция глубинных.
+department-UwSurface = Поверхностные
+department-UwSurface-description = Фракция поверхностных.
+
+job-supervisors-uw = командованию фракции
+
+job-name-UwDeepEngineer = Инженер
+job-description-UwDeepEngineer = Строите укрепления и защищаете врата. Вооружены дробовиком.
+job-name-UwDeepMiner = Шахтёр
+job-description-UwDeepMiner = Основная боевая сила фракции. Вооружены автоматом.
+job-name-UwDeepMedic = Медик
+job-description-UwDeepMedic = Лечите союзников. Вооружены лёгким автоматом.
+job-name-UwDeepLegionnaire = Легионер
+job-description-UwDeepLegionnaire = Боец ближнего боя с мечом.
+job-name-UwSurfaceEngineer = Инженер
+job-description-UwSurfaceEngineer = Строите укрепления и защищаете врата. Вооружены дробовиком.
+job-name-UwSurfaceMiner = Шахтёр
+job-description-UwSurfaceMiner = Основная боевая сила фракции. Вооружены автоматом.
+job-name-UwSurfaceMedic = Медик
+job-description-UwSurfaceMedic = Лечите союзников. Вооружены лёгким автоматом.
+job-name-UwSurfaceLegionnaire = Легионер
+job-description-UwSurfaceLegionnaire = Боец ближнего боя с мечом.
+
+uw-bound-strip = Это снаряжение нельзя снять.
+uw-bound-bag-pinned = Рюкзак нельзя снять, пока в нём лежат неснимаемые вещи.
+uw-gun-reloading = Перезарядка { $seconds } секунд
+
+uw-respawn-wait = Респавн через { $seconds } сек.
+uw-respawn-ready = Вы можете вернуться в лобби
+uw-respawn-button = Респавн
+
+uw-notice-autobalance-title = Случился автобаланс
+uw-notice-autobalance-text = Эта фракция сейчас недоступна. Вы сможете зайти за неё после следующего автобаланса.
+uw-notice-limit-title = Класс недоступен
+uw-notice-limit-text = Лимит этого класса для обороняющихся исчерпан.
+uw-notice-ok = Закрыть
+
+humanoid-profile-editor-underground-tab = Подземелье

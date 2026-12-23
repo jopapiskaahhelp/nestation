@@ -481,7 +481,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _nestation/Afghanistan/Objects/Weapons/Projectiles/projectiles2.rsi
+    sprite: _nestation/Afghanistan/Imported/Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     layers:
     - state: essence
       shader: unshaded
@@ -796,6 +796,24 @@
   - type: Tag
     tags:
       - SKSmagaz
+
+- type: entity
+  id: MeatBulletImpactEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.25
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _nestation/Afghanistan/Objects/Projectiles/projectiles.rsi
+      state: impact_bullet_meat
+  - type: EffectVisuals
+  - type: Tag
+    tags:
+      - HideContextMenu
 
 - type: entity
   id: PelletShotgunAfgan

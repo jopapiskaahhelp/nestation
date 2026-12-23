@@ -10,30 +10,14 @@
       stationProto: StandardStationArena
       components:
       - type: StationNameSetup
-        mapNameTemplate: Афганистан
+        mapNameTemplate: Афган
       - type: StationJobs
         availableJobs:
-          AfghanLightWarrior: [ -1, -1 ]
-          AfghanLightEnginer: [ 3, 3 ]
-          AfghanLightMedic: [ 3, 3 ]
-          AfghanLightJager: [ 3, 3 ]
-          AfghanLightAdmiral: [ 1, 1 ]
-          AfghanLightInquisitor: [ 2, 2 ]
-          AfghanVoldemar: [ 1, 1 ]
-          AfghanVoldox: [ 4, 4 ]
-          AfghanDalWarlock: [ 1, 1 ]
-          AfghanDalHead: [ 1, 1 ]
-          AfghanDal: [ -1, -1 ]
-          AfghanAshHeadLastAlchem: [ 1, 1 ]
-          AfghanAshHeadPawner: [ 1, 1 ]
-          AfghanAshHeadDon: [ 1, 1 ]
-          AfghanAshHeadSheriff: [ 1, 1 ]
-          AfghanAshDirtColdlander: [ -1, -1 ]
-          AfghanAshDirtDancer: [ 3, 3 ]
-          AfghanAshDirtHodok: [ 3, 3 ]
-          AfghanAshDirtGanger: [ -1, -1 ]
-          AfghanAshDirtMerc: [ 4, 4 ]
-          AfghanAshDirtBigman: [ 2, 2 ]
-          AfghanAshDirtLastInqusitor: [ 1, 1 ]
-          AfghanAshDirtLastProrok: [ 1, 1 ]
-          AfghanAshDirtKnight: [ 2, 2 ]
+          AfghanBartender: [ 1, 1 ]
+          AfghanBotanist: [ 2, 2 ]
+          AfghanChaplain: [ 2, 2 ]
+          AfghanPassenger: [ 20, 20 ]
+          AfghanAtmosphericTechnician: [ -1, -1 ]
+          AfghanReporter: [ 1, 1 ]
+          AfghanBoxer: [ 10, 10 ]
+          AfghanTechnicalAssistant: [ 3, 3 ]

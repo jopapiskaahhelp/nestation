@@ -1,0 +1,228 @@
+# Nestation New City CC BY-NC 3.0
+- type: playTimeTracker
+  id: JobUwDeepEngineer
+
+- type: playTimeTracker
+  id: JobUwDeepMiner
+
+- type: playTimeTracker
+  id: JobUwDeepMedic
+
+- type: playTimeTracker
+  id: JobUwDeepLegionnaire
+
+- type: playTimeTracker
+  id: JobUwSurfaceEngineer
+
+- type: playTimeTracker
+  id: JobUwSurfaceMiner
+
+- type: playTimeTracker
+  id: JobUwSurfaceMedic
+
+- type: playTimeTracker
+  id: JobUwSurfaceLegionnaire
+
+- type: department
+  id: UwDeep
+  name: department-UwDeep
+  description: department-UwDeep-description
+  color: "#6b4a8f"
+  weight: 60
+  roles:
+  - UwDeepEngineer
+  - UwDeepMiner
+  - UwDeepMedic
+  - UwDeepLegionnaire
+
+- type: department
+  id: UwSurface
+  name: department-UwSurface
+  description: department-UwSurface-description
+  color: "#c0702b"
+  weight: 55
+  roles:
+  - UwSurfaceEngineer
+  - UwSurfaceMiner
+  - UwSurfaceMedic
+  - UwSurfaceLegionnaire
+
+- type: startingGear
+  id: UwDeepEngineerGear
+  equipment:
+    jumpsuit: UwJumpsuitDeep
+    shoes: ClothingShoesColorBlack
+    outerClothing: UwSuitDeepEngineer
+    back: UwBackpackDeep
+  inhand:
+  - Pickaxe
+  - UwWeaponShotgunDeep
+  storage:
+    back:
+    - MaterialWoodPlank10
+
+- type: startingGear
+  id: UwDeepMinerGear
+  equipment:
+    jumpsuit: UwJumpsuitDeep
+    shoes: ClothingShoesColorBlack
+    outerClothing: UwSuitDeepMiner
+    back: UwBackpackDeep
+  inhand:
+  - Pickaxe
+  - UwWeaponRifleDeep
+
+- type: startingGear
+  id: UwDeepMedicGear
+  equipment:
+    jumpsuit: UwJumpsuitDeep
+    shoes: ClothingShoesColorBlack
+    outerClothing: UwSuitDeepMedic
+    back: UwBackpackDeep
+  inhand:
+  - Pickaxe
+  - UwWeaponSmgDeep
+  storage:
+    back:
+    - Gauze
+
+- type: startingGear
+  id: UwDeepLegionnaireGear
+  equipment:
+    jumpsuit: UwJumpsuitDeep
+    shoes: ClothingShoesColorBlack
+    outerClothing: UwSuitDeepLegionnaire
+    back: UwBackpackDeep
+  inhand:
+  - Pickaxe
+  - UwWeaponSwordDeep
+
+- type: startingGear
+  id: UwSurfaceEngineerGear
+  equipment:
+    jumpsuit: UwJumpsuitSurface
+    shoes: ClothingShoesColorBlack
+    outerClothing: UwSuitSurfaceEngineer
+    back: UwBackpackSurface
+  inhand:
+  - Pickaxe
+  - UwWeaponShotgunSurface
+  storage:
+    back:
+    - MaterialWoodPlank10
+
+- type: startingGear
+  id: UwSurfaceMinerGear
+  equipment:
+    jumpsuit: UwJumpsuitSurface
+    shoes: ClothingShoesColorBlack
+    outerClothing: UwSuitSurfaceMiner
+    back: UwBackpackSurface
+  inhand:
+  - Pickaxe
+  - UwWeaponRifleSurface
+
+- type: startingGear
+  id: UwSurfaceMedicGear
+  equipment:
+    jumpsuit: UwJumpsuitSurface
+    shoes: ClothingShoesColorBlack
+    outerClothing: UwSuitSurfaceMedic
+    back: UwBackpackSurface
+  inhand:
+  - Pickaxe
+  - UwWeaponSmgSurface
+  storage:
+    back:
+    - Gauze
+
+- type: startingGear
+  id: UwSurfaceLegionnaireGear
+  equipment:
+    jumpsuit: UwJumpsuitSurface
+    shoes: ClothingShoesColorBlack
+    outerClothing: UwSuitSurfaceLegionnaire
+    back: UwBackpackSurface
+  inhand:
+  - Pickaxe
+  - UwWeaponSwordSurface
+
+- type: job
+  id: UwDeepEngineer
+  name: job-name-UwDeepEngineer
+  description: job-description-UwDeepEngineer
+  playTimeTracker: JobUwDeepEngineer
+  startingGear: UwDeepEngineerGear
+  icon: JobIconPassenger
+  supervisors: job-supervisors-uw
+  canBeAntag: false
+
+- type: job
+  id: UwDeepMiner
+  name: job-name-UwDeepMiner
+  description: job-description-UwDeepMiner
+  playTimeTracker: JobUwDeepMiner
+  startingGear: UwDeepMinerGear
+  icon: JobIconPassenger
+  supervisors: job-supervisors-uw
+  canBeAntag: false
+
+- type: job
+  id: UwDeepMedic
+  name: job-name-UwDeepMedic
+  description: job-description-UwDeepMedic
+  playTimeTracker: JobUwDeepMedic
+  startingGear: UwDeepMedicGear
+  icon: JobIconPassenger
+  supervisors: job-supervisors-uw
+  canBeAntag: false
+
+- type: job
+  id: UwDeepLegionnaire
+  name: job-name-UwDeepLegionnaire
+  description: job-description-UwDeepLegionnaire
+  playTimeTracker: JobUwDeepLegionnaire
+  startingGear: UwDeepLegionnaireGear
+  icon: JobIconPassenger
+  supervisors: job-supervisors-uw
+  canBeAntag: false
+
+- type: job
+  id: UwSurfaceEngineer
+  name: job-name-UwSurfaceEngineer
+  description: job-description-UwSurfaceEngineer
+  playTimeTracker: JobUwSurfaceEngineer
+  startingGear: UwSurfaceEngineerGear
+  icon: JobIconPassenger
+  supervisors: job-supervisors-uw
+  canBeAntag: false
+
+- type: job
+  id: UwSurfaceMiner
+  name: job-name-UwSurfaceMiner
+  description: job-description-UwSurfaceMiner
+  playTimeTracker: JobUwSurfaceMiner
+  startingGear: UwSurfaceMinerGear
+  icon: JobIconPassenger
+  supervisors: job-supervisors-uw
+  canBeAntag: false
+
+- type: job
+  id: UwSurfaceMedic
+  name: job-name-UwSurfaceMedic
+  description: job-description-UwSurfaceMedic
+  playTimeTracker: JobUwSurfaceMedic
+  startingGear: UwSurfaceMedicGear
+  icon: JobIconPassenger
+  supervisors: job-supervisors-uw
+  canBeAntag: false
+
+- type: job
+  id: UwSurfaceLegionnaire
+  name: job-name-UwSurfaceLegionnaire
+  description: job-description-UwSurfaceLegionnaire
+  playTimeTracker: JobUwSurfaceLegionnaire
+  startingGear: UwSurfaceLegionnaireGear
+  icon: JobIconPassenger
+  supervisors: job-supervisors-uw
+  canBeAntag: false

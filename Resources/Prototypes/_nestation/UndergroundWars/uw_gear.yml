@@ -1,0 +1,475 @@
+# Nestation New City CC BY-NC 3.0
+- type: entity
+  parent: ClothingBackpack
+  id: UwBackpackBase
+  abstract: true
+  name: рюкзак
+  description: Небольшой прочный рюкзак. Не замедляет.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,4,2
+    maxItemSize: Large
+  - type: UwBackpack
+
+- type: entity
+  parent: UwBackpackBase
+  id: UwBackpackDeep
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Backpacks/deep.rsi
+    state: icon
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Backpacks/deep.rsi
+  - type: Item
+    sprite: _nestation/UndergroundWars/Backpacks/deep.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: UwJumpsuitDeep
+  name: комбинезон глубинных
+  description: Прочный рабочий комбинезон.
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Jumpsuits/deep.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Jumpsuits/deep.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Jumpsuits/deep.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+
+- type: entity
+  parent: UwBackpackBase
+  id: UwBackpackSurface
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Backpacks/surface.rsi
+    state: icon
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Backpacks/surface.rsi
+  - type: Item
+    sprite: _nestation/UndergroundWars/Backpacks/surface.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: UwJumpsuitSurface
+  name: комбинезон поверхностных
+  description: Прочный рабочий комбинезон.
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Jumpsuits/surface.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Jumpsuits/surface.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Jumpsuits/surface.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+
+- type: entity
+  abstract: true
+  parent: [ClothingOuterBase, AllowSuitStorageClothing]
+  id: UwSuitBase
+  name: подземный скафандр
+  description: Лёгкий скафандр с нагрудным фонарём. Оружие можно закрепить на спине.
+  components:
+  - type: Item
+    size: Huge
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.8
+        Piercing: 0.85
+        Heat: 0.9
+  - type: PointLight
+    enabled: true
+    radius: 7
+    energy: 1.6
+    color: "#ffd9a0"
+    castShadows: true
+
+- type: entity
+  parent: UwSuitBase
+  id: UwSuitDeepEngineer
+  name: скафандр инженера (глубинных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Suits/deep_engineer.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Suits/deep_engineer.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Suits/deep_engineer.rsi
+
+- type: entity
+  parent: UwSuitBase
+  id: UwSuitDeepMiner
+  name: скафандр шахтёра (глубинных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Suits/deep_miner.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Suits/deep_miner.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Suits/deep_miner.rsi
+
+- type: entity
+  parent: UwSuitBase
+  id: UwSuitDeepMedic
+  name: скафандр медика (глубинных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Suits/deep_medic.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Suits/deep_medic.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Suits/deep_medic.rsi
+
+- type: entity
+  parent: UwSuitBase
+  id: UwSuitDeepLegionnaire
+  name: скафандр легионера (глубинных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Suits/deep_legionnaire.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Suits/deep_legionnaire.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Suits/deep_legionnaire.rsi
+
+- type: entity
+  parent: UwSuitBase
+  id: UwSuitSurfaceEngineer
+  name: скафандр инженера (поверхностных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Suits/surface_engineer.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Suits/surface_engineer.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Suits/surface_engineer.rsi
+
+- type: entity
+  parent: UwSuitBase
+  id: UwSuitSurfaceMiner
+  name: скафандр шахтёра (поверхностных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Suits/surface_miner.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Suits/surface_miner.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Suits/surface_miner.rsi
+
+- type: entity
+  parent: UwSuitBase
+  id: UwSuitSurfaceMedic
+  name: скафандр медика (поверхностных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Suits/surface_medic.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Suits/surface_medic.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Suits/surface_medic.rsi
+
+- type: entity
+  parent: UwSuitBase
+  id: UwSuitSurfaceLegionnaire
+  name: скафандр легионера (поверхностных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Suits/surface_legionnaire.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Suits/surface_legionnaire.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Suits/surface_legionnaire.rsi
+
+- type: entity
+  parent: BulletRifle
+  id: UwBulletWeak
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 12
+
+- type: entity
+  parent: CartridgeRifle
+  id: UwCartridgeWeak
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: UwBulletWeak
+
+- type: entity
+  parent: [BaseItem, BaseGunWieldable]
+  id: UwWeaponShotgunBase
+  abstract: true
+  name: дробовик
+  description: Тяжёлый помповый дробовик. Магазин на 7 патронов, после чего идёт автоматическая перезарядка.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Shotguns/pump.rsi
+    layers:
+    - state: icon
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    size: Large
+    sprite: Objects/Weapons/Guns/Shotguns/pump_inhands_64x.rsi
+    shape:
+    - 0,0,4,0
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Shotguns/pump.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: AmmoCounter
+  - type: Gun
+    fireRate: 1
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_alt.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+  - type: GunSpreadModifier
+    spread: 0.6
+  - type: BasicEntityAmmoProvider
+    proto: ShellShotgun
+    capacity: 7
+    count: 7
+  - type: UwReloadGun
+    reloadTime: 8
+
+- type: entity
+  parent: [BaseItem, BaseGunWieldable]
+  id: UwWeaponRifleBase
+  abstract: true
+  name: автомат
+  description: Надёжный автомат горняков. Магазин на 30 патронов, после чего идёт автоматическая перезарядка.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Rifles/lecter.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,3,2
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Rifles/lecter.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: AmmoCounter
+  - type: Gun
+    fireRate: 5
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    - SemiAuto
+    angleIncrease: 1
+    angleDecay: 9.5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/ltrifle.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+  - type: BasicEntityAmmoProvider
+    proto: CartridgeRifle
+    capacity: 30
+    count: 30
+  - type: UwReloadGun
+    reloadTime: 6
+
+- type: entity
+  parent: UwWeaponRifleBase
+  id: UwWeaponSmgBase
+  abstract: true
+  name: лёгкий автомат
+  description: Облегчённый автомат полевых медиков. Магазин на 30 патронов, после чего идёт автоматическая перезарядка.
+  components:
+  - type: Gun
+    fireRate: 3.5
+  - type: BasicEntityAmmoProvider
+    proto: UwCartridgeWeak
+    capacity: 30
+    count: 30
+  - type: UwReloadGun
+    reloadTime: 4
+
+- type: entity
+  id: UwSwordBlade
+  categories: [ HideSpawnMenu ]
+  name: клинок
+  components:
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - CombatKnife
+
+- type: entity
+  parent: BaseItem
+  id: UwWeaponSwordBase
+  abstract: true
+  name: тяжёлый меч
+  description: Тяжёлый клинок легионера. Четырёх ударов хватает, чтобы свалить любого.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/captain_sabre.rsi
+    state: icon
+  - type: Item
+    size: Large
+    sprite: Objects/Weapons/Melee/captain_sabre.rsi
+  - type: Clothing
+    sprite: Objects/Weapons/Melee/captain_sabre.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.1
+    damage:
+      types:
+        Slash: 60
+  - type: BayonetCharge
+  - type: ItemSlots
+    slots:
+      gun_bayonet:
+        name: bayonet-slot-name
+        startingItem: UwSwordBlade
+        locked: true
+        whitelist:
+          tags:
+          - CombatKnife
+  - type: ContainerContainer
+    containers:
+      gun_bayonet: !type:ContainerSlot
+
+- type: entity
+  parent: UwWeaponShotgunBase
+  id: UwWeaponShotgunDeep
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Weapons/deep_engineer.rsi
+    layers:
+    - state: icon
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _nestation/UndergroundWars/Weapons/deep_engineer_inhands.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Weapons/deep_engineer.rsi
+
+- type: entity
+  parent: UwWeaponRifleBase
+  id: UwWeaponRifleDeep
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Weapons/deep_miner.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _nestation/UndergroundWars/Weapons/deep_miner.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Weapons/deep_miner.rsi
+
+- type: entity
+  parent: UwWeaponSmgBase
+  id: UwWeaponSmgDeep
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Weapons/deep_medic.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _nestation/UndergroundWars/Weapons/deep_medic.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Weapons/deep_medic.rsi
+
+- type: entity
+  parent: UwWeaponSwordBase
+  id: UwWeaponSwordDeep
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Weapons/deep_legionnaire.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Weapons/deep_legionnaire.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Weapons/deep_legionnaire.rsi
+
+- type: entity
+  parent: UwWeaponShotgunBase
+  id: UwWeaponShotgunSurface
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Weapons/surface_engineer.rsi
+    layers:
+    - state: icon
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _nestation/UndergroundWars/Weapons/surface_engineer_inhands.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Weapons/surface_engineer.rsi
+
+- type: entity
+  parent: UwWeaponRifleBase
+  id: UwWeaponRifleSurface
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Weapons/surface_miner.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _nestation/UndergroundWars/Weapons/surface_miner.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Weapons/surface_miner.rsi
+
+- type: entity
+  parent: UwWeaponSmgBase
+  id: UwWeaponSmgSurface
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Weapons/surface_medic.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _nestation/UndergroundWars/Weapons/surface_medic.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Weapons/surface_medic.rsi
+
+- type: entity
+  parent: UwWeaponSwordBase
+  id: UwWeaponSwordSurface
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Weapons/surface_legionnaire.rsi
+    state: icon
+  - type: Item
+    sprite: _nestation/UndergroundWars/Weapons/surface_legionnaire.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Weapons/surface_legionnaire.rsi

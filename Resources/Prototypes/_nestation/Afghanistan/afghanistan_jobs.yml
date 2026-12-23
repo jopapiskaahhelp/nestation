@@ -1,377 +1,266 @@
 # Nestation New City CC BY-NC 3.0
 # Afghanistan game mode: content adapted from Afgan14 (taken from Afgan14; original license applies)
 - type: playTimeTracker
-  id: JobAfghanLightWarrior
+  id: JobAfghanBartender
 
 - type: playTimeTracker
-  id: JobAfghanLightEnginer
+  id: JobAfghanBotanist
 
 - type: playTimeTracker
-  id: JobAfghanLightMedic
+  id: JobAfghanChaplain
 
 - type: playTimeTracker
-  id: JobAfghanLightJager
+  id: JobAfghanPassenger
 
 - type: playTimeTracker
-  id: JobAfghanLightAdmiral
+  id: JobAfghanAtmosphericTechnician
 
 - type: playTimeTracker
-  id: JobAfghanLightInquisitor
+  id: JobAfghanReporter
 
 - type: playTimeTracker
-  id: JobAfghanVoldemar
+  id: JobAfghanBoxer
 
 - type: playTimeTracker
-  id: JobAfghanVoldox
-
-- type: playTimeTracker
-  id: JobAfghanDalWarlock
-
-- type: playTimeTracker
-  id: JobAfghanDalHead
-
-- type: playTimeTracker
-  id: JobAfghanDal
-
-- type: playTimeTracker
-  id: JobAfghanAshHeadLastAlchem
-
-- type: playTimeTracker
-  id: JobAfghanAshHeadPawner
-
-- type: playTimeTracker
-  id: JobAfghanAshHeadDon
-
-- type: playTimeTracker
-  id: JobAfghanAshHeadSheriff
-
-- type: playTimeTracker
-  id: JobAfghanAshDirtColdlander
-
-- type: playTimeTracker
-  id: JobAfghanAshDirtDancer
-
-- type: playTimeTracker
-  id: JobAfghanAshDirtHodok
-
-- type: playTimeTracker
-  id: JobAfghanAshDirtGanger
-
-- type: playTimeTracker
-  id: JobAfghanAshDirtMerc
-
-- type: playTimeTracker
-  id: JobAfghanAshDirtBigman
-
-- type: playTimeTracker
-  id: JobAfghanAshDirtLastInqusitor
-
-- type: playTimeTracker
-  id: JobAfghanAshDirtLastProrok
-
-- type: playTimeTracker
-  id: JobAfghanAshDirtKnight
+  id: JobAfghanTechnicalAssistant
 
 - type: department
-  id: AfghanLight
-  name: department-AfghanLight
-  description: department-AfghanLight-description
-  color: "#d9c27a"
+  id: AfghanAfganec
+  name: department-AfghanAfganec
+  description: department-AfghanAfganec-description
+  color: "#c9a24b"
   weight: 50
   roles:
-  - AfghanLightWarrior
-  - AfghanLightEnginer
-  - AfghanLightMedic
-  - AfghanLightJager
-  - AfghanLightAdmiral
-  - AfghanLightInquisitor
+  - AfghanBartender
+  - AfghanBotanist
+  - AfghanChaplain
+  - AfghanPassenger
 
 - type: department
-  id: AfghanKaratel
-  name: department-AfghanKaratel
-  description: department-AfghanKaratel-description
-  color: "#a83232"
+  id: AfghanOrtodox
+  name: department-AfghanOrtodox
+  description: department-AfghanOrtodox-description
+  color: "#d9d9d9"
   weight: 40
   roles:
-  - AfghanVoldemar
-  - AfghanVoldox
+  - AfghanReporter
+  - AfghanBoxer
 
 - type: department
-  id: AfghanDal
-  name: department-AfghanDal
-  description: department-AfghanDal-description
-  color: "#5a7fb5"
+  id: AfghanOborvanec
+  name: department-AfghanOborvanec
+  description: department-AfghanOborvanec-description
+  color: "#8a6d4b"
   weight: 30
   roles:
-  - AfghanDalWarlock
-  - AfghanDalHead
-  - AfghanDal
+  - AfghanAtmosphericTechnician
 
 - type: department
-  id: AfghanAsh
-  name: department-AfghanAsh
-  description: department-AfghanAsh-description
-  color: "#8a6d4b"
+  id: AfghanAlchem
+  name: department-AfghanAlchem
+  description: department-AfghanAlchem-description
+  color: "#5a9b5a"
   weight: 20
   roles:
-  - AfghanAshHeadLastAlchem
-  - AfghanAshHeadPawner
-  - AfghanAshHeadDon
-  - AfghanAshHeadSheriff
-
-- type: department
-  id: AfghanDirt
-  name: department-AfghanDirt
-  description: department-AfghanDirt-description
-  color: "#6b6b6b"
-  weight: 10
-  roles:
-  - AfghanAshDirtColdlander
-  - AfghanAshDirtDancer
-  - AfghanAshDirtHodok
-  - AfghanAshDirtGanger
-  - AfghanAshDirtMerc
-  - AfghanAshDirtBigman
-  - AfghanAshDirtLastInqusitor
-  - AfghanAshDirtLastProrok
-  - AfghanAshDirtKnight
+  - AfghanTechnicalAssistant
 
 - type: job
-  id: AfghanLightWarrior
-  name: job-name-AfghanLightWarrior
-  description: job-description-AfghanLightWarrior
-  playTimeTracker: JobAfghanLightWarrior
-  startingGear: LightWarrior
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
+  id: AfghanBartender
+  name: job-name-AfghanBartender
+  description: job-description-AfghanBartender
+  playTimeTracker: JobAfghanBartender
+  startingGear: AfghanBartenderGear
+  icon: JobIconBartender
+  supervisors: job-supervisors-AfghanBartender
   canBeAntag: false
+  joinNotifyCrew: true
+  access:
+  - Salvage
+  - Command
+  - Quartermaster
 
 - type: job
-  id: AfghanLightEnginer
-  name: job-name-AfghanLightEnginer
-  description: job-description-AfghanLightEnginer
-  playTimeTracker: JobAfghanLightEnginer
-  startingGear: LightEnginer
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
+  id: AfghanBotanist
+  name: job-name-AfghanBotanist
+  description: job-description-AfghanBotanist
+  playTimeTracker: JobAfghanBotanist
+  startingGear: AfghanRabovladAfganec
+  icon: JobIconBotanist
+  supervisors: job-supervisors-AfghanBotanist
   canBeAntag: false
+  access:
+  - Salvage
 
 - type: job
-  id: AfghanLightMedic
-  name: job-name-AfghanLightMedic
-  description: job-description-AfghanLightMedic
-  playTimeTracker: JobAfghanLightMedic
-  startingGear: LightMedic
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
+  id: AfghanChaplain
+  name: job-name-AfghanChaplain
+  description: job-description-AfghanChaplain
+  playTimeTracker: JobAfghanChaplain
+  startingGear: AfghanChaplainAfganec
+  icon: JobIconChaplain
+  supervisors: job-supervisors-AfghanChaplain
   canBeAntag: false
+  access:
+  - Chapel
+  - Salvage
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: BibleUser
 
 - type: job
-  id: AfghanLightJager
-  name: job-name-AfghanLightJager
-  description: job-description-AfghanLightJager
-  playTimeTracker: JobAfghanLightJager
-  startingGear: LightJager
+  id: AfghanPassenger
+  name: job-name-AfghanPassenger
+  description: job-description-AfghanPassenger
+  playTimeTracker: JobAfghanPassenger
+  startingGear: AfghanAfganec
   icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
+  supervisors: job-supervisors-AfghanPassenger
   canBeAntag: false
+  access:
+  - Salvage
 
 - type: job
-  id: AfghanLightAdmiral
-  name: job-name-AfghanLightAdmiral
-  description: job-description-AfghanLightAdmiral
-  playTimeTracker: JobAfghanLightAdmiral
-  startingGear: LightAdmiral
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
+  id: AfghanAtmosphericTechnician
+  name: job-name-AfghanAtmosphericTechnician
+  description: job-description-AfghanAtmosphericTechnician
+  playTimeTracker: JobAfghanAtmosphericTechnician
+  startingGear: AfghanAtmosphericTechnicianGear
+  icon: JobIconAtmosphericTechnician
+  supervisors: job-supervisors-AfghanAtmosphericTechnician
   canBeAntag: false
+  access:
+  - Maintenance
 
 - type: job
-  id: AfghanLightInquisitor
-  name: job-name-AfghanLightInquisitor
-  description: job-description-AfghanLightInquisitor
-  playTimeTracker: JobAfghanLightInquisitor
-  startingGear: LightInquisitor
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
+  id: AfghanReporter
+  name: job-name-AfghanReporter
+  description: job-description-AfghanReporter
+  playTimeTracker: JobAfghanReporter
+  startingGear: AfghanHeadPovstanec
+  icon: JobIconReporter
+  supervisors: job-supervisors-AfghanReporter
   canBeAntag: false
+  access:
+  - Service
+  - Maintenance
 
 - type: job
-  id: AfghanVoldemar
-  name: job-name-AfghanVoldemar
-  description: job-description-AfghanVoldemar
-  playTimeTracker: JobAfghanVoldemar
-  startingGear: Voldemar
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
+  id: AfghanBoxer
+  name: job-name-AfghanBoxer
+  description: job-description-AfghanBoxer
+  playTimeTracker: JobAfghanBoxer
+  startingGear: AfghanPovstanec
+  icon: JobIconBoxer
+  supervisors: job-supervisors-AfghanBoxer
   canBeAntag: false
+  access:
+  - Service
 
 - type: job
-  id: AfghanVoldox
-  name: job-name-AfghanVoldox
-  description: job-description-AfghanVoldox
-  playTimeTracker: JobAfghanVoldox
-  startingGear: Voldox
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
+  id: AfghanTechnicalAssistant
+  name: job-name-AfghanTechnicalAssistant
+  description: job-description-AfghanTechnicalAssistant
+  playTimeTracker: JobAfghanTechnicalAssistant
+  startingGear: AfghanAlchemest
+  icon: JobIconTechnicalAssistant
+  supervisors: job-supervisors-AfghanTechnicalAssistant
   canBeAntag: false
+  access:
+  - Maintenance
 
-- type: job
-  id: AfghanDalWarlock
-  name: job-name-AfghanDalWarlock
-  description: job-description-AfghanDalWarlock
-  playTimeTracker: JobAfghanDalWarlock
-  startingGear: DalWarlock
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
+- type: entity
+  id: AfghanSpawnPointBartender
+  parent: SpawnPointJobBase
+  name: bartender
+  components:
+  - type: SpawnPoint
+    job_id: AfghanBartender
+  - type: Sprite
+    layers:
+    - state: green
+    - state: bartender
 
-- type: job
-  id: AfghanDalHead
-  name: job-name-AfghanDalHead
-  description: job-description-AfghanDalHead
-  playTimeTracker: JobAfghanDalHead
-  startingGear: DalHead
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
+- type: entity
+  id: AfghanSpawnPointBotanist
+  parent: SpawnPointJobBase
+  name: botanist
+  components:
+  - type: SpawnPoint
+    job_id: AfghanBotanist
+  - type: Sprite
+    layers:
+    - state: green
+    - state: botanist
 
-- type: job
-  id: AfghanDal
-  name: job-name-AfghanDal
-  description: job-description-AfghanDal
-  playTimeTracker: JobAfghanDal
-  startingGear: Dal
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
+- type: entity
+  id: AfghanSpawnPointChaplain
+  parent: SpawnPointJobBase
+  name: chaplain
+  components:
+  - type: SpawnPoint
+    job_id: AfghanChaplain
+  - type: Sprite
+    layers:
+    - state: green
+    - state: chaplain
 
-- type: job
-  id: AfghanAshHeadLastAlchem
-  name: job-name-AfghanAshHeadLastAlchem
-  description: job-description-AfghanAshHeadLastAlchem
-  playTimeTracker: JobAfghanAshHeadLastAlchem
-  startingGear: AshHeadLastAlchem
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
+- type: entity
+  id: AfghanSpawnPointPassenger
+  parent: SpawnPointJobBase
+  name: passenger
+  components:
+  - type: SpawnPoint
+    job_id: AfghanPassenger
+  - type: Sprite
+    layers:
+    - state: green
+    - state: passenger
 
-- type: job
-  id: AfghanAshHeadPawner
-  name: job-name-AfghanAshHeadPawner
-  description: job-description-AfghanAshHeadPawner
-  playTimeTracker: JobAfghanAshHeadPawner
-  startingGear: AshHeadPawner
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
+- type: entity
+  id: AfghanSpawnPointAtmosphericTechnician
+  parent: SpawnPointJobBase
+  name: atmospherictechnician
+  components:
+  - type: SpawnPoint
+    job_id: AfghanAtmosphericTechnician
+  - type: Sprite
+    layers:
+    - state: green
+    - state: atmospherics
 
-- type: job
-  id: AfghanAshHeadDon
-  name: job-name-AfghanAshHeadDon
-  description: job-description-AfghanAshHeadDon
-  playTimeTracker: JobAfghanAshHeadDon
-  startingGear: AshHeadDon
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
+- type: entity
+  id: AfghanSpawnPointReporter
+  parent: SpawnPointJobBase
+  name: reporter
+  components:
+  - type: SpawnPoint
+    job_id: AfghanReporter
+  - type: Sprite
+    layers:
+    - state: green
+    - state: reporter
 
-- type: job
-  id: AfghanAshHeadSheriff
-  name: job-name-AfghanAshHeadSheriff
-  description: job-description-AfghanAshHeadSheriff
-  playTimeTracker: JobAfghanAshHeadSheriff
-  startingGear: AshHeadSheriff
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
+- type: entity
+  id: AfghanSpawnPointBoxer
+  parent: SpawnPointJobBase
+  name: boxer
+  components:
+  - type: SpawnPoint
+    job_id: AfghanBoxer
+  - type: Sprite
+    layers:
+    - state: green
+    - state: boxer
 
-- type: job
-  id: AfghanAshDirtColdlander
-  name: job-name-AfghanAshDirtColdlander
-  description: job-description-AfghanAshDirtColdlander
-  playTimeTracker: JobAfghanAshDirtColdlander
-  startingGear: AshDirtColdlander
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
-
-- type: job
-  id: AfghanAshDirtDancer
-  name: job-name-AfghanAshDirtDancer
-  description: job-description-AfghanAshDirtDancer
-  playTimeTracker: JobAfghanAshDirtDancer
-  startingGear: AshDirtDancer
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
-
-- type: job
-  id: AfghanAshDirtHodok
-  name: job-name-AfghanAshDirtHodok
-  description: job-description-AfghanAshDirtHodok
-  playTimeTracker: JobAfghanAshDirtHodok
-  startingGear: AshDirtHodok
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
-
-- type: job
-  id: AfghanAshDirtGanger
-  name: job-name-AfghanAshDirtGanger
-  description: job-description-AfghanAshDirtGanger
-  playTimeTracker: JobAfghanAshDirtGanger
-  startingGear: AshDirtGanger
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
-
-- type: job
-  id: AfghanAshDirtMerc
-  name: job-name-AfghanAshDirtMerc
-  description: job-description-AfghanAshDirtMerc
-  playTimeTracker: JobAfghanAshDirtMerc
-  startingGear: AshDirtMerc
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
-
-- type: job
-  id: AfghanAshDirtBigman
-  name: job-name-AfghanAshDirtBigman
-  description: job-description-AfghanAshDirtBigman
-  playTimeTracker: JobAfghanAshDirtBigman
-  startingGear: AshDirtBigman
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
-
-- type: job
-  id: AfghanAshDirtLastInqusitor
-  name: job-name-AfghanAshDirtLastInqusitor
-  description: job-description-AfghanAshDirtLastInqusitor
-  playTimeTracker: JobAfghanAshDirtLastInqusitor
-  startingGear: AshDirtLastInqusitor
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
-
-- type: job
-  id: AfghanAshDirtLastProrok
-  name: job-name-AfghanAshDirtLastProrok
-  description: job-description-AfghanAshDirtLastProrok
-  playTimeTracker: JobAfghanAshDirtLastProrok
-  startingGear: AshDirtLastProrok
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
-
-- type: job
-  id: AfghanAshDirtKnight
-  name: job-name-AfghanAshDirtKnight
-  description: job-description-AfghanAshDirtKnight
-  playTimeTracker: JobAfghanAshDirtKnight
-  startingGear: AshDirtKnight
-  icon: JobIconPassenger
-  supervisors: job-supervisors-afghanistan
-  canBeAntag: false
+- type: entity
+  id: AfghanSpawnPointTechnicalAssistant
+  parent: SpawnPointJobBase
+  name: technicalassistant
+  components:
+  - type: SpawnPoint
+    job_id: AfghanTechnicalAssistant
+  - type: Sprite
+    layers:
+    - state: green
+    - state: technicalassistant
