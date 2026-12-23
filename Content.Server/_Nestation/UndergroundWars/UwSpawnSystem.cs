@@ -9,7 +9,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
-public sealed class UwSpawnSystem : EntitySystem
+public sealed partial class UwSpawnSystem : EntitySystem
 {
     [Dependency] private StationSystem _station = default!;
     [Dependency] private StationSpawningSystem _stationSpawning = default!;

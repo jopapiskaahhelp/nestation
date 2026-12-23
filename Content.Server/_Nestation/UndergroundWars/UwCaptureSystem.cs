@@ -1,5 +1,4 @@
 // Nestation New City CC BY-NC 3.0
-using Content.Server.Chat.Managers;
 using Content.Shared._Nestation.UndergroundWars;
 using Content.Shared.GameTicking;
 using Robust.Shared.Timing;
@@ -9,14 +8,13 @@ namespace Content.Server._Nestation.UndergroundWars;
 [ByRefEvent]
 public readonly record struct UwPointsLockedEvent(UwTeam Attacker);
 
-public sealed class UwCaptureSystem : EntitySystem
+public sealed partial class UwCaptureSystem : EntitySystem
 {
     public const int WinScore = 900;
 
     private static readonly TimeSpan Tick = TimeSpan.FromSeconds(1);
 
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IChatManager _chat = default!;
 
     private TimeSpan _next;
 
@@ -64,9 +62,9 @@ public sealed class UwCaptureSystem : EntitySystem
             if (flag.State != UwFlagState.Raised)
                 continue;
 
-            if (flag.Owner == UwTeam.Deep)
+            if (flag.OwnerTeam == UwTeam.Deep)
                 deep++;
-            else if (flag.Owner == UwTeam.Surface)
+            else if (flag.OwnerTeam == UwTeam.Surface)
                 surface++;
         }
 

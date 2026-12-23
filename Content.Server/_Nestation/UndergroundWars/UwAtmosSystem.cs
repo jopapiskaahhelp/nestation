@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
-public sealed class UwAtmosSystem : EntitySystem
+public sealed partial class UwAtmosSystem : EntitySystem
 {
     private const int BatchSize = 1500;
     private const float MinPressure = 92f;

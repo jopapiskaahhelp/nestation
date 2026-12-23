@@ -6,7 +6,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
-public sealed class UwTeamSystem : EntitySystem
+public sealed partial class UwTeamSystem : EntitySystem
 {
     public const string KpdContainer = "uw_kpd";
 

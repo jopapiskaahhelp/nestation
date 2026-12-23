@@ -14,7 +14,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
-public sealed class UwMapSystem : EntitySystem
+public sealed partial class UwMapSystem : EntitySystem
 {
     private const int MaxGridSide = 512;
 
@@ -190,7 +190,7 @@ public sealed class UwMapSystem : EntitySystem
                 continue;
 
             var local = Vector2.Transform(_transform.GetWorldPosition(xform), inv);
-            points.Add(new UwMapPoint(flag.Point, local, flag.Owner));
+            points.Add(new UwMapPoint(flag.Point, local, flag.OwnerTeam));
         }
 
         return points;

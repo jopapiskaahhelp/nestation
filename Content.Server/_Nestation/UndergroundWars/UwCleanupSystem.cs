@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
-public sealed class UwCleanupSystem : EntitySystem
+public sealed partial class UwCleanupSystem : EntitySystem
 {
     private static readonly TimeSpan Interval = TimeSpan.FromMinutes(5);
 

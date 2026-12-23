@@ -7,7 +7,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
-public sealed class UwFlagSystem : EntitySystem
+public sealed partial class UwFlagSystem : EntitySystem
 {
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -55,7 +55,7 @@ public sealed class UwFlagSystem : EntitySystem
         UwFlagState next;
         if (flag.State == UwFlagState.Raised)
         {
-            if (flag.Owner == team)
+            if (flag.OwnerTeam == team)
             {
                 _popup.PopupEntity(Loc.GetString("uw-flag-already-yours"), ent, user);
                 return;
@@ -111,12 +111,12 @@ public sealed class UwFlagSystem : EntitySystem
 
         if (flag.State == UwFlagState.Raising)
         {
-            flag.Owner = flag.Actor;
+            flag.OwnerTeam = flag.Actor;
             flag.State = UwFlagState.Raised;
         }
         else
         {
-            flag.Owner = UwTeam.None;
+            flag.OwnerTeam = UwTeam.None;
             flag.State = UwFlagState.Down;
         }
 

@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
-public sealed class UwRoundSystem : EntitySystem
+public sealed partial class UwRoundSystem : EntitySystem
 {
     private static readonly TimeSpan HudInterval = TimeSpan.FromSeconds(0.25);
     private static readonly TimeSpan EndDelay = TimeSpan.FromSeconds(3);
@@ -94,7 +94,7 @@ public sealed class UwRoundSystem : EntitySystem
                 _ => Progress(flag, now),
             };
 
-            flags.Add(new UwHudFlag(flag.Point, flag.Owner, flag.Actor, flag.State, progress));
+            flags.Add(new UwHudFlag(flag.Point, flag.OwnerTeam, flag.Actor, flag.State, progress));
         }
 
         if (flags.Count == 0)

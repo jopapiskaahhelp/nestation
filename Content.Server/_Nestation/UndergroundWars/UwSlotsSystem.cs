@@ -9,7 +9,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
-public sealed class UwSlotsSystem : EntitySystem
+public sealed partial class UwSlotsSystem : EntitySystem
 {
     private static readonly TimeSpan SlotsInterval = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan BalanceInterval = TimeSpan.FromSeconds(10);

@@ -8,7 +8,7 @@ using Content.Shared.Popups;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
-public sealed class UwGateSystem : EntitySystem
+public sealed partial class UwGateSystem : EntitySystem
 {
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;

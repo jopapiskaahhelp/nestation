@@ -7,7 +7,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
-public sealed class UwRespawnSystem : EntitySystem
+public sealed partial class UwRespawnSystem : EntitySystem
 {
     public static readonly TimeSpan Delay = TimeSpan.FromSeconds(10);
 
