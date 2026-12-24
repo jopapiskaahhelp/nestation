@@ -5,12 +5,19 @@ using Content.Shared._Nestation.UndergroundWars;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 
 namespace Content.Server._Nestation.UndergroundWars;
 
 public sealed partial class UwGateSystem : EntitySystem
 {
+    private static readonly SoundSpecifier BreachSound =
+        new SoundPathSpecifier("/Audio/_Nestation/UndergroundWars/gate_breach.ogg");
+
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
@@ -108,7 +115,9 @@ public sealed partial class UwGateSystem : EntitySystem
         args.Handled = true;
 
         _round.AttackersWin();
-        _explosion.TriggerExplosive(ent, user: args.User);
+        _explosion.TriggerExplosive(ent, delete: false, user: args.User);
+        _appearance.SetData(ent, UwGateVisuals.Breached, true);
+        _audio.PlayPvs(BreachSound, ent, AudioParams.Default.WithMaxDistance(40f).WithVolume(4f));
     }
 
     public override void Update(float frameTime)

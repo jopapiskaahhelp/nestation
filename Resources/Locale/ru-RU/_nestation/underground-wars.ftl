@@ -22,18 +22,22 @@ uw-cmd-givekpd-failed = Не удалось выдать КПК.
 uw-hud-attack = Взорвите вражеские врата
 uw-hud-defend = Обороняйте свои врата
 
-uw-assault-start = Фракция «{ $team }» набрала { $score } очков и переходит в нападение. Взорвите вражеские врата!
-uw-round-end-attackers = Победа фракции «{ $team }»: вражеские врата взорваны.
+uw-assault-start = Фракция { $team } набрала { $score } очков и переходит в нападение. Взорвите вражеские врата!
+uw-round-end-attackers = Победа фракции { $team }: вражеские врата взорваны.
 
-uw-round-end-defenders = Победа фракции «{ $team }»: врата удержаны.
+uw-round-end-defenders = Победа фракции { $team }: врата удержаны.
 uw-hud-timer = Оборона врат
+uw-juggernaut-granted = { $name } становится джаггернаутом фракции { $team }.
+uw-juggernaut-popup = Ты джаггернаут!
+uw-score-title = Лучшие бойцы
+uw-score-row = { $place }. { $name } ({ $team }), убийств: { $kills }
 
 uw-gate-not-ready = Врата нельзя взорвать, пока точки не закреплены.
 uw-gate-defender = Обороняющиеся не могут взрывать врата.
 uw-gate-own = Свои врата взрывать нельзя.
 uw-gate-busy = Бомба на этих вратах уже закладывается.
 uw-gate-start = Вы начинаете закладывать бомбу.
-uw-gate-bomb-planting = Фракция «{ $team }» закладывает бомбу на вражеские врата.
+uw-gate-bomb-planting = Фракция { $team } закладывает бомбу на вражеские врата.
 uw-gate-bomb-stopped = Закладка бомбы прервана.
 
 department-UwDeep = Глубинные

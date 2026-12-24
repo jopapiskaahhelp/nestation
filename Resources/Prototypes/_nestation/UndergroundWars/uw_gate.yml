@@ -40,8 +40,16 @@
   components:
   - type: Sprite
     sprite: _nestation/UndergroundWars/gate.rsi
-    state: deep
     drawdepth: Walls
+    layers:
+    - state: deep
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.UwGateVisuals.Breached:
+        base:
+          True: { state: deep-breach }
   - type: UwGate
     team: Deep
 
@@ -52,7 +60,15 @@
   components:
   - type: Sprite
     sprite: _nestation/UndergroundWars/gate.rsi
-    state: surface
     drawdepth: Walls
+    layers:
+    - state: surface
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.UwGateVisuals.Breached:
+        base:
+          True: { state: surface-breach }
   - type: UwGate
     team: Surface

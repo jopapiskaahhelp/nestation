@@ -51,6 +51,7 @@
   id: UwDeepEngineerGear
   equipment:
     jumpsuit: UwJumpsuitDeep
+    head: UwHelmetDeep
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitDeepEngineer
     back: UwBackpackDeep
@@ -66,6 +67,7 @@
   id: UwDeepMinerGear
   equipment:
     jumpsuit: UwJumpsuitDeep
+    head: UwHelmetDeep
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitDeepMiner
     back: UwBackpackDeep
@@ -80,6 +82,7 @@
   id: UwDeepMedicGear
   equipment:
     jumpsuit: UwJumpsuitDeep
+    head: UwHelmetDeep
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitDeepMedic
     back: UwBackpackDeep
@@ -94,6 +97,7 @@
   id: UwDeepLegionnaireGear
   equipment:
     jumpsuit: UwJumpsuitDeep
+    head: UwHelmetDeep
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitDeepLegionnaire
     back: UwBackpackDeep
@@ -108,6 +112,7 @@
   id: UwSurfaceEngineerGear
   equipment:
     jumpsuit: UwJumpsuitSurface
+    head: UwHelmetSurface
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitSurfaceEngineer
     back: UwBackpackSurface
@@ -123,6 +128,7 @@
   id: UwSurfaceMinerGear
   equipment:
     jumpsuit: UwJumpsuitSurface
+    head: UwHelmetSurface
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitSurfaceMiner
     back: UwBackpackSurface
@@ -137,6 +143,7 @@
   id: UwSurfaceMedicGear
   equipment:
     jumpsuit: UwJumpsuitSurface
+    head: UwHelmetSurface
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitSurfaceMedic
     back: UwBackpackSurface
@@ -151,6 +158,7 @@
   id: UwSurfaceLegionnaireGear
   equipment:
     jumpsuit: UwJumpsuitSurface
+    head: UwHelmetSurface
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitSurfaceLegionnaire
     back: UwBackpackSurface

@@ -12,6 +12,7 @@ public sealed partial class UwRoundSystem : EntitySystem
 {
     private static readonly TimeSpan HudInterval = TimeSpan.FromSeconds(0.25);
     private static readonly TimeSpan EndDelay = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan BreachEndDelay = TimeSpan.FromSeconds(8);
     private static readonly TimeSpan DefenseTime = TimeSpan.FromMinutes(5);
 
     [Dependency] private GameTicker _ticker = default!;
@@ -63,16 +64,16 @@ public sealed partial class UwRoundSystem : EntitySystem
         if (Phase != UwPhase.Assault)
             return;
 
-        End(Loc.GetString("uw-round-end-attackers", ("team", TeamName(Attacker))));
+        End(Loc.GetString("uw-round-end-attackers", ("team", TeamName(Attacker))), BreachEndDelay);
     }
 
-    private void End(string text)
+    private void End(string text, TimeSpan delay)
     {
         _timeLeft = Remaining(_timing.CurTime);
         Phase = UwPhase.Ended;
         SendHud();
 
-        Timer.Spawn(EndDelay, () =>
+        Timer.Spawn(delay, () =>
         {
             if (_ticker.RunLevel == GameRunLevel.InRound)
                 _ticker.EndRound(text);
@@ -94,7 +95,7 @@ public sealed partial class UwRoundSystem : EntitySystem
         {
             var text = Loc.GetString("uw-round-end-defenders", ("team", TeamName(UwJobs.Opposite(Attacker))));
             _chat.DispatchServerAnnouncement(text, UwColors.Of(UwJobs.Opposite(Attacker)));
-            End(text);
+            End(text, EndDelay);
         }
 
         if (now < _nextHud)
