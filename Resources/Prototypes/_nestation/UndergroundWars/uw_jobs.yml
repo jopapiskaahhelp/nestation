@@ -60,6 +60,7 @@
   storage:
     back:
     - MaterialWoodPlank10
+    - UwGauze5
 
 - type: startingGear
   id: UwDeepMinerGear
@@ -71,6 +72,9 @@
   inhand:
   - Pickaxe
   - UwWeaponRifleDeep
+  storage:
+    back:
+    - UwGauze5
 
 - type: startingGear
   id: UwDeepMedicGear
@@ -84,7 +88,7 @@
   - UwWeaponSmgDeep
   storage:
     back:
-    - Gauze
+    - MedkitCombatFilled
 
 - type: startingGear
   id: UwDeepLegionnaireGear
@@ -96,6 +100,9 @@
   inhand:
   - Pickaxe
   - UwWeaponSwordDeep
+  storage:
+    back:
+    - UwGauze5
 
 - type: startingGear
   id: UwSurfaceEngineerGear
@@ -110,6 +117,7 @@
   storage:
     back:
     - MaterialWoodPlank10
+    - UwGauze5
 
 - type: startingGear
   id: UwSurfaceMinerGear
@@ -121,6 +129,9 @@
   inhand:
   - Pickaxe
   - UwWeaponRifleSurface
+  storage:
+    back:
+    - UwGauze5
 
 - type: startingGear
   id: UwSurfaceMedicGear
@@ -134,7 +145,7 @@
   - UwWeaponSmgSurface
   storage:
     back:
-    - Gauze
+    - MedkitCombatFilled
 
 - type: startingGear
   id: UwSurfaceLegionnaireGear
@@ -146,6 +157,9 @@
   inhand:
   - Pickaxe
   - UwWeaponSwordSurface
+  storage:
+    back:
+    - UwGauze5
 
 - type: job
   id: UwDeepEngineer
@@ -153,7 +167,7 @@
   description: job-description-UwDeepEngineer
   playTimeTracker: JobUwDeepEngineer
   startingGear: UwDeepEngineerGear
-  icon: JobIconPassenger
+  icon: JobIconUwDeepEngineer
   supervisors: job-supervisors-uw
   canBeAntag: false
 
@@ -163,7 +177,7 @@
   description: job-description-UwDeepMiner
   playTimeTracker: JobUwDeepMiner
   startingGear: UwDeepMinerGear
-  icon: JobIconPassenger
+  icon: JobIconUwDeepMiner
   supervisors: job-supervisors-uw
   canBeAntag: false
 
@@ -173,7 +187,7 @@
   description: job-description-UwDeepMedic
   playTimeTracker: JobUwDeepMedic
   startingGear: UwDeepMedicGear
-  icon: JobIconPassenger
+  icon: JobIconUwDeepMedic
   supervisors: job-supervisors-uw
   canBeAntag: false
 
@@ -183,7 +197,7 @@
   description: job-description-UwDeepLegionnaire
   playTimeTracker: JobUwDeepLegionnaire
   startingGear: UwDeepLegionnaireGear
-  icon: JobIconPassenger
+  icon: JobIconUwDeepLegionnaire
   supervisors: job-supervisors-uw
   canBeAntag: false
 
@@ -193,7 +207,7 @@
   description: job-description-UwSurfaceEngineer
   playTimeTracker: JobUwSurfaceEngineer
   startingGear: UwSurfaceEngineerGear
-  icon: JobIconPassenger
+  icon: JobIconUwSurfaceEngineer
   supervisors: job-supervisors-uw
   canBeAntag: false
 
@@ -203,7 +217,7 @@
   description: job-description-UwSurfaceMiner
   playTimeTracker: JobUwSurfaceMiner
   startingGear: UwSurfaceMinerGear
-  icon: JobIconPassenger
+  icon: JobIconUwSurfaceMiner
   supervisors: job-supervisors-uw
   canBeAntag: false
 
@@ -213,7 +227,7 @@
   description: job-description-UwSurfaceMedic
   playTimeTracker: JobUwSurfaceMedic
   startingGear: UwSurfaceMedicGear
-  icon: JobIconPassenger
+  icon: JobIconUwSurfaceMedic
   supervisors: job-supervisors-uw
   canBeAntag: false
 
@@ -223,6 +237,6 @@
   description: job-description-UwSurfaceLegionnaire
   playTimeTracker: JobUwSurfaceLegionnaire
   startingGear: UwSurfaceLegionnaireGear
-  icon: JobIconPassenger
+  icon: JobIconUwSurfaceLegionnaire
   supervisors: job-supervisors-uw
   canBeAntag: false

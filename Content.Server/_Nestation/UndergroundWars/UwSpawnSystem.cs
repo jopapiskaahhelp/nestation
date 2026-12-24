@@ -1,4 +1,5 @@
 // Nestation New City CC BY-NC 3.0
+using Content.Shared._Nestation.Pain;
 using Content.Shared._Nestation.UndergroundWars;
 using Content.Shared.GameTicking;
 using Content.Shared.Shuttles.Systems;
@@ -61,6 +62,7 @@ public sealed partial class UwSpawnSystem : EntitySystem
             args.HumanoidCharacterProfile,
             args.Station);
 
+        RemComp<PainComponent>(mob);
         _team.GiveKpd(mob, team);
         EnsureComp<UwClassComponent>(mob).JobId = args.Job.Value.Id;
         _bound.BindAll(mob);

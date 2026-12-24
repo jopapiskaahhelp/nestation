@@ -19,6 +19,10 @@ public sealed partial class UwHudOverlay : Overlay
     private const float BarHeight = 16f;
     private const float FlagSpacing = 46f;
     private const float FlagRadius = 16f;
+    private const float TimerHalf = 120f;
+    private const float CollapseTime = 0.5f;
+    private const float FlashTime = 0.15f;
+    private const float ExpandTime = 0.45f;
 
     private static readonly TimeSpan StateTimeout = TimeSpan.FromSeconds(3.5);
     private static readonly TimeSpan BannerTime = TimeSpan.FromSeconds(10);
@@ -43,6 +47,7 @@ public sealed partial class UwHudOverlay : Overlay
     private TimeSpan _bannerStart;
     private UwPhase _lastPhase = UwPhase.Capture;
     private UwTeam _lastTeam;
+    private TimeSpan _morphStart;
 
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 
@@ -60,9 +65,16 @@ public sealed partial class UwHudOverlay : Overlay
         _small = new VectorFont(font, 16);
     }
 
-    public void SetState(UwHudStateEvent state)
+    public bool SetState(UwHudStateEvent state)
     {
         var now = _timing.RealTime;
+        var fresh = _state != null && now - _received <= StateTimeout;
+        var started = fresh && _lastPhase == UwPhase.Capture && state.Phase == UwPhase.Assault;
+
+        if (started)
+            _morphStart = now;
+        else if (!fresh)
+            _morphStart = now - TimeSpan.FromSeconds(CollapseTime + FlashTime + ExpandTime);
 
         if (state.Phase != _lastPhase || state.Team != _lastTeam || now - _received > StateTimeout)
             _bannerStart = now;
@@ -71,6 +83,7 @@ public sealed partial class UwHudOverlay : Overlay
         _lastTeam = state.Team;
         _state = state;
         _received = now;
+        return started;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -85,7 +98,10 @@ public sealed partial class UwHudOverlay : Overlay
         var cx = width / 2f;
         const float top = 12f;
 
-        DrawPanel(handle, state, cx, top);
+        if (state.Phase == UwPhase.Capture)
+            DrawPanel(handle, state, cx, top);
+        else
+            DrawMorph(handle, state, cx, top);
 
         if (state.Phase != UwPhase.Assault || state.Team == UwTeam.None)
             return;
@@ -97,6 +113,70 @@ public sealed partial class UwHudOverlay : Overlay
             DrawCentered(handle, _big, banner, width, height * 0.3f, color);
         else
             DrawCentered(handle, _small, banner, width, top + PanelHeight + 6f, color);
+    }
+
+    private void DrawMorph(DrawingHandleScreen handle, UwHudStateEvent state, float cx, float top)
+    {
+        var t = (float) (_timing.RealTime - _morphStart).TotalSeconds;
+
+        if (t < CollapseTime)
+        {
+            var k = Math.Clamp(t / CollapseTime, 0f, 1f);
+            var scale = 1f - k * k * k;
+            handle.SetTransform(Matrix3x2.CreateScale(new Vector2(scale, 1f), new Vector2(cx, top)));
+            DrawPanel(handle, state, cx, top);
+            handle.SetTransform(Matrix3x2.Identity);
+
+            var half = PanelHalf * scale;
+            var edge = Color.White.WithAlpha(0.4f + 0.6f * k);
+            handle.DrawRect(new UIBox2(cx - half - 3f, top, cx - half, top + PanelHeight), edge);
+            handle.DrawRect(new UIBox2(cx + half, top, cx + half + 3f, top + PanelHeight), edge);
+            return;
+        }
+
+        if (t < CollapseTime + FlashTime)
+        {
+            var k = (t - CollapseTime) / FlashTime;
+            var mid = top + PanelHeight / 2f;
+            var half = PanelHeight / 2f * (1f + 0.5f * MathF.Sin(k * MathF.PI));
+            handle.DrawRect(new UIBox2(cx - 9f, mid - half, cx + 9f, mid + half), Color.White.WithAlpha(0.25f));
+            handle.DrawRect(new UIBox2(cx - 3f, mid - half, cx + 3f, mid + half), Color.White);
+            return;
+        }
+
+        var grow = Math.Clamp((t - CollapseTime - FlashTime) / ExpandTime, 0f, 1f) - 1f;
+        var size = 1f + 2.7f * grow * grow * grow + 1.7f * grow * grow;
+        handle.SetTransform(Matrix3x2.CreateScale(new Vector2(size, 1f), new Vector2(cx, top)));
+        DrawTimer(handle, state, cx, top);
+        handle.SetTransform(Matrix3x2.Identity);
+    }
+
+    private void DrawTimer(DrawingHandleScreen handle, UwHudStateEvent state, float cx, float top)
+    {
+        var left = state.TimeLeft;
+        if (state.Phase == UwPhase.Assault)
+            left -= (float) (_timing.RealTime - _received).TotalSeconds;
+
+        var seconds = (int) MathF.Ceiling(MathF.Max(0f, left));
+        var urgent = state.Phase == UwPhase.Assault && seconds <= 30;
+        var pulse = urgent ? 0.5f + 0.5f * MathF.Sin((float) _timing.RealTime.TotalSeconds * 8f) : 0f;
+        var defender = UwColors.Of(UwJobs.Opposite(state.Attacker));
+        var border = urgent ? Color.InterpolateBetween(defender, Color.Red, pulse) : defender;
+
+        var panel = new UIBox2(cx - TimerHalf, top, cx + TimerHalf, top + PanelHeight);
+        handle.DrawRect(panel, PanelColor);
+        handle.DrawRect(panel, border, false);
+        handle.DrawRect(new UIBox2(panel.Left, panel.Bottom - 4f, panel.Right, panel.Bottom), border);
+
+        var title = _loc.GetString("uw-hud-timer").ToUpperInvariant();
+        var titleDim = handle.GetDimensions(_name, title, 1f);
+        handle.DrawString(_name, new Vector2(cx - titleDim.X / 2f, top + 6f), title, Color.White.WithAlpha(0.85f));
+
+        var time = $"{seconds / 60:00}:{seconds % 60:00}";
+        var timeDim = handle.GetDimensions(_big, time, 1f);
+        var pos = new Vector2(cx - timeDim.X / 2f, top + 26f);
+        handle.DrawString(_big, pos + new Vector2(2f, 2f), time, Shadow);
+        handle.DrawString(_big, pos, time, urgent ? Color.InterpolateBetween(Color.White, Color.Red, pulse) : Color.White);
     }
 
     private void DrawPanel(DrawingHandleScreen handle, UwHudStateEvent state, float cx, float top)

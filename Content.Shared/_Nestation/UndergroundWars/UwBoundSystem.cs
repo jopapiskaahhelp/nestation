@@ -54,10 +54,10 @@ public sealed partial class UwBoundSystem : EntitySystem
         if (holder == owner)
             return;
 
-        if (HasComp<UwBackpackComponent>(holder)
-            && TryComp<UwBoundComponent>(holder, out var bag)
+        if (TryComp<UwBoundComponent>(holder, out var bag)
             && bag.BoundTo == owner
-            && IsOnBack(holder, owner))
+            && HasComp<StorageComponent>(holder)
+            && (!HasComp<UwBackpackComponent>(holder) || IsOnBack(holder, owner)))
         {
             return;
         }

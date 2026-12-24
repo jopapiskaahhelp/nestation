@@ -1,5 +1,13 @@
 # Nestation New City CC BY-NC 3.0
 - type: entity
+  parent: Gauze
+  id: UwGauze5
+  suffix: 5
+  components:
+  - type: Stack
+    count: 5
+
+- type: entity
   parent: ClothingBackpack
   id: UwBackpackBase
   abstract: true

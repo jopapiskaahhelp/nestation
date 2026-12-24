@@ -45,8 +45,9 @@ public sealed class UwHudStateEvent : EntityEventArgs
     public int SurfaceScore;
     public int WinScore;
     public List<UwHudFlag> Flags;
+    public float TimeLeft;
 
-    public UwHudStateEvent(UwPhase phase, UwTeam team, UwTeam attacker, int deepScore, int surfaceScore, int winScore, List<UwHudFlag> flags)
+    public UwHudStateEvent(UwPhase phase, UwTeam team, UwTeam attacker, int deepScore, int surfaceScore, int winScore, List<UwHudFlag> flags, float timeLeft)
     {
         Phase = phase;
         Team = team;
@@ -55,5 +56,6 @@ public sealed class UwHudStateEvent : EntityEventArgs
         SurfaceScore = surfaceScore;
         WinScore = winScore;
         Flags = flags;
+        TimeLeft = timeLeft;
     }
 }

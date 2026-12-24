@@ -12,6 +12,7 @@ public sealed partial class UwRoundSystem : EntitySystem
 {
     private static readonly TimeSpan HudInterval = TimeSpan.FromSeconds(0.25);
     private static readonly TimeSpan EndDelay = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan DefenseTime = TimeSpan.FromMinutes(5);
 
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private IChatManager _chat = default!;
@@ -21,6 +22,8 @@ public sealed partial class UwRoundSystem : EntitySystem
     [Dependency] private UwTeamSystem _team = default!;
 
     private TimeSpan _nextHud;
+    private TimeSpan _defenseEnd;
+    private float _timeLeft;
 
     public UwPhase Phase { get; private set; }
     public UwTeam Attacker { get; private set; }
@@ -37,12 +40,16 @@ public sealed partial class UwRoundSystem : EntitySystem
     {
         Phase = UwPhase.Capture;
         Attacker = UwTeam.None;
+        _defenseEnd = TimeSpan.Zero;
+        _timeLeft = 0f;
     }
 
     private void OnLocked(ref UwPointsLockedEvent ev)
     {
         Phase = UwPhase.Assault;
         Attacker = ev.Attacker;
+        _defenseEnd = _timing.CurTime + DefenseTime;
+        _timeLeft = (float) DefenseTime.TotalSeconds;
 
         _chat.DispatchServerAnnouncement(
             Loc.GetString("uw-assault-start", ("team", TeamName(ev.Attacker)), ("score", UwCaptureSystem.WinScore)),
@@ -56,10 +63,15 @@ public sealed partial class UwRoundSystem : EntitySystem
         if (Phase != UwPhase.Assault)
             return;
 
+        End(Loc.GetString("uw-round-end-attackers", ("team", TeamName(Attacker))));
+    }
+
+    private void End(string text)
+    {
+        _timeLeft = Remaining(_timing.CurTime);
         Phase = UwPhase.Ended;
         SendHud();
 
-        var text = Loc.GetString("uw-round-end-attackers", ("team", TeamName(Attacker)));
         Timer.Spawn(EndDelay, () =>
         {
             if (_ticker.RunLevel == GameRunLevel.InRound)
@@ -67,11 +79,24 @@ public sealed partial class UwRoundSystem : EntitySystem
         });
     }
 
+    private float Remaining(TimeSpan now)
+    {
+        return MathF.Max(0f, (float) (_defenseEnd - now).TotalSeconds);
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
         var now = _timing.CurTime;
+
+        if (Phase == UwPhase.Assault && now >= _defenseEnd)
+        {
+            var text = Loc.GetString("uw-round-end-defenders", ("team", TeamName(UwJobs.Opposite(Attacker))));
+            _chat.DispatchServerAnnouncement(text, UwColors.Of(UwJobs.Opposite(Attacker)));
+            End(text);
+        }
+
         if (now < _nextHud)
             return;
 
@@ -115,7 +140,8 @@ public sealed partial class UwRoundSystem : EntitySystem
                 Math.Min(_capture.DeepScore, UwCaptureSystem.WinScore),
                 Math.Min(_capture.SurfaceScore, UwCaptureSystem.WinScore),
                 UwCaptureSystem.WinScore,
-                flags);
+                flags,
+                Phase == UwPhase.Assault ? Remaining(now) : _timeLeft);
 
             RaiseNetworkEvent(ev, session);
         }

@@ -1,4 +1,5 @@
 // Nestation New City CC BY-NC 3.0
+using Content.Client.UserInterface.Systems.Ghost.Widgets;
 using Content.Shared._Nestation.UndergroundWars;
 using Content.Shared.Ghost.Components;
 using Robust.Client.Graphics;
@@ -41,13 +42,9 @@ public sealed partial class UwRespawnSystem : EntitySystem
         _panel = new PanelContainer
         {
             PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#0b0c0f").WithAlpha(0.8f) },
-            HorizontalAlignment = Control.HAlignment.Center,
-            VerticalAlignment = Control.VAlignment.Bottom,
-            Margin = new Thickness(0, 0, 0, 150),
             Visible = false,
         };
         _panel.AddChild(box);
-        _ui.WindowRoot.AddChild(_panel);
     }
 
     public override void Shutdown()
@@ -65,11 +62,15 @@ public sealed partial class UwRespawnSystem : EntitySystem
 
         if (!_hud.Active
             || _player.LocalEntity is not { } entity
-            || !HasComp<GhostComponent>(entity))
+            || !HasComp<GhostComponent>(entity)
+            || _ui.GetActiveUIWidgetOrNull<GhostGui>()?.Parent is not { } parent)
         {
             _panel.Visible = false;
             return;
         }
+
+        if (_panel.Parent != parent)
+            Attach(_panel, parent);
 
         if (_ghost != entity)
         {
@@ -84,5 +85,16 @@ public sealed partial class UwRespawnSystem : EntitySystem
         _label.Text = left > 0
             ? Loc.GetString("uw-respawn-wait", ("seconds", left))
             : Loc.GetString("uw-respawn-ready");
+    }
+
+    private static void Attach(Control panel, Control parent)
+    {
+        panel.Orphan();
+        parent.AddChild(panel);
+        LayoutContainer.SetAnchorPreset(panel, LayoutContainer.LayoutPreset.CenterBottom);
+        LayoutContainer.SetGrowHorizontal(panel, LayoutContainer.GrowDirection.Both);
+        LayoutContainer.SetGrowVertical(panel, LayoutContainer.GrowDirection.Begin);
+        LayoutContainer.SetMarginTop(panel, -124f);
+        LayoutContainer.SetMarginBottom(panel, -124f);
     }
 }

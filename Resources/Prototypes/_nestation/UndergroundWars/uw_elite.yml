@@ -1,0 +1,38 @@
+# Nestation New City CC BY-NC 3.0
+- type: entity
+  parent: MobHuman
+  id: UwEliteGuard
+  name: страж врат
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      900: Dead
+  - type: Destructible
+    thresholds: []
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 5
+
+- type: startingGear
+  id: UwEliteDeepGear
+  equipment:
+    jumpsuit: UwJumpsuitDeep
+    shoes: ClothingShoesColorBlack
+    mask: ClothingMaskNinja
+    outerClothing: UwSuitDeepLegionnaire
+  inhand:
+  - UwWeaponSwordDeep
+
+- type: startingGear
+  id: UwEliteSurfaceGear
+  equipment:
+    jumpsuit: UwJumpsuitSurface
+    shoes: ClothingShoesColorBlack
+    mask: ClothingMaskNinja
+    outerClothing: UwSuitSurfaceLegionnaire
+  inhand:
+  - UwWeaponSwordSurface

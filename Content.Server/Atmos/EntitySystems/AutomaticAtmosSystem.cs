@@ -1,3 +1,5 @@
+// Nestation New City CC BY-NC 3.0
+using Content.Server._Nestation.UndergroundWars;
 using Content.Server.Shuttles.Systems;
 using Content.Shared.Atmos.Components;
 using Robust.Shared.Map.Components;
@@ -22,6 +24,9 @@ public sealed partial class AutomaticAtmosSystem : EntitySystem
     private void OnMassDataChanged(Entity<MapGridComponent> ent, ref MassDataChangedEvent ev)
     {
         if (_atmosphereSystem.HasAtmosphere(ent))
+            return;
+
+        if (Transform(ent).MapUid is { } map && HasComp<UwNoAtmosComponent>(map))
             return;
 
         // We can't actually count how many tiles there are efficiently, so instead estimate with the mass.

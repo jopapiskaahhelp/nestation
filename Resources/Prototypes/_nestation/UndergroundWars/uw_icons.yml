@@ -1,0 +1,72 @@
+# Nestation New City CC BY-NC 3.0
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUwDeepEngineer
+  icon:
+    sprite: /Textures/_nestation/UndergroundWars/job_icons.rsi
+    state: deep_engineer
+  jobName: job-name-UwDeepEngineer
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUwDeepMiner
+  icon:
+    sprite: /Textures/_nestation/UndergroundWars/job_icons.rsi
+    state: deep_miner
+  jobName: job-name-UwDeepMiner
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUwDeepMedic
+  icon:
+    sprite: /Textures/_nestation/UndergroundWars/job_icons.rsi
+    state: deep_medic
+  jobName: job-name-UwDeepMedic
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUwDeepLegionnaire
+  icon:
+    sprite: /Textures/_nestation/UndergroundWars/job_icons.rsi
+    state: deep_legionnaire
+  jobName: job-name-UwDeepLegionnaire
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUwSurfaceEngineer
+  icon:
+    sprite: /Textures/_nestation/UndergroundWars/job_icons.rsi
+    state: surface_engineer
+  jobName: job-name-UwSurfaceEngineer
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUwSurfaceMiner
+  icon:
+    sprite: /Textures/_nestation/UndergroundWars/job_icons.rsi
+    state: surface_miner
+  jobName: job-name-UwSurfaceMiner
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUwSurfaceMedic
+  icon:
+    sprite: /Textures/_nestation/UndergroundWars/job_icons.rsi
+    state: surface_medic
+  jobName: job-name-UwSurfaceMedic
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUwSurfaceLegionnaire
+  icon:
+    sprite: /Textures/_nestation/UndergroundWars/job_icons.rsi
+    state: surface_legionnaire
+  jobName: job-name-UwSurfaceLegionnaire
+  isCrewJob: false
