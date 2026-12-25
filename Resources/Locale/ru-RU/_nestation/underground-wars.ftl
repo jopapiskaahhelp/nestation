@@ -22,12 +22,31 @@ uw-cmd-givekpd-failed = Не удалось выдать КПК.
 uw-hud-attack = Взорвите вражеские врата
 uw-hud-defend = Обороняйте свои врата
 
-uw-assault-start = Фракция { $team } набрала { $score } очков и переходит в нападение. Взорвите вражеские врата!
-uw-round-end-attackers = Победа фракции { $team }: вражеские врата взорваны.
+uw-assault-start = Фракция «{ $team }» набрала { $score } очков и переходит в нападение. Взорвите вражеские врата!
+uw-round-end-attackers = Победа фракции «{ $team }»: вражеские врата взорваны.
 
-uw-round-end-defenders = Победа фракции { $team }: врата удержаны.
+uw-round-end-defenders = Победа фракции «{ $team }»: врата удержаны.
 uw-hud-timer = Оборона врат
-uw-juggernaut-granted = { $name } становится джаггернаутом фракции { $team }.
+uw-boundary-warning = Вернитесь в зону сражения
+uw-outro-deep-breach = Глубинные смогли отбить поверхностных с подземных земель обратно на поверхность.
+uw-outro-deep-hold = Глубинные защитили свои врата и не пустили поверхностных дальше, война перешла в затяжную фазу.
+uw-outro-surface-breach = Поверхностные нанесли сокрушительное поражение глубинным и захватили подземелье.
+uw-outro-surface-hold = Поверхностные не смогли захватить подземелье, но и не отступили обратно, война перешла в затяжную фазу.
+uw-outro-total = { $count ->
+    [one] Общие потери на подземной войне составили { $count } человек
+    [few] Общие потери на подземной войне составили { $count } человека
+   *[many] Общие потери на подземной войне составили { $count } человек
+}
+uw-outro-from = Из них:
+uw-outro-deep = { $count ->
+    [one] { $count } глубинный
+   *[many] { $count } глубинных
+}
+uw-outro-surface = { $count ->
+    [one] { $count } поверхностный
+   *[many] { $count } поверхностных
+}
+uw-juggernaut-granted = { $name } становится джаггернаутом фракции «{ $team }».
 uw-juggernaut-popup = Ты джаггернаут!
 uw-score-title = Лучшие бойцы
 uw-score-row = { $place }. { $name } ({ $team }), убийств: { $kills }
@@ -37,7 +56,7 @@ uw-gate-defender = Обороняющиеся не могут взрывать �
 uw-gate-own = Свои врата взрывать нельзя.
 uw-gate-busy = Бомба на этих вратах уже закладывается.
 uw-gate-start = Вы начинаете закладывать бомбу.
-uw-gate-bomb-planting = Фракция { $team } закладывает бомбу на вражеские врата.
+uw-gate-bomb-planting = Фракция «{ $team }» закладывает бомбу на вражеские врата.
 uw-gate-bomb-stopped = Закладка бомбы прервана.
 
 department-UwDeep = Глубинные

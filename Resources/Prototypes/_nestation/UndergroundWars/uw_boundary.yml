@@ -1,0 +1,29 @@
+# Nestation New City CC BY-NC 3.0
+- type: shader
+  id: UwBoundaryGrey
+  kind: source
+  path: "/Textures/Shaders/_nestation/uw_grey.swsl"
+
+- type: entity
+  parent: MarkerBase
+  id: UwBoundaryDeep
+  name: граница глубинных
+  description: Ставится сплошной линией поперёк всей карты, за ней находится база фракции.
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/job_icons.rsi
+    state: deep_legionnaire
+  - type: UwBoundary
+    team: Deep
+
+- type: entity
+  parent: MarkerBase
+  id: UwBoundarySurface
+  name: граница поверхностных
+  description: Ставится сплошной линией поперёк всей карты, за ней находится база фракции.
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/job_icons.rsi
+    state: surface_legionnaire
+  - type: UwBoundary
+    team: Surface

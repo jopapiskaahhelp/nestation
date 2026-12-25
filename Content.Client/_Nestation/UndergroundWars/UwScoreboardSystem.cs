@@ -27,14 +27,6 @@ public sealed partial class UwScoreboardSystem : EntitySystem
         Clear();
     }
 
-    public override void FrameUpdate(float frameTime)
-    {
-        base.FrameUpdate(frameTime);
-
-        if (_button?.Parent is { } parent && _button.GetPositionInParent() != parent.ChildCount - 1)
-            _button.SetPositionLast();
-    }
-
     private void Clear()
     {
         _window?.Close();
@@ -83,7 +75,7 @@ public sealed partial class UwScoreboardSystem : EntitySystem
                 window.OpenCentered();
         };
 
-        _ui.StateRoot.AddChild(_button);
+        _ui.PopupRoot.AddChild(_button);
         LayoutContainer.SetAnchorPreset(_button, LayoutContainer.LayoutPreset.CenterLeft);
         LayoutContainer.SetGrowVertical(_button, LayoutContainer.GrowDirection.Both);
         LayoutContainer.SetMarginLeft(_button, 10f);

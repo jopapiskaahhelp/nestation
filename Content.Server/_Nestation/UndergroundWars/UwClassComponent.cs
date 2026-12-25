@@ -12,4 +12,5 @@ public sealed partial class UwClassComponent : Component
     public NetUserId? User;
     public NetUserId? LastAttacker;
     public TimeSpan LastHit;
+    public bool Lost;
 }

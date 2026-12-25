@@ -11,10 +11,11 @@ namespace Content.Server._Nestation.UndergroundWars;
 public sealed partial class UwRoundSystem : EntitySystem
 {
     private static readonly TimeSpan HudInterval = TimeSpan.FromSeconds(0.25);
-    private static readonly TimeSpan EndDelay = TimeSpan.FromSeconds(3);
-    private static readonly TimeSpan BreachEndDelay = TimeSpan.FromSeconds(8);
+    private static readonly TimeSpan HoldOutroDelay = TimeSpan.FromSeconds(1.5);
+    private static readonly TimeSpan BreachOutroDelay = TimeSpan.FromSeconds(4.5);
     private static readonly TimeSpan DefenseTime = TimeSpan.FromMinutes(5);
 
+    [Dependency] private UwScoreSystem _score = default!;
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -64,19 +65,34 @@ public sealed partial class UwRoundSystem : EntitySystem
         if (Phase != UwPhase.Assault)
             return;
 
-        End(Loc.GetString("uw-round-end-attackers", ("team", TeamName(Attacker))), BreachEndDelay);
+        End(Loc.GetString("uw-round-end-attackers", ("team", TeamName(Attacker))), Attacker, true);
     }
 
-    private void End(string text, TimeSpan delay)
+    private void End(string text, UwTeam winner, bool breach)
     {
         _timeLeft = Remaining(_timing.CurTime);
         Phase = UwPhase.Ended;
         SendHud();
 
-        Timer.Spawn(delay, () =>
+        var round = _ticker.RoundId;
+        Timer.Spawn(breach ? BreachOutroDelay : HoldOutroDelay, () =>
         {
-            if (_ticker.RunLevel == GameRunLevel.InRound)
-                _ticker.EndRound(text);
+            if (_ticker.RunLevel != GameRunLevel.InRound || _ticker.RoundId != round)
+                return;
+
+            RaiseNetworkEvent(new UwOutroEvent
+            {
+                Winner = winner,
+                Breach = breach,
+                DeepLosses = _score.Losses(UwTeam.Deep),
+                SurfaceLosses = _score.Losses(UwTeam.Surface),
+            });
+
+            Timer.Spawn(TimeSpan.FromSeconds(UwOutroEvent.Duration), () =>
+            {
+                if (_ticker.RunLevel == GameRunLevel.InRound && _ticker.RoundId == round)
+                    _ticker.EndRound(text);
+            });
         });
     }
 
@@ -95,7 +111,7 @@ public sealed partial class UwRoundSystem : EntitySystem
         {
             var text = Loc.GetString("uw-round-end-defenders", ("team", TeamName(UwJobs.Opposite(Attacker))));
             _chat.DispatchServerAnnouncement(text, UwColors.Of(UwJobs.Opposite(Attacker)));
-            End(text, EndDelay);
+            End(text, UwJobs.Opposite(Attacker), false);
         }
 
         if (now < _nextHud)
