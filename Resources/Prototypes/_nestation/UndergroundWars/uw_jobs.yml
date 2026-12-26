@@ -51,7 +51,7 @@
   id: UwDeepEngineerGear
   equipment:
     jumpsuit: UwJumpsuitDeep
-    head: UwHelmetDeep
+    head: UwHelmetDeepEngineer
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitDeepEngineer
     back: UwBackpackDeep
@@ -67,7 +67,7 @@
   id: UwDeepMinerGear
   equipment:
     jumpsuit: UwJumpsuitDeep
-    head: UwHelmetDeep
+    head: UwHelmetDeepMiner
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitDeepMiner
     back: UwBackpackDeep
@@ -82,13 +82,13 @@
   id: UwDeepMedicGear
   equipment:
     jumpsuit: UwJumpsuitDeep
-    head: UwHelmetDeep
+    head: UwHelmetDeepMedic
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitDeepMedic
     back: UwBackpackDeep
   inhand:
   - Pickaxe
-  - UwWeaponSmgDeep
+  - UwFlamethrowerDeep
   storage:
     back:
     - MedkitCombatFilled
@@ -97,10 +97,12 @@
   id: UwDeepLegionnaireGear
   equipment:
     jumpsuit: UwJumpsuitDeep
-    head: UwHelmetDeep
+    head: UwHelmetDeepLegionnaire
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitDeepLegionnaire
     back: UwBackpackDeep
+    pocket1: UwThrowingKnife
+    pocket2: UwThrowingKnife
   inhand:
   - Pickaxe
   - UwWeaponSwordDeep
@@ -112,7 +114,7 @@
   id: UwSurfaceEngineerGear
   equipment:
     jumpsuit: UwJumpsuitSurface
-    head: UwHelmetSurface
+    head: UwHelmetSurfaceEngineer
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitSurfaceEngineer
     back: UwBackpackSurface
@@ -128,7 +130,7 @@
   id: UwSurfaceMinerGear
   equipment:
     jumpsuit: UwJumpsuitSurface
-    head: UwHelmetSurface
+    head: UwHelmetSurfaceMiner
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitSurfaceMiner
     back: UwBackpackSurface
@@ -143,13 +145,13 @@
   id: UwSurfaceMedicGear
   equipment:
     jumpsuit: UwJumpsuitSurface
-    head: UwHelmetSurface
+    head: UwHelmetSurfaceMedic
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitSurfaceMedic
     back: UwBackpackSurface
   inhand:
   - Pickaxe
-  - UwWeaponSmgSurface
+  - UwFlamethrowerSurface
   storage:
     back:
     - MedkitCombatFilled
@@ -158,10 +160,12 @@
   id: UwSurfaceLegionnaireGear
   equipment:
     jumpsuit: UwJumpsuitSurface
-    head: UwHelmetSurface
+    head: UwHelmetSurfaceLegionnaire
     shoes: ClothingShoesColorBlack
     outerClothing: UwSuitSurfaceLegionnaire
     back: UwBackpackSurface
+    pocket1: UwThrowingKnife
+    pocket2: UwThrowingKnife
   inhand:
   - Pickaxe
   - UwWeaponSwordSurface

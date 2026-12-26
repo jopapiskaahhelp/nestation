@@ -1,0 +1,83 @@
+# Nestation New City CC BY-NC 3.0
+- type: entity
+  parent: BaseItem
+  id: UwFlamethrowerBase
+  abstract: true
+  name: огнемет
+  description: Баллона хватает на шесть секунд непрерывного огня, полностью он восполняется за двенадцать.
+  components:
+  - type: Sprite
+    state: base
+  - type: Item
+    size: Large
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Gun
+    fireRate: 10
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    minAngle: 4
+    maxAngle: 14
+    angleIncrease: 1
+    angleDecay: 10
+    projectileSpeed: 11
+    soundGunshot:
+      path: /Audio/_Nestation/UndergroundWars/flame_burst.ogg
+      params:
+        volume: -6
+        variation: 0.15
+  - type: BasicEntityAmmoProvider
+    proto: UwFlameProjectile
+  - type: UwFlamethrower
+    burnTime: 6
+    refillTime: 12
+
+- type: entity
+  parent: UwFlamethrowerBase
+  id: UwFlamethrowerDeep
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Weapons/deep_flamethrower.rsi
+  - type: Item
+    sprite: _nestation/UndergroundWars/Weapons/deep_flamethrower.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Weapons/deep_flamethrower.rsi
+
+- type: entity
+  parent: UwFlamethrowerBase
+  id: UwFlamethrowerSurface
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Weapons/surface_flamethrower.rsi
+  - type: Item
+    sprite: _nestation/UndergroundWars/Weapons/surface_flamethrower.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Weapons/surface_flamethrower.rsi
+
+- type: entity
+  parent: BaseBullet
+  id: UwFlameProjectile
+  categories: [ HideSpawnMenu ]
+  name: пламя
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/magic.rsi
+    layers:
+    - state: fireball
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Heat: 4
+  - type: TimedDespawn
+    lifetime: 0.45
+  - type: PointLight
+    color: "#ff7a1a"
+    radius: 2
+    energy: 3
+  - type: IgniteOnCollide
+    fireStacks: 0.15

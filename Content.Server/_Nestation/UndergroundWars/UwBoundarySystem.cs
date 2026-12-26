@@ -15,7 +15,7 @@ namespace Content.Server._Nestation.UndergroundWars;
 public sealed partial class UwBoundarySystem : EntitySystem
 {
     private static readonly TimeSpan Interval = TimeSpan.FromSeconds(0.25);
-    private static readonly TimeSpan ReturnTime = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan ReturnTime = TimeSpan.FromSeconds(5);
     private static readonly Vector2i[] Steps = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
 
     [Dependency] private IGameTiming _timing = default!;

@@ -131,6 +131,9 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
             return;
         }
 
+        if (altDown == BoundKeyState.Down && HasComp<Content.Shared._Nestation.UndergroundWars.UwThrowingKnifeComponent>(weaponUid))
+            return;
+
         // Heavy attack.
         if (altDown == BoundKeyState.Down)
         {

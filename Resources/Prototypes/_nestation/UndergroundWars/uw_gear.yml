@@ -361,6 +361,9 @@
       types:
         Slash: 60
   - type: BayonetCharge
+    speedMultiplier: 1.4
+    defaultCritMultiplier: 1
+  - type: UwSpeedCharge
   - type: ItemSlots
     slots:
       gun_bayonet:
@@ -481,3 +484,105 @@
     sprite: _nestation/UndergroundWars/Weapons/surface_legionnaire.rsi
   - type: Clothing
     sprite: _nestation/UndergroundWars/Weapons/surface_legionnaire.rsi
+
+- type: entity
+  parent: BaseThrowingKnife
+  id: UwThrowingKnife
+  name: метательный нож
+  description: ЛКМ в боевом режиме бьёт вблизи, ПКМ бросает.
+  components:
+  - type: UwThrowingKnife
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 1.5
+    damage:
+      types:
+        Slash: 12
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: DamageOtherOnHit
+    ignoreResistances: false
+    damage:
+      types:
+        Slash: 15
+        Piercing: 30
+
+- type: entity
+  parent: UwHelmetDeep
+  id: UwHelmetDeepEngineer
+  name: шлем инженера (глубинных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Helmets/deep_engineer.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Helmets/deep_engineer.rsi
+
+- type: entity
+  parent: UwHelmetDeep
+  id: UwHelmetDeepMiner
+  name: шлем шахтёра (глубинных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Helmets/deep_miner.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Helmets/deep_miner.rsi
+
+- type: entity
+  parent: UwHelmetDeep
+  id: UwHelmetDeepMedic
+  name: шлем медика (глубинных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Helmets/deep_medic.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Helmets/deep_medic.rsi
+
+- type: entity
+  parent: UwHelmetDeep
+  id: UwHelmetDeepLegionnaire
+  name: шлем легионера (глубинных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Helmets/deep_legionnaire.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Helmets/deep_legionnaire.rsi
+
+- type: entity
+  parent: UwHelmetSurface
+  id: UwHelmetSurfaceEngineer
+  name: шлем инженера (поверхностных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Helmets/surface_engineer.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Helmets/surface_engineer.rsi
+
+- type: entity
+  parent: UwHelmetSurface
+  id: UwHelmetSurfaceMiner
+  name: шлем шахтёра (поверхностных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Helmets/surface_miner.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Helmets/surface_miner.rsi
+
+- type: entity
+  parent: UwHelmetSurface
+  id: UwHelmetSurfaceMedic
+  name: шлем медика (поверхностных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Helmets/surface_medic.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Helmets/surface_medic.rsi
+
+- type: entity
+  parent: UwHelmetSurface
+  id: UwHelmetSurfaceLegionnaire
+  name: шлем легионера (поверхностных)
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/Helmets/surface_legionnaire.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/Helmets/surface_legionnaire.rsi
