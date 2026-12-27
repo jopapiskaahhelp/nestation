@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-3.0",
+  "copyright": "Drawn for Nestation New City",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "spawn_surface_deep1"
+    },
+    {
+      "name": "spawn_surface_deep2"
+    },
+    {
+      "name": "spawn_surface_surface1"
+    },
+    {
+      "name": "spawn_surface_surface2"
+    },
+    {
+      "name": "spawn_throne_deep1"
+    },
+    {
+      "name": "spawn_throne_deep2"
+    },
+    {
+      "name": "spawn_throne_surface1"
+    },
+    {
+      "name": "spawn_throne_surface2"
+    },
+    {
+      "name": "path1"
+    },
+    {
+      "name": "path2"
+    },
+    {
+      "name": "path3"
+    },
+    {
+      "name": "path4"
+    },
+    {
+      "name": "path5"
+    },
+    {
+      "name": "path6"
+    },
+    {
+      "name": "path7"
+    },
+    {
+      "name": "path8"
+    },
+    {
+      "name": "boundary_deep1"
+    },
+    {
+      "name": "boundary_deep2"
+    },
+    {
+      "name": "boundary_surface1"
+    },
+    {
+      "name": "boundary_surface2"
+    },
+    {
+      "name": "king_spawn"
+    }
+  ]
+}

@@ -18,6 +18,8 @@ public sealed partial class UwSpawnSystem : EntitySystem
     [Dependency] private UwTeamSystem _team = default!;
     [Dependency] private UwRoundSystem _round = default!;
     [Dependency] private UwBoundSystem _bound = default!;
+    [Dependency] private UwMineSystem _mines = default!;
+    [Dependency] private UwSiegeSystem _siege = default!;
 
     public override void Initialize()
     {
@@ -40,15 +42,23 @@ public sealed partial class UwSpawnSystem : EntitySystem
         var startKind = team == UwTeam.Deep ? UwSpawnKind.DeepStart : UwSpawnKind.SurfaceStart;
         var useCaptured = _round.Phase != UwPhase.Capture && team == _round.Attacker;
 
-        var positions = useCaptured
-            ? Collect(UwSpawnKind.Captured, args.Station)
-            : new List<EntityCoordinates>();
+        List<EntityCoordinates> positions;
+        if (_round.Phase is UwPhase.Transition or UwPhase.Siege)
+        {
+            positions = _siege.Spawns(_round.Stage, team, _round.Step);
+        }
+        else
+        {
+            positions = useCaptured
+                ? Collect(UwSpawnKind.Captured, args.Station)
+                : new List<EntityCoordinates>();
 
-        if (positions.Count == 0)
-            positions = Collect(startKind, args.Station);
+            if (positions.Count == 0)
+                positions = Collect(startKind, args.Station);
 
-        if (positions.Count == 0)
-            positions = Collect(startKind, null);
+            if (positions.Count == 0)
+                positions = Collect(startKind, null);
+        }
 
         if (positions.Count == 0)
         {
@@ -66,6 +76,10 @@ public sealed partial class UwSpawnSystem : EntitySystem
         _team.GiveKpd(mob, team);
         EnsureComp<UwClassComponent>(mob).JobId = args.Job.Value.Id;
         _bound.BindAll(mob);
+
+        if (args.Job.Value.Id.EndsWith("Miner", StringComparison.Ordinal))
+            _mines.Grant(mob);
+
         args.SpawnResult = mob;
     }
 

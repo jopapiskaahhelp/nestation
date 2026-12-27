@@ -1,0 +1,144 @@
+# Nestation New City CC BY-NC 3.0
+- type: entity
+  parent: UwFlag
+  id: UwStageFlagSurfaceB
+  name: флаг Б
+  suffix: Подземелье, поверхность, первый
+  components:
+  - type: UwFlag
+    point: Б
+    stage: Surface
+    order: 1
+    owner: Deep
+    state: Raised
+    locked: true
+
+- type: entity
+  parent: UwFlag
+  id: UwStageFlagSurfaceA
+  name: флаг А
+  suffix: Подземелье, поверхность, у врат
+  components:
+  - type: UwFlag
+    point: А
+    stage: Surface
+    order: 2
+    owner: Deep
+    state: Raised
+    locked: true
+
+- type: entity
+  parent: UwFlag
+  id: UwStageFlagThrone
+  name: флаг жилого блока
+  suffix: Подземелье, тронный зал
+  components:
+  - type: UwFlag
+    point: Б
+    stage: Throne
+    order: 1
+    owner: Deep
+    state: Raised
+    locked: true
+
+- type: entity
+  id: UwKingDoor
+  name: дверь в комнату короля
+  description: Крепкая дверь. Без бомбы не пройти.
+  suffix: Подземелье, 2 тайла по вертикали
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,1.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        density: 1000
+  - type: Occluder
+    boundingBox: "-0.5,-0.5,0.5,1.5"
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/king_door.rsi
+    drawdepth: Walls
+    offset: 0,0.5
+    state: closed
+  - type: UwKingDoor
+
+- type: entity
+  parent: MobHuman
+  id: UwKing
+  name: король глубинных
+  suffix: Подземелье
+  components:
+  - type: UwKing
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      300: Dead
+  - type: Destructible
+    thresholds: []
+  - type: Loadout
+    prototypes: [ UwKingGear ]
+
+- type: startingGear
+  id: UwKingGear
+  equipment:
+    jumpsuit: UwJumpsuitDeep
+    shoes: ClothingShoesColorBlack
+    outerClothing: UwKingRobe
+    head: UwKingCrown
+
+- type: entity
+  parent: ClothingOuterBase
+  id: UwKingRobe
+  name: королевская мантия
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/king_robe.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/king_robe.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: UwKingCrown
+  name: корона
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/king_crown.rsi
+  - type: Clothing
+    sprite: _nestation/UndergroundWars/king_crown.rsi
+
+- type: entity
+  parent: LandMineExplosive
+  id: UwMine
+  name: шахтёрская мина
+  description: Своих не трогает.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: UwMine
+
+- type: entity
+  id: ActionUwPlaceMine
+  name: Установить мину
+  description: Постойте на месте 3 секунды. Одна мина на жизнь.
+  components:
+  - type: Action
+    icon:
+      sprite: Objects/Misc/landmine.rsi
+      state: landmine
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:UwPlaceMineEvent

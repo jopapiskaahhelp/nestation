@@ -1,0 +1,270 @@
+# Nestation New City CC BY-NC 3.0
+
+- type: entity
+  parent: MarkerBase
+  id: UwStageSpawnSurfaceDeep1
+  name: первичный спавн глубинных (поверхность)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: spawn_surface_deep1
+  - type: UwStageSpawn
+    stage: Surface
+    team: Deep
+    step: 1
+
+- type: entity
+  parent: MarkerBase
+  id: UwStageSpawnSurfaceDeep2
+  name: вторичный спавн глубинных (поверхность)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: spawn_surface_deep2
+  - type: UwStageSpawn
+    stage: Surface
+    team: Deep
+    step: 2
+
+- type: entity
+  parent: MarkerBase
+  id: UwStageSpawnSurfaceSurface1
+  name: первичный спавн поверхностных (поверхность)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: spawn_surface_surface1
+  - type: UwStageSpawn
+    stage: Surface
+    team: Surface
+    step: 1
+
+- type: entity
+  parent: MarkerBase
+  id: UwStageSpawnSurfaceSurface2
+  name: вторичный спавн поверхностных (поверхность)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: spawn_surface_surface2
+  - type: UwStageSpawn
+    stage: Surface
+    team: Surface
+    step: 2
+
+- type: entity
+  parent: MarkerBase
+  id: UwStageSpawnThroneDeep1
+  name: первичный спавн глубинных (тронный зал)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: spawn_throne_deep1
+  - type: UwStageSpawn
+    stage: Throne
+    team: Deep
+    step: 1
+
+- type: entity
+  parent: MarkerBase
+  id: UwStageSpawnThroneDeep2
+  name: вторичный спавн глубинных (тронный зал)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: spawn_throne_deep2
+  - type: UwStageSpawn
+    stage: Throne
+    team: Deep
+    step: 2
+
+- type: entity
+  parent: MarkerBase
+  id: UwStageSpawnThroneSurface1
+  name: первичный спавн поверхностных (тронный зал)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: spawn_throne_surface1
+  - type: UwStageSpawn
+    stage: Throne
+    team: Surface
+    step: 1
+
+- type: entity
+  parent: MarkerBase
+  id: UwStageSpawnThroneSurface2
+  name: вторичный спавн поверхностных (тронный зал)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: spawn_throne_surface2
+  - type: UwStageSpawn
+    stage: Throne
+    team: Surface
+    step: 2
+
+- type: entity
+  parent: MarkerBase
+  id: UwKingPath1
+  name: маршрут короля 1
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: path1
+  - type: UwKingPath
+    order: 1
+
+- type: entity
+  parent: MarkerBase
+  id: UwKingPath2
+  name: маршрут короля 2
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: path2
+  - type: UwKingPath
+    order: 2
+
+- type: entity
+  parent: MarkerBase
+  id: UwKingPath3
+  name: маршрут короля 3
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: path3
+  - type: UwKingPath
+    order: 3
+
+- type: entity
+  parent: MarkerBase
+  id: UwKingPath4
+  name: маршрут короля 4
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: path4
+  - type: UwKingPath
+    order: 4
+
+- type: entity
+  parent: MarkerBase
+  id: UwKingPath5
+  name: маршрут короля 5
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: path5
+  - type: UwKingPath
+    order: 5
+
+- type: entity
+  parent: MarkerBase
+  id: UwKingPath6
+  name: маршрут короля 6
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: path6
+  - type: UwKingPath
+    order: 6
+
+- type: entity
+  parent: MarkerBase
+  id: UwKingPath7
+  name: маршрут короля 7
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: path7
+  - type: UwKingPath
+    order: 7
+
+- type: entity
+  parent: MarkerBase
+  id: UwKingPath8
+  name: маршрут короля 8
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: path8
+  - type: UwKingPath
+    order: 8
+
+- type: entity
+  parent: UwBoundaryDeep
+  id: UwStageBoundaryDeep1
+  name: граница глубинных, второй этап (до первого флага)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: boundary_deep1
+  - type: UwBoundary
+    step: 1
+
+- type: entity
+  parent: UwBoundaryDeep
+  id: UwStageBoundaryDeep2
+  name: граница глубинных, второй этап (после первого флага)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: boundary_deep2
+  - type: UwBoundary
+    step: 2
+
+- type: entity
+  parent: UwBoundarySurface
+  id: UwStageBoundarySurface1
+  name: граница поверхностных, второй этап (до первого флага)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: boundary_surface1
+  - type: UwBoundary
+    step: 1
+
+- type: entity
+  parent: UwBoundarySurface
+  id: UwStageBoundarySurface2
+  name: граница поверхностных, второй этап (после первого флага)
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: boundary_surface2
+  - type: UwBoundary
+    step: 2
+
+- type: entity
+  parent: MarkerBase
+  id: UwKingSpawner
+  name: спавнер короля
+  suffix: Подземелье
+  components:
+  - type: Sprite
+    sprite: _nestation/UndergroundWars/stage_markers.rsi
+    state: king_spawn
+  - type: ConditionalSpawner
+    prototypes:
+    - UwKing

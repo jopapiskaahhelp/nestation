@@ -12,10 +12,15 @@ public sealed class UwBoundaryEvent : EntityEventArgs
 [Serializable, NetSerializable]
 public sealed class UwOutroEvent : EntityEventArgs
 {
-    public const float Duration = 22.5f;
+    public const float TextStart = 3f;
+    public const float TextStep = 7f;
 
-    public UwTeam Winner;
-    public bool Breach;
+    public string[] Texts = Array.Empty<string>();
+    public bool ShowLosses = true;
+
+    public float TextsEnd => TextStart + TextStep * Texts.Length;
+    public float Duration => TextsEnd + (ShowLosses ? 12.5f : 2.5f);
+
     public int DeepLosses;
     public int SurfaceLosses;
 }

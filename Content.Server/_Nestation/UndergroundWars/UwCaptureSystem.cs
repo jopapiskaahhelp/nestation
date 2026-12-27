@@ -57,6 +57,9 @@ public sealed partial class UwCaptureSystem : EntitySystem
         var query = EntityQueryEnumerator<UwFlagComponent>();
         while (query.MoveNext(out _, out var flag))
         {
+            if (flag.Stage != UwStage.None)
+                continue;
+
             count++;
 
             if (flag.State != UwFlagState.Raised)
@@ -106,6 +109,9 @@ public sealed partial class UwCaptureSystem : EntitySystem
         var flags = EntityQueryEnumerator<UwFlagComponent>();
         while (flags.MoveNext(out var uid, out var flag))
         {
+            if (flag.Stage != UwStage.None)
+                continue;
+
             flag.Locked = true;
             Dirty(uid, flag);
         }

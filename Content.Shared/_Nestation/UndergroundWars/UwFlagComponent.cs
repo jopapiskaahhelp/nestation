@@ -30,6 +30,12 @@ public sealed partial class UwFlagComponent : Component
     public bool Locked;
 
     [DataField]
+    public UwStage Stage;
+
+    [DataField]
+    public int Order;
+
+    [DataField]
     public float Duration = 5f;
 
     [DataField]

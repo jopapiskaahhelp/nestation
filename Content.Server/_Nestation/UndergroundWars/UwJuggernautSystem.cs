@@ -3,6 +3,9 @@ using System.Linq;
 using Content.Server.Chat.Managers;
 using Content.Shared._Nestation.BayonetCharge;
 using Content.Shared._Nestation.UndergroundWars;
+using Content.Shared.Roles;
+using Content.Shared.Station.Systems;
+using Robust.Shared.Prototypes;
 using Content.Shared.Administration.Systems;
 using Content.Shared.GameTicking;
 using Content.Shared.Ghost.Components;
@@ -14,7 +17,6 @@ using Content.Shared.Storage;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -37,6 +39,8 @@ public sealed partial class UwJuggernautSystem : EntitySystem
     [Dependency] private UwTeamSystem _team = default!;
     [Dependency] private UwRoundSystem _round = default!;
     [Dependency] private UwScoreSystem _score = default!;
+    [Dependency] private StationSpawningSystem _spawning = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     private bool _pending;
     private UwTeam _defender;
@@ -66,7 +70,7 @@ public sealed partial class UwJuggernautSystem : EntitySystem
 
         _next = _timing.CurTime + RetryTime;
 
-        if (_round.Phase != UwPhase.Assault)
+        if (_round.Phase is not (UwPhase.Assault or UwPhase.Siege))
         {
             _pending = false;
             return;
@@ -99,8 +103,51 @@ public sealed partial class UwJuggernautSystem : EntitySystem
         Grant(_random.Pick(best));
     }
 
+    public void Request(UwTeam team)
+    {
+        _pending = true;
+        _defender = team;
+        _next = _timing.CurTime + RetryTime;
+    }
+
+    public void RevertAll()
+    {
+        _pending = false;
+
+        var mobs = new List<(EntityUid, string)>();
+        var query = EntityQueryEnumerator<UwJuggernautComponent, UwClassComponent>();
+        while (query.MoveNext(out var uid, out _, out var cls))
+        {
+            mobs.Add((uid, cls.JobId));
+        }
+
+        foreach (var (uid, job) in mobs)
+        {
+            RemComp<UwJuggernautComponent>(uid);
+            if (!_mobState.IsAlive(uid) || !_prototypes.TryIndex<JobPrototype>(job, out var proto))
+                continue;
+
+            var items = new List<EntityUid>(_hands.EnumerateHeld(uid));
+            var slots = _inventory.GetSlotEnumerator(uid);
+            while (slots.MoveNext(out var slot))
+            {
+                if (slot.ContainedEntity is { } item)
+                    items.Add(item);
+            }
+
+            foreach (var item in items)
+            {
+                Del(item);
+            }
+
+            _spawning.EquipStartingGear(uid, proto.StartingGear, false);
+            _bound.BindAll(uid);
+        }
+    }
+
     private void Grant(EntityUid uid)
     {
+        EnsureComp<UwJuggernautComponent>(uid);
         var deep = _defender == UwTeam.Deep;
 
         _rejuvenate.PerformRejuvenate(uid);

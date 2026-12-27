@@ -93,7 +93,21 @@ public sealed partial class UwEliteSystem : EntitySystem
         if (spawns.Count == 0)
             return;
 
-        var uid = Spawn(Guard, _random.Pick(spawns));
+        SpawnGuard(defender, ev.Attacker, _random.Pick(spawns));
+    }
+
+    public void RemoveGuards()
+    {
+        var query = EntityQueryEnumerator<UwEliteComponent>();
+        while (query.MoveNext(out var uid, out _))
+        {
+            QueueDel(uid);
+        }
+    }
+
+    public void SpawnGuard(UwTeam defender, UwTeam enemy, EntityCoordinates coordinates)
+    {
+        var uid = Spawn(Guard, coordinates);
 
         RemComp<PainComponent>(uid);
         RemComp<SlowOnDamageComponent>(uid);
@@ -115,7 +129,7 @@ public sealed partial class UwEliteSystem : EntitySystem
             _combat.SetInCombatMode(uid, true, combat);
 
         var comp = EnsureComp<UwEliteComponent>(uid);
-        comp.Enemy = ev.Attacker;
+        comp.Enemy = enemy;
         comp.NextBayonet = _timing.CurTime + BayonetInterval;
 
         var spawned = Transform(uid);

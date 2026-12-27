@@ -1,4 +1,5 @@
 // Nestation New City CC BY-NC 3.0
+using System.Linq;
 using System.Numerics;
 using Content.Shared._Nestation.UndergroundWars;
 using Robust.Client.Graphics;
@@ -14,7 +15,10 @@ public sealed class UwOutroControl : Control
     private readonly TimeSpan _start;
     private readonly Font _big;
     private readonly Font _small;
-    private readonly string _outcome;
+    private readonly string[] _texts;
+    private readonly bool _showLosses;
+    private readonly float _textsEnd;
+    private readonly float _duration;
     private readonly string _total;
     private readonly string _from;
     private readonly string _deep;
@@ -22,7 +26,7 @@ public sealed class UwOutroControl : Control
 
     private float Age => (float) (_timing.RealTime - _start).TotalSeconds;
 
-    public bool Done => Age >= UwOutroEvent.Duration;
+    public bool Done => Age >= _duration;
 
     public UwOutroControl(UwOutroEvent ev)
     {
@@ -33,8 +37,10 @@ public sealed class UwOutroControl : Control
         _big = new VectorFont(font, 24);
         _small = new VectorFont(font, 20);
 
-        var side = ev.Winner == UwTeam.Deep ? "deep" : "surface";
-        _outcome = Loc.GetString($"uw-outro-{side}-{(ev.Breach ? "breach" : "hold")}");
+        _texts = ev.Texts.Select(key => Loc.GetString(key)).ToArray();
+        _showLosses = ev.ShowLosses;
+        _textsEnd = ev.TextsEnd;
+        _duration = ev.Duration;
         _total = Loc.GetString("uw-outro-total", ("count", ev.DeepLosses + ev.SurfaceLosses));
         _from = Loc.GetString("uw-outro-from");
         _deep = Loc.GetString("uw-outro-deep", ("count", ev.DeepLosses));
@@ -44,17 +50,27 @@ public sealed class UwOutroControl : Control
     protected override void Draw(DrawingHandleScreen handle)
     {
         var t = Age;
-        var screen = Fade(t, 0f, 3f) * (1f - Fade(t, 20f, 2.5f));
+        var fadeOut = _showLosses ? _textsEnd + 10f : _textsEnd;
+        var screen = Fade(t, 0f, 3f) * (1f - Fade(t, fadeOut, 2.5f));
         handle.DrawRect(new UIBox2(Vector2.Zero, PixelSize), Color.Black.WithAlpha(screen));
 
         var mid = PixelSize.Y / 2f;
-        Text(handle, _big, _outcome, mid - 40f * UIScale, Fade(t, 3f, 1f) * (1f - Fade(t, 9f, 1f)), Color.White);
+        for (var i = 0; i < _texts.Length; i++)
+        {
+            var from = UwOutroEvent.TextStart + UwOutroEvent.TextStep * i;
+            var alpha = Fade(t, from, 1f) * (1f - Fade(t, from + 6f, 1f));
+            Text(handle, _big, _texts[i], mid - 40f * UIScale, alpha, Color.White);
+        }
 
-        var tail = 1f - Fade(t, 18.5f, 1.5f);
-        Text(handle, _big, _total, mid - 90f * UIScale, Fade(t, 10f, 1f) * tail, Color.White);
-        Text(handle, _small, _from, mid - 20f * UIScale, Fade(t, 12f, 0.8f) * tail, Color.LightGray);
-        Text(handle, _small, _deep, mid + 20f * UIScale, Fade(t, 13f, 0.8f) * tail, UwColors.Of(UwTeam.Deep));
-        Text(handle, _small, _surface, mid + 60f * UIScale, Fade(t, 14f, 0.8f) * tail, UwColors.Of(UwTeam.Surface));
+        if (!_showLosses)
+            return;
+
+        var end = _textsEnd;
+        var tail = 1f - Fade(t, end + 8.5f, 1.5f);
+        Text(handle, _big, _total, mid - 90f * UIScale, Fade(t, end, 1f) * tail, Color.White);
+        Text(handle, _small, _from, mid - 20f * UIScale, Fade(t, end + 2f, 0.8f) * tail, Color.LightGray);
+        Text(handle, _small, _deep, mid + 20f * UIScale, Fade(t, end + 3f, 0.8f) * tail, UwColors.Of(UwTeam.Deep));
+        Text(handle, _small, _surface, mid + 60f * UIScale, Fade(t, end + 4f, 0.8f) * tail, UwColors.Of(UwTeam.Surface));
     }
 
     private static float Fade(float time, float from, float length)

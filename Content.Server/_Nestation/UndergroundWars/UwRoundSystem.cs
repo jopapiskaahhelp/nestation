@@ -29,6 +29,11 @@ public sealed partial class UwRoundSystem : EntitySystem
 
     public UwPhase Phase { get; private set; }
     public UwTeam Attacker { get; private set; }
+    public UwStage Stage { get; private set; }
+    public int Step { get; private set; }
+    public bool KingExposed { get; private set; }
+
+    public float TimeLeft => Remaining(_timing.CurTime);
 
     public override void Initialize()
     {
@@ -42,6 +47,9 @@ public sealed partial class UwRoundSystem : EntitySystem
     {
         Phase = UwPhase.Capture;
         Attacker = UwTeam.None;
+        Stage = UwStage.None;
+        Step = 0;
+        KingExposed = false;
         _defenseEnd = TimeSpan.Zero;
         _timeLeft = 0f;
     }
@@ -65,10 +73,59 @@ public sealed partial class UwRoundSystem : EntitySystem
         if (Phase != UwPhase.Assault)
             return;
 
-        End(Loc.GetString("uw-round-end-attackers", ("team", TeamName(Attacker))), Attacker, true);
+        var ev = new UwGateBreachedEvent(Attacker);
+        RaiseLocalEvent(ref ev);
+        if (ev.Handled)
+            return;
+
+        var side = Attacker == UwTeam.Deep ? "deep" : "surface";
+        End(Loc.GetString("uw-round-end-attackers", ("team", TeamName(Attacker))), true, $"uw-outro-{side}-breach");
     }
 
-    private void End(string text, UwTeam winner, bool breach)
+    public void BeginTransition(UwStage stage, TimeSpan duration)
+    {
+        Phase = UwPhase.Transition;
+        Stage = stage;
+        Step = 1;
+        Attacker = UwTeam.Surface;
+        KingExposed = false;
+        _timeLeft = (float) duration.TotalSeconds;
+        SendHud();
+    }
+
+    public void BeginSiege(TimeSpan duration)
+    {
+        if (Phase != UwPhase.Transition)
+            return;
+
+        Phase = UwPhase.Siege;
+        _defenseEnd = _timing.CurTime + duration;
+        SendHud();
+    }
+
+    public void Advance()
+    {
+        Step = 2;
+        SendHud();
+    }
+
+    public void ExposeKing()
+    {
+        KingExposed = true;
+        SendHud();
+    }
+
+    public void Finish(params string[] texts)
+    {
+        if (Phase != UwPhase.Siege)
+            return;
+
+        var text = Loc.GetString(texts[0]);
+        _chat.DispatchServerAnnouncement(text);
+        End(text, false, texts);
+    }
+
+    private void End(string text, bool breach, params string[] texts)
     {
         _timeLeft = Remaining(_timing.CurTime);
         Phase = UwPhase.Ended;
@@ -80,15 +137,16 @@ public sealed partial class UwRoundSystem : EntitySystem
             if (_ticker.RunLevel != GameRunLevel.InRound || _ticker.RoundId != round)
                 return;
 
-            RaiseNetworkEvent(new UwOutroEvent
+            var outro = new UwOutroEvent
             {
-                Winner = winner,
-                Breach = breach,
+                Texts = texts,
+                ShowLosses = true,
                 DeepLosses = _score.Losses(UwTeam.Deep),
                 SurfaceLosses = _score.Losses(UwTeam.Surface),
-            });
+            };
+            RaiseNetworkEvent(outro);
 
-            Timer.Spawn(TimeSpan.FromSeconds(UwOutroEvent.Duration), () =>
+            Timer.Spawn(TimeSpan.FromSeconds(outro.Duration), () =>
             {
                 if (_ticker.RunLevel == GameRunLevel.InRound && _ticker.RoundId == round)
                     _ticker.EndRound(text);
@@ -111,7 +169,8 @@ public sealed partial class UwRoundSystem : EntitySystem
         {
             var text = Loc.GetString("uw-round-end-defenders", ("team", TeamName(UwJobs.Opposite(Attacker))));
             _chat.DispatchServerAnnouncement(text, UwColors.Of(UwJobs.Opposite(Attacker)));
-            End(text, UwJobs.Opposite(Attacker), false);
+            var side = UwJobs.Opposite(Attacker) == UwTeam.Deep ? "deep" : "surface";
+            End(text, false, $"uw-outro-{side}-hold");
         }
 
         if (now < _nextHud)
@@ -129,6 +188,9 @@ public sealed partial class UwRoundSystem : EntitySystem
         var query = EntityQueryEnumerator<UwFlagComponent>();
         while (query.MoveNext(out _, out var flag))
         {
+            if (flag.Stage != Stage)
+                continue;
+
             var progress = flag.State switch
             {
                 UwFlagState.Raised => 1f,
@@ -142,7 +204,10 @@ public sealed partial class UwRoundSystem : EntitySystem
         if (flags.Count == 0)
             return;
 
-        flags.Sort((a, b) => string.CompareOrdinal(a.Point, b.Point));
+        if (Stage == UwStage.None)
+            flags.Sort((a, b) => string.CompareOrdinal(a.Point, b.Point));
+        else
+            flags.Sort((a, b) => string.CompareOrdinal(b.Point, a.Point));
 
         foreach (var session in _players.Sessions)
         {
@@ -158,7 +223,12 @@ public sealed partial class UwRoundSystem : EntitySystem
                 Math.Min(_capture.SurfaceScore, UwCaptureSystem.WinScore),
                 UwCaptureSystem.WinScore,
                 flags,
-                Phase == UwPhase.Assault ? Remaining(now) : _timeLeft);
+                Phase is UwPhase.Assault or UwPhase.Siege ? Remaining(now) : _timeLeft)
+            {
+                Stage = Stage,
+                Step = Step,
+                KingExposed = KingExposed,
+            };
 
             RaiseNetworkEvent(ev, session);
         }

@@ -71,7 +71,7 @@ job-description-UwDeepEngineer = Строите укрепления и защи
 job-name-UwDeepMiner = Шахтёр
 job-description-UwDeepMiner = Основная боевая сила фракции. Вооружены автоматом.
 job-name-UwDeepMedic = Медик
-job-description-UwDeepMedic = Лечите союзников. Вооружены лёгким автоматом.
+job-description-UwDeepMedic = Лечите союзников. Вооружены огнемётом.
 job-name-UwDeepLegionnaire = Легионер
 job-description-UwDeepLegionnaire = Боец ближнего боя с мечом.
 job-name-UwSurfaceEngineer = Инженер
@@ -79,7 +79,7 @@ job-description-UwSurfaceEngineer = Строите укрепления и за�
 job-name-UwSurfaceMiner = Шахтёр
 job-description-UwSurfaceMiner = Основная боевая сила фракции. Вооружены автоматом.
 job-name-UwSurfaceMedic = Медик
-job-description-UwSurfaceMedic = Лечите союзников. Вооружены лёгким автоматом.
+job-description-UwSurfaceMedic = Лечите союзников. Вооружены огнемётом.
 job-name-UwSurfaceLegionnaire = Легионер
 job-description-UwSurfaceLegionnaire = Боец ближнего боя с мечом.
 
@@ -98,3 +98,33 @@ uw-notice-limit-text = Лимит этого класса для обороня�
 uw-notice-ok = Закрыть
 
 humanoid-profile-editor-underground-tab = Подземелье
+
+uw-outro-surface-retake-1 = Поверхностные выбили Глубинных со своих территорий и вновь атаковали подземелье.
+uw-outro-surface-retake-2 = Поверхностные вновь закрепились в начале подземелья, но война не остановилась.
+uw-outro-surface-fail-1 = Поверхностные не смогли вновь атаковать подземелье, Глубинные укрепили оборону на входе.
+uw-outro-surface-fail-2 = Поверхностные так и не нашли альтернативу подземелью и вымерли от наружной токсичной среды.
+uw-outro-king-evac = Король был эвакуирован в отдаленное подземелье.
+uw-outro-king-held = Глубинные смогли отбить свою часть. Поверхностные ушли обратно в другую половину подземелья.
+uw-outro-king-peace = Между фракциями наступил мир, Поверхностные избежали вымирания.
+uw-outro-king-dead-1 = Поверхностные убили короля и полностью захватили подземелье.
+uw-outro-king-dead-2 = Глубинные были полностью уничтожены как фракция.
+
+uw-siege-start-surface = Поверхностные: отбейте сначала флаг Б, затем флаг А. Глубинные: удерживайте сектора. У вас 15 минут.
+uw-siege-start-throne = Поверхностные: прорвитесь к жилому блоку и захватите флаг. Глубинные: защищайте короля. У вас 15 минут.
+uw-siege-surface-flag = Флаг Б отбит! Глубинные, отступайте к вратам: через 15 секунд сектор закрыт.
+uw-siege-throne-flag = Жилой блок захвачен! Глубинные, отступайте: через 15 секунд сектор закрыт. Поверхностные, взорвите дверь в комнату короля.
+
+uw-hud-siege-timer = Штурм
+uw-hud-siege-attack = Захватывайте сектора
+uw-hud-siege-defend = Удерживайте сектора
+uw-hud-kill-king = Убейте короля внутри комнаты
+uw-hud-gate = Врата
+uw-hud-throne = Тронный зал
+uw-hud-king-letter = К
+
+uw-door-not-ready = Дверь пока нельзя взорвать.
+uw-door-planting = Поверхностные закладывают бомбу на дверь короля!
+uw-door-breached = Дверь в комнату короля взорвана!
+
+uw-mine-start = Вы устанавливаете мину. Не двигайтесь.
+uw-mine-placed = Мина установлена.

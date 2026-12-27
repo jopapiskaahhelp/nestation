@@ -10,6 +10,8 @@ public enum UwPhase : byte
     Capture,
     Assault,
     Ended,
+    Transition,
+    Siege,
 }
 
 [Serializable, NetSerializable]
@@ -46,6 +48,9 @@ public sealed class UwHudStateEvent : EntityEventArgs
     public int WinScore;
     public List<UwHudFlag> Flags;
     public float TimeLeft;
+    public UwStage Stage;
+    public int Step;
+    public bool KingExposed;
 
     public UwHudStateEvent(UwPhase phase, UwTeam team, UwTeam attacker, int deepScore, int surfaceScore, int winScore, List<UwHudFlag> flags, float timeLeft)
     {

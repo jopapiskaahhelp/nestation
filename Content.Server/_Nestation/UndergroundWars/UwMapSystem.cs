@@ -28,6 +28,7 @@ public sealed partial class UwMapSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private UwTeamSystem _team = default!;
+    [Dependency] private UwRoundSystem _round = default!;
 
     private readonly Dictionary<ICommonSession, EntityUid> _subs = new();
     private readonly Dictionary<EntityUid, UwMapLayout> _layouts = new();
@@ -186,7 +187,7 @@ public sealed partial class UwMapSystem : EntitySystem
         var query = EntityQueryEnumerator<UwFlagComponent, TransformComponent>();
         while (query.MoveNext(out _, out var flag, out var xform))
         {
-            if (xform.GridUid != grid)
+            if (xform.GridUid != grid || flag.Stage != _round.Stage)
                 continue;
 
             var local = Vector2.Transform(_transform.GetWorldPosition(xform), inv);
