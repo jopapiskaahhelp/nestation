@@ -1,4 +1,5 @@
 using Content.Shared.NPC.Prototypes;
+using Content.Shared._Nestation.Zombies;
 using Content.Server.Actions;
 using Content.Server.Body.Systems;
 using Content.Server.Chat;
@@ -352,8 +353,9 @@ namespace Content.Server.Zombies
             var ghostRole = EnsureComp<GhostRoleComponent>(ent);
             EnsureComp<GhostTakeoverAvailableComponent>(ent);
 
-            ghostRole.RoleName = Loc.GetString("zombie-generic");
-            ghostRole.RoleDescription = Loc.GetString("zombie-role-desc");
+            var mutant = HasComp<ZombieMutantComponent>(ent);
+            ghostRole.RoleName = Loc.GetString(mutant ? "zombie-mutant-name" : "zombie-generic");
+            ghostRole.RoleDescription = Loc.GetString(mutant ? "zombie-mutant-desc" : "zombie-role-desc");
             ghostRole.RoleRules = Loc.GetString("zombie-role-rules");
             ghostRole.MindRoles.Add(MindRoleZombie);
         }
