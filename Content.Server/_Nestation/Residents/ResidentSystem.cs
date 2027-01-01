@@ -1,5 +1,7 @@
 // Nestation New City CC BY-NC 3.0
 using System.Numerics;
+using Content.Shared._Nestation.Zombies;
+using Content.Shared.Mind.Components;
 using Content.Server.Chat.Systems;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Components;
@@ -152,8 +154,14 @@ public sealed partial class ResidentSystem : EntitySystem
         var query = EntityQueryEnumerator<ResidentComponent, TransformComponent, InputMoverComponent>();
         while (query.MoveNext(out var uid, out var comp, out var xform, out var mover))
         {
-            if (HasComp<ActorComponent>(uid))
+            if (IsPlayerControlled(uid))
+            {
+                // A player took the body (ghost role), so drop whatever the AI was still doing with it.
+                if (HasComp<NPCSteeringComponent>(uid) || HasComp<NPCMeleeCombatComponent>(uid))
+                    StopAll(uid, comp);
+
                 continue;
+            }
 
             if (!_mobState.IsAlive(uid))
             {
@@ -183,6 +191,13 @@ public sealed partial class ResidentSystem : EntitySystem
                 if (!HasComp<ResidentZombieComponent>(uid))
                     ConvertToZombie(uid, comp);
 
+                if (TryComp<ZombieMutantComponent>(uid, out var mutant) && mutant.Mutating)
+                {
+                    StopAll(uid, comp);
+                    mover.CurTickWalkMovement = Vector2.Zero;
+                    continue;
+                }
+
                 ZombieThink(uid, comp, xform, now);
                 ApplyWalk(uid, comp, mover);
                 continue;
@@ -202,6 +217,12 @@ public sealed partial class ResidentSystem : EntitySystem
             _nextCleanup = now + TimeSpan.FromSeconds(30);
             Cleanup(now);
         }
+    }
+
+    private bool IsPlayerControlled(EntityUid uid)
+    {
+        // The mind check keeps the AI off the body of a disconnected player too.
+        return HasComp<ActorComponent>(uid) || TryComp<MindContainerComponent>(uid, out var mind) && mind.HasMind;
     }
 
     private void ApplyWalk(EntityUid uid, ResidentComponent comp, InputMoverComponent mover)
@@ -413,7 +434,7 @@ public sealed partial class ResidentSystem : EntitySystem
         if (!force && now < comp.NextSpeech)
             return false;
 
-        if (!_mobState.IsAlive(uid))
+        if (!_mobState.IsAlive(uid) || IsPlayerControlled(uid))
             return false;
 
         var text = Phrase(id, comp.Bio.Female, target, item, area);

@@ -22,6 +22,7 @@ using Content.Shared.Sound.Components;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Traits.Assorted;
+using Content.Shared.Zombies;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -132,6 +133,21 @@ public sealed partial class PainSystem : SharedPainSystem
         SubscribeLocalEvent<PainComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<PainComponent, RejuvenateEvent>(OnRejuvenate);
         SubscribeLocalEvent<PainComponent, MoveInputEvent>(OnMoveInput);
+        SubscribeLocalEvent<EntityZombifiedEvent>(OnZombified);
+    }
+
+    private void OnZombified(ref EntityZombifiedEvent args)
+    {
+        if (TryComp<PainComponent>(args.Target, out var comp))
+            RemovePain(args.Target, comp);
+    }
+
+    // The dead feel nothing.
+    private void RemovePain(EntityUid uid, PainComponent comp)
+    {
+        ResetState(uid, comp);
+        _alerts.ClearAlertCategory(uid, PainCategory);
+        RemCompDeferred<PainComponent>(uid);
     }
 
     private static PainKind KindOf(string damageType)
@@ -161,7 +177,7 @@ public sealed partial class PainSystem : SharedPainSystem
 
     private void OnDamageChanged(Entity<PainComponent> ent, ref DamageChangedEvent args)
     {
-        if (args.DamageDelta == null || _mobState.IsDead(ent.Owner))
+        if (args.DamageDelta == null || _mobState.IsDead(ent.Owner) || HasComp<ZombieComponent>(ent.Owner))
             return;
 
         var comp = ent.Comp;
@@ -295,6 +311,12 @@ public sealed partial class PainSystem : SharedPainSystem
 
     private void Tick(EntityUid uid, PainComponent comp, float dt)
     {
+        if (HasComp<ZombieComponent>(uid))
+        {
+            RemovePain(uid, comp);
+            return;
+        }
+
         if (_mobState.IsDead(uid))
         {
             if (comp.Channels.Count > 0 ||
