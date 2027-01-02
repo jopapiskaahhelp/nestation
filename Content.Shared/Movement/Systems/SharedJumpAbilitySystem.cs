@@ -9,6 +9,7 @@ using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Physics.Events;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Movement.Systems;
 
@@ -44,6 +45,20 @@ public sealed partial class SharedJumpAbilitySystem : EntitySystem
             return;
 
         _actions.AddAction(entity, ref entity.Comp.ActionEntity, entity.Comp.Action, component: comp);
+    }
+
+    /// <summary>
+    /// Gives the entity its own jump, replacing the one it already had.
+    /// </summary>
+    public void SetJumpAbility(EntityUid uid, EntProtoId action, float distance)
+    {
+        RemComp<JumpAbilityComponent>(uid);
+
+        // Set the datafields before adding the component so that the correct action gets spawned on map init.
+        var comp = Factory.GetComponent<JumpAbilityComponent>();
+        comp.Action = action;
+        comp.JumpDistance = distance;
+        AddComp(uid, comp);
     }
 
     private void OnShutdown(Entity<JumpAbilityComponent> entity, ref ComponentShutdown args)

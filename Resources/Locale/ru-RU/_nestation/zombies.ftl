@@ -6,3 +6,6 @@ zombie-mutation-greeting = Вы мутировали! Вы огромны, чу�
 
 zombie-mutant-name = Зомби-мутант
 zombie-mutant-desc = Огромная мутировавшая тварь. Ломайте стены и тела выживших.
+
+ent-ActionZombieMutantDash = Рывок
+    .desc = Рывок на три тайла в ту сторону, куда вы смотрите.

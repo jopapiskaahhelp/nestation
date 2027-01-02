@@ -2,6 +2,7 @@
 using System.Numerics;
 using Content.Shared.Damage;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Nestation.Zombies;
@@ -28,13 +29,22 @@ public sealed partial class ZombieMutantComponent : Component
     public TimeSpan NextRoar;
 
     [DataField]
-    public TimeSpan RoarInterval = TimeSpan.FromMinutes(2);
+    public TimeSpan RoarInterval = TimeSpan.FromMinutes(1);
 
     /// <summary>
     /// Every .ogg/.wav dropped into this folder is a roar variant.
     /// </summary>
     [DataField]
     public string RoarFolder = "/Audio/_Nestation/Mutant/Roars/";
+
+    [DataField]
+    public EntProtoId LeapAction = "ActionZombieMutantDash";
+
+    /// <summary>
+    /// In tiles, in the direction the mutant is facing.
+    /// </summary>
+    [DataField]
+    public float LeapDistance = 3f;
 
     /// <summary>
     /// Multiplier on top of the regular zombie speed.

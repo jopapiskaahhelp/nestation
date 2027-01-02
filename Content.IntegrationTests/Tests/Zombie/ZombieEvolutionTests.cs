@@ -1,4 +1,6 @@
 // Nestation New City CC BY-NC 3.0
+using System.Linq;
+using System.Numerics;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._Nestation.Zombies;
 using Content.Server.Zombies;
@@ -12,6 +14,8 @@ using Content.Shared.Temperature.Components;
 using Content.Shared.Zombies;
 using Robust.Client.GameObjects;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
+using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests.Zombie;
 
@@ -110,6 +114,51 @@ public sealed class ZombieEvolutionTests : InteractionTest
         {
             Assert.That(Speed(SPlayer), Is.EqualTo(baseSpeed * 0.8f).Within(0.01f));
             Assert.That(SEntMan.HasComponent<ZombieComponent>(SPlayer));
+        });
+    }
+
+    [Test]
+    public async Task PlayerTakingMutantCanDash()
+    {
+        var npc = SEntMan.GetEntity(await Spawn("MobHuman"));
+
+        // The jump is refused while weightless, and the mutant needs floor to fly over.
+        await AddGravity();
+        for (var x = -1; x <= 5; x++)
+        {
+            await SetTile(Plating, SEntMan.GetNetCoordinates(new EntityCoordinates(MapData.Grid, x, 0)), MapData.Grid);
+        }
+
+        await Server.WaitAssertion(() =>
+        {
+            SEntMan.System<ZombieSystem>().ZombifyEntity(npc);
+            SEntMan.System<ZombieEvolutionSystem>().StartMutation(npc);
+        });
+        await RunSeconds((float) ZombieEvolutionSystem.MutationDuration.TotalSeconds + 2);
+
+        var start = Vector2.Zero;
+        await Server.WaitAssertion(() =>
+        {
+            Server.PlayerMan.SetAttachedEntity(ServerSession, npc);
+            var transform = SEntMan.System<SharedTransformSystem>();
+            transform.SetLocalRotation(npc, Direction.East.ToAngle());
+            start = transform.GetWorldPosition(npc);
+        });
+        await RunTicks(15);
+
+        await Client.WaitAssertion(() =>
+        {
+            var actions = CEntMan.System<Content.Client.Actions.ActionsSystem>();
+            var dash = actions.GetClientActions()
+                .Single(action => CEntMan.GetComponent<MetaDataComponent>(action).EntityPrototype?.ID == "ActionZombieMutantDash");
+            actions.TriggerAction(dash);
+        });
+        await RunSeconds(2);
+
+        await Server.WaitAssertion(() =>
+        {
+            var moved = SEntMan.System<SharedTransformSystem>().GetWorldPosition(npc) - start;
+            Assert.That(moved.X, Is.EqualTo(3f).Within(0.75f));
         });
     }
 

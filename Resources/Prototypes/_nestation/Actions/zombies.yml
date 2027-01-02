@@ -1,0 +1,5 @@
+- type: entity
+  parent: ActionGravityJump
+  id: ActionZombieMutantDash
+  name: Dash
+  description: Lunge three tiles in the direction you are facing.

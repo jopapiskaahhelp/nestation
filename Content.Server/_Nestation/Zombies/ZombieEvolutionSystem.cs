@@ -12,6 +12,7 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Prying.Components;
 using Content.Shared.SSDIndicator;
@@ -51,6 +52,7 @@ public sealed partial class ZombieEvolutionSystem : SharedZombieEvolutionSystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private SharedJumpAbilitySystem _jump = default!;
 
     public static readonly TimeSpan FrenzyDuration = TimeSpan.FromMinutes(3);
     public static readonly TimeSpan DecayAfter = TimeSpan.FromMinutes(10);
@@ -270,6 +272,9 @@ public sealed partial class ZombieEvolutionSystem : SharedZombieEvolutionSystem
             prying.SpeedModifier = 1.5f;
             Dirty(uid, prying);
         }
+
+        // The action stays on the body, so a later ghost role player gets it too.
+        _jump.SetJumpAbility(uid, comp.LeapAction, comp.LeapDistance);
 
         if (TryComp<GhostRoleComponent>(uid, out var ghostRole))
         {
