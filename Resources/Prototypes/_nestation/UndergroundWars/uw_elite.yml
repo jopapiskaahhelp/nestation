@@ -10,7 +10,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      900: Dead
+      450: Dead
   - type: Destructible
     thresholds: []
   - type: MovementSpeedModifier

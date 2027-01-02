@@ -12,6 +12,7 @@ namespace Content.Server._Nestation.UndergroundWars;
 
 public sealed partial class UwThrowingKnifeSystem : EntitySystem
 {
+    [Dependency] private UwSoundSystem _sound = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private SharedCombatModeSystem _combat = default!;
@@ -56,5 +57,6 @@ public sealed partial class UwThrowingKnifeSystem : EntitySystem
 
         _next[user] = now + TimeSpan.FromSeconds(comp.Cooldown);
         _throwing.TryThrow(knife.Value, delta, comp.Speed, user);
+        _sound.At("knife_throw", user, 12f);
     }
 }

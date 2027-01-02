@@ -18,6 +18,7 @@ public sealed partial class UwSiegeSystem : EntitySystem
     private static readonly TimeSpan BreachDelay = TimeSpan.FromSeconds(4.5);
     private static readonly TimeSpan BlackDelay = TimeSpan.FromSeconds(4);
 
+    [Dependency] private UwSoundSystem _sound = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IChatManager _chat = default!;
@@ -134,6 +135,7 @@ public sealed partial class UwSiegeSystem : EntitySystem
             _outroAt = null;
             var outro = new UwOutroEvent { Texts = new[] { _breachText }, ShowLosses = false };
             RaiseNetworkEvent(outro);
+            _sound.Music(_breachText, false);
             _moveAt = now + BlackDelay;
             _startAt = now + TimeSpan.FromSeconds(outro.Duration);
         }
@@ -190,6 +192,7 @@ public sealed partial class UwSiegeSystem : EntitySystem
     private void Start()
     {
         _round.BeginSiege(SiegeTime);
+        _sound.Global("siege_horn");
         Unlock(1);
 
         var key = _round.Stage == UwStage.Surface ? "uw-siege-start-surface" : "uw-siege-start-throne";

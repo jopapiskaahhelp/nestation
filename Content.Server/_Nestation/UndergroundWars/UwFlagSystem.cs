@@ -9,11 +9,14 @@ namespace Content.Server._Nestation.UndergroundWars;
 
 public sealed partial class UwFlagSystem : EntitySystem
 {
+    [Dependency] private UwSoundSystem _sound = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private UwTeamSystem _team = default!;
+
+    private readonly Dictionary<EntityUid, EntityUid?> _streams = new();
 
     public override void Initialize()
     {
@@ -90,6 +93,7 @@ public sealed partial class UwFlagSystem : EntitySystem
 
         var key = next == UwFlagState.Raising ? "uw-flag-start-raise" : "uw-flag-start-lower";
         _popup.PopupEntity(Loc.GetString(key), ent, user);
+        _streams[ent] = _sound.At("flag_crank", ent);
     }
 
     private void OnDoAfter(Entity<UwFlagComponent> ent, ref UwFlagDoAfterEvent args)
@@ -101,6 +105,7 @@ public sealed partial class UwFlagSystem : EntitySystem
 
         flag.Worker = null;
         flag.WorkId = null;
+        _sound.Stop(_streams, ent);
 
         if (args.Cancelled || flag.Locked)
         {
@@ -122,6 +127,7 @@ public sealed partial class UwFlagSystem : EntitySystem
 
         flag.Actor = UwTeam.None;
         args.Handled = true;
+        _sound.Global(flag.State == UwFlagState.Raised ? "flag_taken" : "flag_down", -4f);
         Dirty(ent);
     }
 

@@ -25,6 +25,7 @@ public sealed partial class UwKingSystem : EntitySystem
 {
     private const float Arrive = 0.35f;
 
+    [Dependency] private UwSoundSystem _sound = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -35,6 +36,8 @@ public sealed partial class UwKingSystem : EntitySystem
     [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private UwRoundSystem _round = default!;
     [Dependency] private UwTeamSystem _team = default!;
+
+    private readonly Dictionary<EntityUid, EntityUid?> _streams = new();
 
     public override void Initialize()
     {
@@ -70,6 +73,7 @@ public sealed partial class UwKingSystem : EntitySystem
             return;
 
         ent.Comp.Done = true;
+        _sound.Global("king_death");
         _round.Finish("uw-outro-king-dead-1", "uw-outro-king-dead-2");
     }
 
@@ -107,6 +111,7 @@ public sealed partial class UwKingSystem : EntitySystem
         ent.Comp.Worker = user;
         ent.Comp.WorkId = id;
         _popup.PopupEntity(Loc.GetString("uw-gate-start"), ent, user);
+        _streams[ent] = _sound.At("bomb_door", ent, 30f);
         _chat.DispatchServerAnnouncement(Loc.GetString("uw-door-planting"));
     }
 
@@ -122,6 +127,7 @@ public sealed partial class UwKingSystem : EntitySystem
     {
         ent.Comp.Worker = null;
         ent.Comp.WorkId = null;
+        _sound.Stop(_streams, ent);
 
         if (args.Cancelled || args.Handled || !CanBomb(args.User))
             return;
@@ -142,6 +148,8 @@ public sealed partial class UwKingSystem : EntitySystem
         }
 
         _round.ExposeKing();
+        _sound.Spot("gate_breach", Transform(ent).Coordinates, 40f);
+        _sound.Global("king_alarm");
         _chat.DispatchServerAnnouncement(Loc.GetString("uw-door-breached"));
     }
 

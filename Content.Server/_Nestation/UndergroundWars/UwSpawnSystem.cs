@@ -19,6 +19,7 @@ public sealed partial class UwSpawnSystem : EntitySystem
     [Dependency] private UwRoundSystem _round = default!;
     [Dependency] private UwBoundSystem _bound = default!;
     [Dependency] private UwMineSystem _mines = default!;
+    [Dependency] private UwSandbagSystem _sandbags = default!;
     [Dependency] private UwSiegeSystem _siege = default!;
 
     public override void Initialize()
@@ -79,6 +80,9 @@ public sealed partial class UwSpawnSystem : EntitySystem
 
         if (args.Job.Value.Id.EndsWith("Miner", StringComparison.Ordinal))
             _mines.Grant(mob);
+
+        if (args.Job.Value.Id.EndsWith("Engineer", StringComparison.Ordinal))
+            _sandbags.Grant(mob);
 
         args.SpawnResult = mob;
     }

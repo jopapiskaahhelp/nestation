@@ -15,6 +15,7 @@ public sealed partial class UwRoundSystem : EntitySystem
     private static readonly TimeSpan BreachOutroDelay = TimeSpan.FromSeconds(4.5);
     private static readonly TimeSpan DefenseTime = TimeSpan.FromMinutes(5);
 
+    [Dependency] private UwSoundSystem _sound = default!;
     [Dependency] private UwScoreSystem _score = default!;
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private IChatManager _chat = default!;
@@ -145,6 +146,7 @@ public sealed partial class UwRoundSystem : EntitySystem
                 SurfaceLosses = _score.Losses(UwTeam.Surface),
             };
             RaiseNetworkEvent(outro);
+            _sound.Music(texts[0], true);
 
             Timer.Spawn(TimeSpan.FromSeconds(outro.Duration), () =>
             {

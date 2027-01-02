@@ -356,6 +356,8 @@
     - Back
     - suitStorage
   - type: MeleeWeapon
+    soundSwing:
+      path: /Audio/_Nestation/UndergroundWars/sword_swing.ogg
     attackRate: 1.1
     damage:
       types:

@@ -17,10 +17,13 @@ public sealed partial class UwMineSystem : EntitySystem
     private static readonly EntProtoId PlaceAction = "ActionUwPlaceMine";
     private static readonly EntProtoId Mine = "UwMine";
 
+    [Dependency] private UwSoundSystem _sound = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private UwTeamSystem _team = default!;
+
+    private readonly Dictionary<EntityUid, EntityUid?> _streams = new();
 
     public override void Initialize()
     {
@@ -52,10 +55,13 @@ public sealed partial class UwMineSystem : EntitySystem
 
         args.Handled = true;
         _popup.PopupEntity(Loc.GetString("uw-mine-start"), ent, ent);
+        _streams[ent] = _sound.At("mine_dig", ent, 10f);
     }
 
     private void OnPlaced(Entity<UwMinerComponent> ent, ref UwPlaceMineDoAfterEvent args)
     {
+        _sound.Stop(_streams, ent);
+
         if (args.Cancelled || args.Handled)
             return;
 
@@ -66,6 +72,7 @@ public sealed partial class UwMineSystem : EntitySystem
 
         var mine = Spawn(Mine, Transform(ent).Coordinates.SnapToGrid(EntityManager));
         EnsureComp<UwMineComponent>(mine).Team = team;
+        _sound.At("mine_armed", mine, 10f);
 
         foreach (var action in _actions.GetActions(ent).ToList())
         {

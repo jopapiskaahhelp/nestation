@@ -26,6 +26,7 @@ public sealed partial class UwJuggernautSystem : EntitySystem
 {
     private static readonly TimeSpan RetryTime = TimeSpan.FromSeconds(1);
 
+    [Dependency] private UwSoundSystem _sound = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IChatManager _chat = default!;
@@ -148,6 +149,7 @@ public sealed partial class UwJuggernautSystem : EntitySystem
     private void Grant(EntityUid uid)
     {
         EnsureComp<UwJuggernautComponent>(uid);
+        _sound.Global("juggernaut", -3f);
         var deep = _defender == UwTeam.Deep;
 
         _rejuvenate.PerformRejuvenate(uid);

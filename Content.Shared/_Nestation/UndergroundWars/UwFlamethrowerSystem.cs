@@ -2,6 +2,7 @@
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Timing;
 
@@ -13,6 +14,7 @@ public sealed partial class UwFlamethrowerSystem : EntitySystem
 
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {
@@ -41,6 +43,7 @@ public sealed partial class UwFlamethrowerSystem : EntitySystem
         {
             comp.Fuel = 0f;
             comp.Empty = true;
+            _audio.PlayPvs(UwSounds.Of("flame_empty"), uid);
         }
 
         Dirty(uid, comp);

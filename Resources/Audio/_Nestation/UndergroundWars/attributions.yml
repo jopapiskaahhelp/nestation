@@ -3,7 +3,51 @@
   license: "CC-BY-NC-3.0"
   copyright: "Synthesized for Nestation New City"
   source: "https://github.com/jopapiskaahhelp/nestation"
-- files: ["flame_burst.ogg"]
-  license: "CC-BY-NC-3.0"
-  copyright: "Synthesized for Nestation New City"
-  source: "https://github.com/jopapiskaahhelp/nestation"
+- files: ["siege_horn.ogg"]
+  license: "CC0-1.0"
+  copyright: "Call to War by Umplix, trimmed"
+  source: "https://opengameart.org/content/call-to-war"
+- files: ["flame_burst.ogg", "flame_empty.ogg", "mine_dig.ogg", "mine_armed.ogg", "sandbag_place.ogg", "sandbag_break.ogg", "timer_tick.ogg", "boundary_warn.ogg", "bomb_gate.ogg", "bomb_door.ogg"]
+  license: "CC0-1.0"
+  copyright: "Kenney (kenney.nl), cut and mixed for Nestation New City"
+  source: "https://github.com/Legerdo/open-game-sfx-index"
+- files: ["knife_throw.ogg", "sword_swing.ogg", "flag_crank.ogg", "flag_down.ogg", "flag_taken.ogg", "juggernaut.ogg", "ninja.ogg", "king_alarm.ogg", "king_death.ogg"]
+  license: "CC0-1.0"
+  copyright: "OpenGameArt CC0 packs (battle sound effects, RPG Sound Pack, rubberduck), cut and mixed for Nestation New City"
+  source: "https://github.com/Legerdo/open-game-sfx-index"
+- files: ["music_deep_breach.ogg", "music_deep_breach_end.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Heroic Age by Kevin MacLeod (incompetech.com), trimmed and converted to mono"
+  source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100848"
+- files: ["music_surface_breach.ogg", "music_surface_breach_end.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "The Descent by Kevin MacLeod (incompetech.com), trimmed and converted to mono"
+  source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200094"
+- files: ["music_deep_hold.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Soaring by Kevin MacLeod (incompetech.com), trimmed and converted to mono"
+  source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600040"
+- files: ["music_surface_hold.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Stay the Course by Kevin MacLeod (incompetech.com), trimmed and converted to mono"
+  source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900018"
+- files: ["music_surface_retake.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Crusade - Heavy Industry by Kevin MacLeod (incompetech.com), trimmed and converted to mono"
+  source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800022"
+- files: ["music_surface_fail.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Mourning Song by Kevin MacLeod (incompetech.com), trimmed and converted to mono"
+  source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100431"
+- files: ["music_king_evac.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Morning by Kevin MacLeod (incompetech.com), trimmed and converted to mono"
+  source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003"
+- files: ["music_king_held.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Evening by Kevin MacLeod (incompetech.com), trimmed and converted to mono"
+  source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300002"
+- files: ["music_king_dead.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Lightless Dawn by Kevin MacLeod (incompetech.com), trimmed and converted to mono"
+  source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100655"

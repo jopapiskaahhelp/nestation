@@ -53,6 +53,7 @@ public sealed partial class UwEliteSystem : EntitySystem
     private static readonly TimeSpan IgnoreTime = TimeSpan.FromSeconds(8);
     private static readonly Vector2i[] Steps = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
 
+    [Dependency] private UwSoundSystem _sound = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedMapSystem _maps = default!;
@@ -74,26 +75,6 @@ public sealed partial class UwEliteSystem : EntitySystem
         base.Initialize();
 
         UpdatesBefore.Add(typeof(SharedPhysicsSystem));
-        SubscribeLocalEvent<UwPointsLockedEvent>(OnLocked);
-    }
-
-    private void OnLocked(ref UwPointsLockedEvent ev)
-    {
-        var defender = UwJobs.Opposite(ev.Attacker);
-        var kind = defender == UwTeam.Deep ? UwSpawnKind.DeepStart : UwSpawnKind.SurfaceStart;
-        var spawns = new List<EntityCoordinates>();
-
-        var query = EntityQueryEnumerator<UwSpawnMarkerComponent, TransformComponent>();
-        while (query.MoveNext(out _, out var marker, out var xform))
-        {
-            if (marker.Kind == kind)
-                spawns.Add(xform.Coordinates);
-        }
-
-        if (spawns.Count == 0)
-            return;
-
-        SpawnGuard(defender, ev.Attacker, _random.Pick(spawns));
     }
 
     public void RemoveGuards()
@@ -108,6 +89,7 @@ public sealed partial class UwEliteSystem : EntitySystem
     public void SpawnGuard(UwTeam defender, UwTeam enemy, EntityCoordinates coordinates)
     {
         var uid = Spawn(Guard, coordinates);
+        _sound.At("ninja", uid, 25f);
 
         RemComp<PainComponent>(uid);
         RemComp<SlowOnDamageComponent>(uid);

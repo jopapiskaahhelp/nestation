@@ -1,6 +1,7 @@
 // Nestation New City CC BY-NC 3.0
 using System.Numerics;
 using System.Linq;
+using Content.Server.Chat.Managers;
 using Content.Shared._Nestation.UndergroundWars;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -15,12 +16,12 @@ namespace Content.Server._Nestation.UndergroundWars;
 
 public sealed partial class UwBoundarySystem : EntitySystem
 {
-    private static readonly TimeSpan RetreatGrace = TimeSpan.FromSeconds(15);
     private static readonly TimeSpan Interval = TimeSpan.FromSeconds(0.25);
     private static readonly TimeSpan ReturnTime = TimeSpan.FromSeconds(5);
     private static readonly Vector2i[] Steps = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IChatManager _chat = default!;
     [Dependency] private SharedMapSystem _maps = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private DamageableSystem _damageable = default!;
@@ -31,9 +32,7 @@ public sealed partial class UwBoundarySystem : EntitySystem
 
     private readonly Dictionary<UwTeam, (EntityUid Grid, HashSet<Vector2i> Tiles)> _zones = new();
     private Dictionary<EntityUid, TimeSpan> _deadlines = new();
-    private readonly Dictionary<UwTeam, (EntityUid Grid, HashSet<Vector2i> Tiles)> _stageZones = new();
     private (UwStage Stage, int Step) _stageBuilt;
-    private TimeSpan _grace;
     private TimeSpan _next;
     private bool _built;
 
@@ -44,9 +43,7 @@ public sealed partial class UwBoundarySystem : EntitySystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
         {
             _zones.Clear();
-            _stageZones.Clear();
             _stageBuilt = default;
-            _grace = TimeSpan.Zero;
             _deadlines.Clear();
             _built = false;
             _next = TimeSpan.Zero;
@@ -69,20 +66,13 @@ public sealed partial class UwBoundarySystem : EntitySystem
             return;
         }
 
-        var siege = _round.Phase == UwPhase.Siege;
-        if (siege)
+        if (_round.Phase == UwPhase.Siege)
         {
             if (_stageBuilt != (_round.Stage, _round.Step))
             {
                 _stageBuilt = (_round.Stage, _round.Step);
-                _grace = _round.Step > 1 ? now + RetreatGrace : TimeSpan.Zero;
+                _zones.Clear();
                 BuildStage(_round.Stage, _round.Step);
-            }
-
-            if (now < _grace)
-            {
-                _deadlines.Clear();
-                return;
             }
         }
         else if (!_built)
@@ -90,8 +80,7 @@ public sealed partial class UwBoundarySystem : EntitySystem
             Build();
         }
 
-        var zones = siege ? _stageZones : _zones;
-        if (zones.Count == 0)
+        if (_zones.Count == 0)
         {
             _deadlines.Clear();
             return;
@@ -106,13 +95,8 @@ public sealed partial class UwBoundarySystem : EntitySystem
             if (team == UwTeam.None || HasComp<GhostComponent>(uid) || _mobState.IsDead(uid))
                 continue;
 
-            var forbidden = _round.Phase switch
-            {
-                UwPhase.Capture => UwJobs.Opposite(team),
-                UwPhase.Siege => team,
-                _ => _round.Attacker,
-            };
-            if (!Inside(zones, forbidden, xform))
+            var forbidden = _round.Phase == UwPhase.Assault ? _round.Attacker : UwJobs.Opposite(team);
+            if (!Inside(forbidden, xform))
                 continue;
 
             if (!_deadlines.TryGetValue(uid, out var deadline))
@@ -131,9 +115,9 @@ public sealed partial class UwBoundarySystem : EntitySystem
         _deadlines = deadlines;
     }
 
-    private bool Inside(Dictionary<UwTeam, (EntityUid Grid, HashSet<Vector2i> Tiles)> zones, UwTeam zone, TransformComponent xform)
+    private bool Inside(UwTeam zone, TransformComponent xform)
     {
-        return zones.TryGetValue(zone, out var area)
+        return _zones.TryGetValue(zone, out var area)
                && xform.GridUid == area.Grid
                && TryComp<MapGridComponent>(area.Grid, out var grid)
                && area.Tiles.Contains(_maps.WorldToTile(area.Grid, grid, _transform.GetWorldPosition(xform)));
@@ -155,64 +139,18 @@ public sealed partial class UwBoundarySystem : EntitySystem
             .Any(uid => MetaData(uid).EntityPrototype?.ID.Contains("Indestructible") == true);
     }
 
-    private void Build()
+    private bool IsWall(EntityUid gridUid, MapGridComponent grid, Vector2i tile)
     {
-        Build(UwTeam.Deep, UwSpawnKind.DeepStart, UwSpawnKind.SurfaceStart);
-        Build(UwTeam.Surface, UwSpawnKind.SurfaceStart, UwSpawnKind.DeepStart);
+        return _maps.GetAnchoredEntities(gridUid, grid, tile)
+            .Any(uid => MetaData(uid).EntityPrototype?.ID is { } id && (id.Contains("Wall") || id.Contains("Rock")));
     }
 
-    private void Build(UwTeam team, UwSpawnKind own, UwSpawnKind enemy)
-    {
-        var markers = new HashSet<Vector2i>();
-        EntityUid? gridUid = null;
-
-        var boundaries = EntityQueryEnumerator<UwBoundaryComponent, TransformComponent>();
-        while (boundaries.MoveNext(out _, out var boundary, out var xform))
-        {
-            if (boundary.Step != 0 || boundary.Team != team || xform.GridUid is not { } found || !TryComp<MapGridComponent>(found, out var foundGrid))
-                continue;
-
-            gridUid = found;
-            markers.Add(_maps.WorldToTile(found, foundGrid, _transform.GetWorldPosition(xform)));
-        }
-
-        if (gridUid is not { } uid || !TryComp<MapGridComponent>(uid, out var grid))
-            return;
-
-        _built = true;
-
-        Vector2i? start = null;
-        Vector2i? enemyStart = null;
-
-        var spawns = EntityQueryEnumerator<UwSpawnMarkerComponent, TransformComponent>();
-        while (spawns.MoveNext(out _, out var marker, out var xform))
-        {
-            if (xform.GridUid != uid)
-                continue;
-
-            var tile = _maps.WorldToTile(uid, grid, _transform.GetWorldPosition(xform));
-            if (marker.Kind == own)
-                start = tile;
-            else if (marker.Kind == enemy)
-                enemyStart = tile;
-        }
-
-        if (start is not { } origin)
-            return;
-
-        var zone = Flood(uid, grid, origin, markers);
-
-        if (enemyStart is { } other && zone.Contains(other))
-        {
-            Log.Error($"Underground Wars: boundary of {team} has a gap");
-            return;
-        }
-
-        zone.UnionWith(markers);
-        _zones[team] = (uid, zone);
-    }
-
-    private HashSet<Vector2i> Flood(EntityUid uid, MapGridComponent grid, Vector2i origin, HashSet<Vector2i> markers)
+    private HashSet<Vector2i> Flood(
+        EntityUid uid,
+        MapGridComponent grid,
+        Vector2i origin,
+        HashSet<Vector2i> markers,
+        bool stopAtWalls = false)
     {
         var zone = new HashSet<Vector2i> { origin };
         var open = new Queue<Vector2i>();
@@ -227,6 +165,7 @@ public sealed partial class UwBoundarySystem : EntitySystem
                     || !_maps.TryGetTileRef(uid, grid, next, out var tileRef)
                     || tileRef.Tile.IsEmpty
                     || IsOuterWall(uid, grid, next)
+                    || stopAtWalls && IsWall(uid, grid, next)
                     || !zone.Add(next))
                     continue;
 
@@ -237,61 +176,99 @@ public sealed partial class UwBoundarySystem : EntitySystem
         return zone;
     }
 
-    private void BuildStage(UwStage stage, int step)
+    private void Build()
     {
-        _stageZones.Clear();
-        BuildStageZone(stage, step, UwTeam.Surface, step, 2);
-        BuildStageZone(stage, step, UwTeam.Deep, 2, 1);
+        Build(UwTeam.Deep, 0, Starts(UwSpawnKind.DeepStart), Starts(UwSpawnKind.SurfaceStart));
+        Build(UwTeam.Surface, 0, Starts(UwSpawnKind.SurfaceStart), Starts(UwSpawnKind.DeepStart));
     }
 
-    private void BuildStageZone(UwStage stage, int step, UwTeam owner, int seedStep, int enemyStep)
+    private void BuildStage(UwStage stage, int step)
     {
-        var enemy = UwJobs.Opposite(owner);
-        EntityUid? gridUid = null;
-        var seed = Vector2.Zero;
-        var spawns = EntityQueryEnumerator<UwStageSpawnComponent, TransformComponent>();
-        while (spawns.MoveNext(out _, out var spawn, out var xform))
+        Build(UwTeam.Deep, step, Starts(stage, UwTeam.Deep, step, 2), Starts(stage, UwTeam.Surface, step, step));
+        Build(UwTeam.Surface, step, Starts(stage, UwTeam.Surface, step, step), Starts(stage, UwTeam.Deep, step, step));
+    }
+
+    private List<(EntityUid Grid, Vector2 Position)> Starts(UwSpawnKind kind)
+    {
+        var starts = new List<(EntityUid Grid, Vector2 Position)>();
+        var query = EntityQueryEnumerator<UwSpawnMarkerComponent, TransformComponent>();
+        while (query.MoveNext(out _, out var spawn, out var xform))
         {
-            if (spawn.Stage != stage || spawn.Team != owner || spawn.Step != seedStep)
+            if (spawn.Kind == kind && xform.GridUid is { } grid)
+                starts.Add((grid, _transform.GetWorldPosition(xform)));
+        }
+
+        return starts;
+    }
+
+    private List<(EntityUid Grid, Vector2 Position)> Starts(UwStage stage, UwTeam team, int step, int other)
+    {
+        var starts = new List<(EntityUid Grid, Vector2 Position)>();
+        var query = EntityQueryEnumerator<UwStageSpawnComponent, TransformComponent>();
+        while (query.MoveNext(out _, out var spawn, out var xform))
+        {
+            if (spawn.Stage == stage && spawn.Team == team && (spawn.Step == step || spawn.Step == other) && xform.GridUid is { } grid)
+                starts.Add((grid, _transform.GetWorldPosition(xform)));
+        }
+
+        return starts;
+    }
+
+    private void Build(
+        UwTeam team,
+        int step,
+        List<(EntityUid Grid, Vector2 Position)> starts,
+        List<(EntityUid Grid, Vector2 Position)> enemies)
+    {
+        var lines = new Dictionary<EntityUid, HashSet<Vector2i>>();
+        var query = EntityQueryEnumerator<UwBoundaryComponent, TransformComponent>();
+        while (query.MoveNext(out _, out var boundary, out var xform))
+        {
+            if (boundary.Team != team || boundary.Step != step || xform.GridUid is not { } found
+                || !TryComp<MapGridComponent>(found, out var foundGrid))
                 continue;
 
-            gridUid = xform.GridUid;
-            seed = _transform.GetWorldPosition(xform);
+            if (!lines.TryGetValue(found, out var line))
+                lines[found] = line = new HashSet<Vector2i>();
+
+            line.Add(_maps.WorldToTile(found, foundGrid, _transform.GetWorldPosition(xform)));
         }
 
-        if (gridUid is not { } uid || !TryComp<MapGridComponent>(uid, out var grid))
+        foreach (var (uid, markers) in lines)
         {
-            Log.Error($"Underground Wars: no {owner} spawn {seedStep} on {stage}");
-            return;
-        }
-
-        var markers = new HashSet<Vector2i>();
-        var boundaries = EntityQueryEnumerator<UwBoundaryComponent, TransformComponent>();
-        while (boundaries.MoveNext(out _, out var boundary, out var xform))
-        {
-            if (boundary.Team == owner && boundary.Step == step && xform.GridUid == uid)
-                markers.Add(_maps.WorldToTile(uid, grid, _transform.GetWorldPosition(xform)));
-        }
-
-        if (markers.Count == 0)
-            return;
-
-        var zone = Flood(uid, grid, _maps.WorldToTile(uid, grid, seed), markers);
-
-        var others = EntityQueryEnumerator<UwStageSpawnComponent, TransformComponent>();
-        while (others.MoveNext(out _, out var spawn, out var xform))
-        {
-            if (spawn.Stage != stage || spawn.Team != enemy || spawn.Step != enemyStep || xform.GridUid != uid)
+            if (!TryComp<MapGridComponent>(uid, out var grid))
                 continue;
 
-            if (zone.Contains(_maps.WorldToTile(uid, grid, _transform.GetWorldPosition(xform))))
+            _built = true;
+            var targets = enemies
+                .Where(e => e.Grid == uid)
+                .Select(e => _maps.WorldToTile(uid, grid, e.Position))
+                .ToList();
+
+            var zone = new HashSet<Vector2i>(markers);
+            var closed = false;
+            foreach (var start in starts.Where(e => e.Grid == uid))
             {
-                Log.Error($"Underground Wars: the {owner} boundary {step} on {stage} has a gap");
-                return;
-            }
-        }
+                var origin = _maps.WorldToTile(uid, grid, start.Position);
+                var area = Flood(uid, grid, origin, markers);
+                if (targets.Any(area.Contains))
+                    area = Flood(uid, grid, origin, markers, true);
 
-        zone.UnionWith(markers);
-        _stageZones[enemy] = (uid, zone);
+                if (targets.Any(area.Contains))
+                    continue;
+
+                zone.UnionWith(area);
+                closed = true;
+            }
+
+            if (!closed)
+            {
+                var error = $"Underground Wars: the {team} boundary {step} is not closed, only its markers work";
+                Log.Error(error);
+                _chat.SendAdminAlert(error);
+            }
+
+            _zones[team] = (uid, zone);
+        }
     }
 }

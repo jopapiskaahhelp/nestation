@@ -15,6 +15,7 @@ public sealed partial class UwGateSystem : EntitySystem
     private static readonly SoundSpecifier BreachSound =
         new SoundPathSpecifier("/Audio/_Nestation/UndergroundWars/gate_breach.ogg");
 
+    [Dependency] private UwSoundSystem _sound = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -24,6 +25,8 @@ public sealed partial class UwGateSystem : EntitySystem
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private UwTeamSystem _team = default!;
     [Dependency] private UwRoundSystem _round = default!;
+
+    private readonly Dictionary<EntityUid, EntityUid?> _streams = new();
 
     public override void Initialize()
     {
@@ -89,6 +92,7 @@ public sealed partial class UwGateSystem : EntitySystem
         gate.WorkId = id;
 
         _popup.PopupEntity(Loc.GetString("uw-gate-start"), ent, user);
+        _streams[ent] = _sound.At("bomb_gate", ent, 30f);
         _chat.DispatchServerAnnouncement(Loc.GetString("uw-gate-bomb-planting", ("team", TeamName(team))), UwColors.Of(team));
     }
 
@@ -101,6 +105,7 @@ public sealed partial class UwGateSystem : EntitySystem
 
         gate.Worker = null;
         gate.WorkId = null;
+        _sound.Stop(_streams, ent);
 
         if (args.Cancelled)
         {
