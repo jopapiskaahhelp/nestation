@@ -128,6 +128,11 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
         }
     }
 
+    public bool IsElectrified(EntityUid uid)
+    {
+        return TryComp<ElectrifiedComponent>(uid, out var electrified) && IsPowered(uid, electrified, Transform(uid));
+    }
+
     private bool IsPowered(EntityUid uid, ElectrifiedComponent electrified, TransformComponent transform)
     {
         if (!electrified.Enabled)

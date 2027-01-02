@@ -4,7 +4,7 @@ namespace Content.Server._Nestation.Residents;
 public enum PrisonerPhase : byte
 {
     Transit,
-    Seated,
+    Serving,
 }
 
 [RegisterComponent]
@@ -14,7 +14,7 @@ public sealed partial class CadetPrisonerComponent : Component
     public EntityUid? Handler;
     public PrisonerPhase Phase;
     public bool Cuffed;
-    public EntityUid? Chair;
+    public Robust.Shared.Map.EntityCoordinates? Cell;
     public TimeSpan Since;
     public TimeSpan ReleaseAt;
     public TimeSpan OrphanSince;

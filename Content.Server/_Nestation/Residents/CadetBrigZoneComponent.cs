@@ -3,7 +3,7 @@ namespace Content.Server._Nestation.Residents;
 
 public enum CadetBrigZoneKind : byte
 {
-    Seat,
+    Prison,
     Exit,
 }
 
@@ -11,7 +11,7 @@ public enum CadetBrigZoneKind : byte
 public sealed partial class CadetBrigZoneComponent : Component
 {
     [DataField]
-    public CadetBrigZoneKind Kind = CadetBrigZoneKind.Seat;
+    public CadetBrigZoneKind Kind = CadetBrigZoneKind.Prison;
 
     [DataField]
     public float Radius = 3f;

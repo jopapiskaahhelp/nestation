@@ -186,7 +186,10 @@ public sealed partial class ResidentSystem : EntitySystem
             if (HasComp<ZombieComponent>(uid))
             {
                 if (HasComp<SecurityCadetComponent>(uid))
+                {
+                    _fallenCadets++;
                     RemComp<SecurityCadetComponent>(uid);
+                }
 
                 if (!HasComp<ResidentZombieComponent>(uid))
                     ConvertToZombie(uid, comp);
@@ -210,6 +213,7 @@ public sealed partial class ResidentSystem : EntitySystem
             }
 
             ApplyWalk(uid, comp, mover);
+            ApplyMarch(uid, mover);
         }
 
         if (now >= _nextCleanup)

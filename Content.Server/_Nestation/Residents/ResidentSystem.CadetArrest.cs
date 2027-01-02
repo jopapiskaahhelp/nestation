@@ -318,7 +318,11 @@ public sealed partial class ResidentSystem
         }
 
         if (CadetCloseIn(uid, comp, cadet, xform, target, now))
+        {
+            // Moving away breaks the cuffing, so start over as soon as the target is in reach again.
+            cadet.CuffStarted = TimeSpan.Zero;
             return;
+        }
 
         StopMoving(uid);
         FaceToward(uid, target);
@@ -361,7 +365,6 @@ public sealed partial class ResidentSystem
         prisoner.Handler = uid;
         prisoner.Phase = PrisonerPhase.Transit;
         prisoner.Cuffed = true;
-        prisoner.Chair = null;
         prisoner.Since = now;
         prisoner.OrphanSince = TimeSpan.Zero;
 
@@ -371,10 +374,6 @@ public sealed partial class ResidentSystem
         cadet.ModeStarted = now;
         cadet.ModeDeadline = now + TimeSpan.FromSeconds(150);
         cadet.CuffStarted = TimeSpan.Zero;
-        cadet.SeatStarted = TimeSpan.Zero;
-        cadet.SeatChair = null;
-        cadet.SeatFails = 0;
-        cadet.SeatBad.Clear();
         comp.Walking = true;
 
         Say(uid, comp, "cadet-cuffed", NameOf(target), force: true);
@@ -397,7 +396,7 @@ public sealed partial class ResidentSystem
             return;
         }
 
-        if (cadet.Incident != CadetIncident.Hostile && !zombie && _mobState.IsCritical(target))
+        if (cadet.Incident is not (CadetIncident.Hostile or CadetIncident.Kill) && !zombie && _mobState.IsCritical(target))
         {
             CadetEnd(uid, comp, cadet, now);
             return;

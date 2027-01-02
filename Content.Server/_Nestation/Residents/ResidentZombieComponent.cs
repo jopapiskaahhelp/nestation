@@ -27,8 +27,16 @@ public sealed partial class ResidentZombieComponent : Component
     public TimeSpan NoiseAt;
     public TimeSpan LastPreySeen;
     public TimeSpan DodgeUntil;
-    public TimeSpan RetreatUntil;
     public TimeSpan LurkUntil;
     public TimeSpan LastMoved;
     public TimeSpan Born;
+
+    public EntityUid? Attacker;
+    public TimeSpan AttackedAt;
+
+    // Electrified obstacle handling.
+    public Vector2? Ambush;
+    public TimeSpan AmbushSince;
+    public TimeSpan NextDetour;
+    public List<Robust.Shared.Maths.Vector2i> Detour = new();
 }

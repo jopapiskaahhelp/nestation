@@ -67,6 +67,7 @@ public sealed partial class ResidentSystem
     {
         SubscribeLocalEvent<CadetSidearmComponent, ContainerGettingRemovedAttemptEvent>(OnCadetSidearmRemove);
         SubscribeLocalEvent<SecurityCadetComponent, ComponentShutdown>(OnCadetShutdown);
+        SubscribeLocalEvent<Content.Shared.GameTicking.RoundRestartCleanupEvent>(ResetCadets);
     }
 
     private void OnCadetSidearmRemove(EntityUid uid, CadetSidearmComponent comp, ContainerGettingRemovedAttemptEvent args)
@@ -440,7 +441,7 @@ public sealed partial class ResidentSystem
             return false;
         }
 
-        if (cadet.Mode != CadetMode.None)
+        if (cadet.Mode != CadetMode.None || cadet.Fortified)
             return false;
 
         if (kind == CadetIncident.Hostile)
@@ -510,6 +511,9 @@ public sealed partial class ResidentSystem
         cadet.CuffStarted = TimeSpan.Zero;
         cadet.EscapeSince = TimeSpan.Zero;
         cadet.EndAfterReload = false;
+        cadet.Pursuits = 0;
+        cadet.Searched = false;
+        CadetStopMarch(cadet);
 
         comp.State = ResidentState.Fight;
         comp.Target = target;
@@ -544,10 +548,9 @@ public sealed partial class ResidentSystem
         cadet.EscapeSince = TimeSpan.Zero;
         cadet.LostSince = TimeSpan.Zero;
         cadet.StillSince = TimeSpan.Zero;
-        cadet.SeatChair = null;
-        cadet.SeatFails = 0;
-        cadet.SeatBad.Clear();
-        cadet.ReleasePhase = 0;
+        cadet.Pursuits = 0;
+        cadet.Searched = false;
+        CadetStopMarch(cadet);
         cadet.HolsterAt = now + TimeSpan.FromSeconds(6);
 
         StopMoving(uid);
@@ -630,7 +633,19 @@ public sealed partial class ResidentSystem
             return true;
         }
 
-        if (cadet.Mode != CadetMode.Escort && cadet.Mode != CadetMode.Seat && cadet.Mode != CadetMode.Release
+        if (_fallenCadets >= FallenCadetsToFortify)
+        {
+            if (!cadet.Fortified)
+                CadetFortify(uid, comp, cadet, now);
+
+            ThinkCadetFortified(uid, cadet, xform, now);
+            return true;
+        }
+
+        if (ScanCondemned(uid, comp, cadet, xform, now))
+            return true;
+
+        if (cadet.Mode != CadetMode.Escort && cadet.Mode != CadetMode.Release
             && cadet.Mode != CadetMode.Pursuit && now >= cadet.NextExplosiveScan)
         {
             cadet.NextExplosiveScan = now + TimeSpan.FromSeconds(0.8f);
@@ -657,9 +672,6 @@ public sealed partial class ResidentSystem
                 break;
             case CadetMode.Escort:
                 ThinkCadetEscort(uid, comp, cadet, xform, now);
-                break;
-            case CadetMode.Seat:
-                ThinkCadetSeat(uid, comp, cadet, xform, now);
                 break;
             case CadetMode.Fire:
                 ThinkCadetFire(uid, comp, cadet, xform, now);

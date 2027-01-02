@@ -72,17 +72,16 @@
 
 - type: entity
   parent: MarkerBase
-  id: CadetBrigSeatZone
-  name: cadet brig seat zone
-  description: The seat zone of the brig. A cadet leads an arrested person here and seats them on the nearest chair within the radius.
+  id: CadetPrisonZone
+  name: prison
+  description: Place inside the perma brig. A cadet leads an arrested person here, removes the handcuffs and comes back after the term.
   components:
   - type: Sprite
     layers:
     - state: green
     - state: ai
   - type: CadetBrigZone
-    kind: Seat
-    radius: 3
+    kind: Prison
 
 - type: entity
   parent: MarkerBase

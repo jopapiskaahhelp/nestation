@@ -1,9 +1,11 @@
 // Nestation New City CC BY-NC 3.0
+using System.Linq;
 using System.Numerics;
 using Content.Shared.Doors.Components;
 using Content.Shared.Storage.Components;
 using Content.Shared.Zombies;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
 
 namespace Content.Server._Nestation.Residents;
@@ -348,9 +350,25 @@ public sealed partial class ResidentSystem
             EntityUid? best = null;
             var bestDist = float.MaxValue;
 
+            // Only doors of the refuge room we are standing in, never corridor doors.
+            HashSet<Vector2i>? room = null;
+            MapGridComponent? roomGrid = null;
+            if (Array.IndexOf(ResidentCatalog.RefugeAreas, comp.Area) >= 0
+                && TryGetTile(xform.Coordinates, out var gridUid, out var grid, out var start))
+            {
+                room = FloodRoom(uid, gridUid, grid, start);
+                roomGrid = grid;
+                if (room.Count >= CadetRoomLimit)
+                    room = null;
+            }
+
             foreach (var (door, _) in _lookup.GetEntitiesInRange<DoorBoltComponent>(coords, 9f, LookupFlags.Static | LookupFlags.Dynamic))
             {
-                if (IsBad(comp, door) || comp.BoltedDoors.Contains(door))
+                if (room == null || IsBad(comp, door) || comp.BoltedDoors.Contains(door))
+                    continue;
+
+                var tile = _maps.WorldToTile(Transform(door).GridUid ?? EntityUid.Invalid, roomGrid!, _transform.GetWorldPosition(door));
+                if (!CadetSteps.Any(step => room.Contains(tile + step)))
                     continue;
 
                 var dist = (_transform.GetWorldPosition(door) - coords.Position).Length();

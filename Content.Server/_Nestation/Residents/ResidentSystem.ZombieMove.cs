@@ -117,7 +117,7 @@ public sealed partial class ResidentSystem
         if (!breakable)
             comp.Unbreakable.Add(proto);
 
-        if (!breakable || comp.Unbreakable.Contains(proto))
+        if (!breakable || comp.Unbreakable.Contains(proto) || _electrocution.IsElectrified(blocker))
             return false;
 
         RemComp<NPCMeleeCombatComponent>(uid);

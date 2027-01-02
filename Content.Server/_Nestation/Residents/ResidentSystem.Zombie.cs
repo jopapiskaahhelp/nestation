@@ -82,6 +82,17 @@ public sealed partial class ResidentSystem
         }
     }
 
+    private void ZombieProvoke(ResidentComponent comp, ResidentZombieComponent z, EntityUid attacker, TimeSpan now)
+    {
+        comp.PreyIgnore.Remove(attacker);
+        z.Attacker = attacker;
+        z.AttackedAt = now;
+        z.Prey = attacker;
+        z.LastKnown = _transform.GetWorldPosition(attacker);
+        z.LastKnownAt = now;
+        z.LastPreySeen = now;
+    }
+
     private int PreyThreat(EntityUid prey)
     {
         var armed = ArmedId(prey);
@@ -132,11 +143,12 @@ public sealed partial class ResidentSystem
             if (noPath)
             {
                 StopMoving(uid);
-                AbandonTarget(comp, z, now);
+
+                // Melee steers into the prey's own tile, which can fail; never give up on prey in reach.
+                if (z.Prey is not { } near || !Exists(near) || !_interaction.InRangeUnobstructed(uid, near, 2.8f))
+                    AbandonTarget(comp, z, now);
             }
         }
-
-        var hp = HealthFraction(uid);
 
         var allies = new List<(EntityUid Id, Vector2 Pos)>();
         foreach (var other in _lookup.GetEntitiesInRange<ZombieComponent>(map, 16f, LookupFlags.Dynamic | LookupFlags.Uncontained))
@@ -159,18 +171,8 @@ public sealed partial class ResidentSystem
 
         ZombieFindPrey(uid, comp, z, map, now);
 
-        if (z.RetreatUntil > now)
-        {
-            ZombieRetreat(uid, comp, z, map, allies);
+        if (ZombieAvoidShock(uid, comp, z, map, now))
             return;
-        }
-
-        if (z.Prey is { } preyCheck && hp < 0.35f && PreyThreat(preyCheck) >= 1)
-        {
-            z.RetreatUntil = now + TimeSpan.FromSeconds(8);
-            ZombieRetreat(uid, comp, z, map, allies);
-            return;
-        }
 
         if (z.Prey is { } prey)
         {
@@ -261,6 +263,9 @@ public sealed partial class ResidentSystem
             if (z.Prey == other)
                 score += 2f;
 
+            if (z.Attacker == other && now - z.AttackedAt < TimeSpan.FromSeconds(10))
+                score += 10f;
+
             if (score <= bestScore)
                 continue;
 
@@ -306,7 +311,8 @@ public sealed partial class ResidentSystem
         z.LastKnown = preyPos;
         z.LastKnownAt = now;
 
-        if (threat == 2 && z.Horde < 3 && preyHp > 0.5f && dist > 3.5f)
+        // Circling only makes sense before the prey has started shooting.
+        if (threat == 2 && z.Horde < 3 && preyHp > 0.5f && dist > 3.5f && now - comp.LastDamaged > TimeSpan.FromSeconds(10))
         {
             z.Tactic = ZombieTactic.Stalk;
             comp.Walking = true;
@@ -354,36 +360,6 @@ public sealed partial class ResidentSystem
             goal = pos + perp * z.DodgeSide * 2.5f + dir * 0.5f;
 
         ZombieMove(uid, comp, map.MapId, goal, 0.6f, false);
-    }
-
-    private void ZombieRetreat(EntityUid uid, ResidentComponent comp, ResidentZombieComponent z, MapCoordinates map, List<(EntityUid Id, Vector2 Pos)> allies)
-    {
-        z.Tactic = ZombieTactic.Retreat;
-        comp.Walking = false;
-        RemComp<NPCMeleeCombatComponent>(uid);
-
-        var pos = map.Position;
-        Vector2 target;
-
-        if (allies.Count > 0)
-        {
-            var sum = Vector2.Zero;
-            foreach (var (_, allyPos) in allies)
-                sum += allyPos;
-
-            target = sum / allies.Count;
-        }
-        else if (z.Prey is { } prey && Exists(prey))
-        {
-            var away = pos - _transform.GetWorldPosition(prey);
-            target = pos + (away.LengthSquared() > 0.01f ? Vector2.Normalize(away) : new Vector2(1f, 0f)) * 14f;
-        }
-        else
-        {
-            target = pos + _random.NextAngle().ToVec() * 12f;
-        }
-
-        ZombieMove(uid, comp, map.MapId, target, 2f, false);
     }
 
     private void ZombieIdle(EntityUid uid, ResidentComponent comp, ResidentZombieComponent z, MapCoordinates map, List<(EntityUid Id, Vector2 Pos)> allies, TimeSpan now)

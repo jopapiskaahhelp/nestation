@@ -324,6 +324,10 @@ public sealed partial class ResidentSystem
         {
             zombieBrain.DodgeUntil = now + TimeSpan.FromSeconds(0.6f);
             zombieBrain.DodgeSide = _random.Prob(0.5f) ? 1 : -1;
+
+            if (args.Origin is { } shooter && shooter != uid && _mobState.IsAlive(shooter) && !HasComp<ZombieComponent>(shooter))
+                ZombieProvoke(comp, zombieBrain, shooter, now);
+
             return;
         }
 

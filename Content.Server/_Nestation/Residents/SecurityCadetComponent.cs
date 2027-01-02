@@ -11,7 +11,6 @@ public enum CadetMode : byte
     Disarm,
     Cuff,
     Escort,
-    Seat,
     Fire,
     Pursuit,
     Release,
@@ -25,6 +24,7 @@ public enum CadetIncident : byte
     Wanted,
     Explosive,
     Hostile,
+    Kill,
 }
 
 [RegisterComponent]
@@ -73,10 +73,11 @@ public sealed partial class SecurityCadetComponent : Component
     public Vector2? LastKnown;
     public Vector2? SamplePos;
 
-    public TimeSpan SeatStarted;
-    public EntityUid? SeatChair;
-    public int SeatFails;
-    public HashSet<EntityUid> SeatBad = new();
-    public int ReleasePhase;
-    public Vector2? ReleaseFrom;
+    public int Pursuits;
+    public bool Fortified;
+    public bool Searched;
+    public EntityUid? MarchGrid;
+    public Robust.Shared.Maths.Vector2i MarchGoal;
+    public List<Robust.Shared.Maths.Vector2i> MarchPath = new();
+    public TimeSpan NextMarchPath;
 }
